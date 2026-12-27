@@ -15,5 +15,7 @@ session_start();
 $router = new Router();
 $router->add('GET', '/register', [AuthController::class, 'showRegister']);
 $router->add('POST', '/register', [AuthController::class, 'register']);
+$router->add('GET', '/login', [AuthController::class, 'showLogin']);
+$router->add('POST', '/login', [AuthController::class, 'login']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

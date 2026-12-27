@@ -23,4 +23,12 @@ class User
         );
         $stmt->execute([$username, $email, password_hash($password, PASSWORD_DEFAULT)]);
     }
+
+    public static function findByEmail(string $email): ?array
+    {
+        $stmt = Database::connection()->prepare('SELECT * FROM users WHERE email = ?');
+        $stmt->execute([$email]);
+
+        return $stmt->fetch() ?: null;
+    }
 }
