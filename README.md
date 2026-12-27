@@ -2,7 +2,7 @@
 
 Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd. Projeto final de curso.
 
-> Em desenvolvimento.
+> Em desenvolvimento. Marque cada funcionalidade quando estiver pronta e testada.
 
 ## Funcionalidades
 
@@ -12,7 +12,7 @@ Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd. Projeto 
 - [ ] Feed de resenhas recentes
 - [ ] Perfis públicos e privados
 - [ ] Comentários
-- [ ] Curtidas
+- [ ] Curtidas em resenhas e comentários
 - [ ] Upload de avatar (opcional)
 
 ## Tecnologias

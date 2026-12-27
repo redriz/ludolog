@@ -12,8 +12,8 @@ Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd.
 
 **Segunda fase**
 - Perfis públicos e privados
-- Comentários
-- Curtidas
+- Comentários (criar, editar e apagar)
+- Curtidas em resenhas e em comentários
 
 **Se sobrar tempo**
 - Upload de avatar com recorte, redução e conversão para WebP
@@ -40,7 +40,7 @@ flowchart LR
     U --> C
     U --> E([Gerenciar estante e resenhas])
     U --> F([Ver e escrever comentários])
-    U --> G([Curtir resenhas])
+    U --> G([Curtir resenhas e comentários])
     U --> H([Editar perfil])
 ```
 
@@ -56,6 +56,7 @@ flowchart LR
 | Perfil privado | Outros veem só username, foto e aviso |
 | Resenhas de perfil privado | Não aparecem no feed nem na página do jogo |
 | Comentários de perfil privado | Continuam visíveis nas resenhas de outros |
+| Comentários | O autor pode editar e apagar o próprio comentário |
 | Permissões | Cada um só edita ou apaga o que é seu |
 
 ## 4. Banco de dados
@@ -66,8 +67,10 @@ erDiagram
     games ||--o{ reviews : recebe
     reviews ||--o{ comments : tem
     users ||--o{ comments : faz
-    reviews ||--o{ likes : recebe
-    users ||--o{ likes : da
+    reviews ||--o{ review_likes : recebe
+    users ||--o{ review_likes : da
+    comments ||--o{ comment_likes : recebe
+    users ||--o{ comment_likes : da
 
     users {
         int id PK
@@ -105,17 +108,22 @@ erDiagram
         int user_id FK
         text body
         datetime created_at
+        datetime updated_at
     }
-    likes {
+    review_likes {
         int user_id PK, FK
         int review_id PK, FK
+    }
+    comment_likes {
+        int user_id PK, FK
+        int comment_id PK, FK
     }
 ```
 
 - `reviews` guarda a estante e a resenha: sem texto, é só um item na estante.
 - `UNIQUE (user_id, game_id)` em `reviews` garante uma resenha por jogo.
-- A chave composta de `likes` impede curtida repetida.
-- Chaves estrangeiras com `ON DELETE CASCADE`: apagar uma resenha apaga seus comentários e curtidas.
+- As chaves compostas de `review_likes` e `comment_likes` impedem curtida repetida.
+- Chaves estrangeiras com `ON DELETE CASCADE`: apagar uma resenha apaga seus comentários e curtidas, e apagar um comentário apaga as curtidas dele.
 - O feed e a página do jogo mostram só registros com texto e de perfis públicos.
 
 ## 5. Telas
@@ -148,8 +156,10 @@ flowchart TD
 | GET | `/reviews/{id}` | ReviewController@show | Sim |
 | POST | `/reviews/{id}/delete` | ReviewController@delete | Sim |
 | POST | `/reviews/{id}/comments` | CommentController@store | Sim |
+| POST | `/comments/{id}/edit` | CommentController@update | Sim |
+| POST | `/comments/{id}/like` | LikeController@toggleComment | Sim |
 | POST | `/comments/{id}/delete` | CommentController@delete | Sim |
-| POST | `/reviews/{id}/like` | LikeController@toggle | Sim |
+| POST | `/reviews/{id}/like` | LikeController@toggleReview | Sim |
 | GET | `/users/{username}` | ProfileController@show | Não |
 | GET, POST | `/settings` | ProfileController@edit | Sim |
 
@@ -190,7 +200,7 @@ ludolog/
 | 28/12 | API, páginas de jogos, resenhas e feed |
 | 29/12 | Perfis, comentários, curtidas, testes, README e apresentação |
 
-**Se atrasar, cortar nesta ordem:** upload de avatar, curtidas, comentários.
+**Se atrasar, cortar nesta ordem:** upload de avatar, curtidas em comentários, curtidas em resenhas, comentários.
 
 ## 10. Entrega
 
