@@ -1,0 +1,206 @@
+# Ludolog
+
+Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd.
+
+## 1. Escopo
+
+**Obrigatório**
+- Cadastro, login e logout (senha com hash)
+- Busca de jogos e páginas de jogos (API IGDB)
+- Estante e resenhas (CRUD): status, nota de meia a 5 estrelas e texto
+- Feed com as resenhas mais recentes
+
+**Segunda fase**
+- Perfis públicos e privados
+- Comentários
+- Curtidas
+
+**Se sobrar tempo**
+- Upload de avatar com recorte, redução e conversão para WebP
+
+**Fora do projeto**
+- Seguir usuários, notificações e recuperação de senha
+
+**Tecnologias:** PHP 8.4 (MVC), MySQL 8.4, PDO, Composer (autoload e phpdotenv), Bootstrap 5, Herd.
+
+## 2. Casos de uso
+
+```mermaid
+flowchart LR
+    V[Visitante]
+    U[Usuário]
+
+    V --> A([Ver feed])
+    V --> B([Ver jogos])
+    V --> C([Ver perfis])
+    V --> D([Cadastrar e entrar])
+
+    U --> A
+    U --> B
+    U --> C
+    U --> E([Gerenciar estante e resenhas])
+    U --> F([Ver e escrever comentários])
+    U --> G([Curtir resenhas])
+    U --> H([Editar perfil])
+```
+
+## 3. Regras
+
+| Regra | Detalhe |
+|---|---|
+| Visitante | Vê feed, jogos e perfis públicos |
+| Interação | Curtir, comentar, resenhar ou ver comentários exige login |
+| Resenha | Uma por usuário e jogo, pode editar e apagar |
+| Nota | Guardada de 1 a 10 (1 = meia estrela, 10 = 5 estrelas), opcional |
+| Status | Quero jogar, jogando ou zerado |
+| Perfil privado | Outros veem só username, foto e aviso |
+| Resenhas de perfil privado | Não aparecem no feed nem na página do jogo |
+| Comentários de perfil privado | Continuam visíveis nas resenhas de outros |
+| Permissões | Cada um só edita ou apaga o que é seu |
+
+## 4. Banco de dados
+
+```mermaid
+erDiagram
+    users ||--o{ reviews : escreve
+    games ||--o{ reviews : recebe
+    reviews ||--o{ comments : tem
+    users ||--o{ comments : faz
+    reviews ||--o{ likes : recebe
+    users ||--o{ likes : da
+
+    users {
+        int id PK
+        varchar username UK
+        varchar email UK
+        varchar password_hash
+        varchar avatar "opcional"
+        boolean is_private
+        datetime created_at
+    }
+    games {
+        int id PK
+        int igdb_id UK
+        varchar title
+        text summary "opcional"
+        varchar developer "opcional"
+        varchar publisher "opcional"
+        varchar platforms "opcional"
+        varchar cover_image_id "opcional"
+        date release_date "opcional"
+    }
+    reviews {
+        int id PK
+        int user_id FK
+        int game_id FK
+        enum status
+        tinyint rating "opcional"
+        text body "opcional"
+        datetime created_at
+        datetime updated_at
+    }
+    comments {
+        int id PK
+        int review_id FK
+        int user_id FK
+        text body
+        datetime created_at
+    }
+    likes {
+        int user_id PK, FK
+        int review_id PK, FK
+    }
+```
+
+- `reviews` guarda a estante e a resenha: sem texto, é só um item na estante.
+- `UNIQUE (user_id, game_id)` em `reviews` garante uma resenha por jogo.
+- A chave composta de `likes` impede curtida repetida.
+- Chaves estrangeiras com `ON DELETE CASCADE`: apagar uma resenha apaga seus comentários e curtidas.
+- O feed e a página do jogo mostram só registros com texto e de perfis públicos.
+
+## 5. Telas
+
+```mermaid
+flowchart TD
+    Feed --> Jogo[Página do jogo]
+    Feed --> Perfil
+    Feed --> Entrar[Login ou cadastro]
+    Busca --> Jogo
+    Jogo --> Form[Formulário de resenha]
+    Jogo --> Resenha[Resenha e comentários]
+    Perfil --> Jogo
+    Perfil --> Editar[Editar perfil]
+```
+
+**Estados a tratar:** feed vazio, busca sem resultado, API fora do ar, perfil privado e página inexistente.
+
+## 6. Rotas
+
+| Método | URL | Controller@ação | Login |
+|---|---|---|---|
+| GET | `/` | FeedController@index | Não |
+| GET, POST | `/register` | AuthController@register | Não |
+| GET, POST | `/login` | AuthController@login | Não |
+| POST | `/logout` | AuthController@logout | Sim |
+| GET | `/games/search` | GameController@search | Não |
+| GET | `/games/{igdbId}` | GameController@show | Não |
+| POST | `/games/{igdbId}/review` | ReviewController@save | Sim |
+| GET | `/reviews/{id}` | ReviewController@show | Sim |
+| POST | `/reviews/{id}/delete` | ReviewController@delete | Sim |
+| POST | `/reviews/{id}/comments` | CommentController@store | Sim |
+| POST | `/comments/{id}/delete` | CommentController@delete | Sim |
+| POST | `/reviews/{id}/like` | LikeController@toggle | Sim |
+| GET | `/users/{username}` | ProfileController@show | Não |
+| GET, POST | `/settings` | ProfileController@edit | Sim |
+
+## 7. Estrutura de pastas
+
+```text
+ludolog/
+├── app/
+│   ├── Controllers/
+│   ├── Models/
+│   ├── Views/
+│   ├── Services/      (IgdbService)
+│   └── Core/          (Database, Router)
+├── database/schema.sql
+├── public/            (index.php, css, js, uploads)
+├── .env               (não vai para o Git)
+├── .env.example
+├── .gitignore
+├── composer.json
+└── README.md
+```
+
+## 8. Segurança
+
+- `password_hash()` e `password_verify()`
+- Consultas preparadas com PDO
+- `htmlspecialchars()` em tudo que vier do usuário ou da API
+- Token CSRF nos formulários
+- `session_regenerate_id(true)` após o login
+- Permissão verificada no servidor, não só escondendo botões
+- Chaves da API apenas no `.env`
+
+## 9. Cronograma
+
+| Dia | Entregas |
+|---|---|
+| 27/12 | Ambiente, pastas, `.env`, banco, rotas, cadastro e login |
+| 28/12 | API, páginas de jogos, resenhas e feed |
+| 29/12 | Perfis, comentários, curtidas, testes, README e apresentação |
+
+**Se atrasar, cortar nesta ordem:** upload de avatar, curtidas, comentários.
+
+## 10. Entrega
+
+**README:** descrição, funcionalidades, tecnologias, instalação, configuração do `.env`, diagrama do banco e capturas de tela.
+
+**Apresentação:**
+1. Problema e ideia
+2. Funcionalidades
+3. Casos de uso e banco de dados
+4. MVC e integração com a API
+5. Segurança
+6. Demonstração ao vivo
+7. Dificuldades e próximos passos
