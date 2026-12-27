@@ -1,11 +1,17 @@
 <?php
 
+use App\Controllers\AuthController;
+use App\Core\Router;
 use Dotenv\Dotenv;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
 Dotenv::createImmutable(dirname(__DIR__))->load();
+session_start();
 
-$db = App\Core\Database::connection();
+// $db = App\Core\Database::connection();
+// echo 'Conectado ao MySQL ' . $db->query('SELECT VERSION()')->fetchColumn();
 
-echo 'Conectado ao MySQL ' . $db->query('SELECT VERSION()')->fetchColumn();
+$router = new Router();
+$router->add('GET', '/register', [AuthController::class, 'showRegister']);
+$router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
