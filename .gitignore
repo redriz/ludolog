@@ -1,0 +1,15 @@
+# Senhas e chaves
+.env
+
+# Dependências do Composer
+/vendor/
+
+# Uploads dos usuários
+/public/uploads/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
