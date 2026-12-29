@@ -41,7 +41,7 @@ class AuthController
         }
 
         if ($errors) {
-            var_dump($errors);
+            require dirname(__DIR__) . '/Views/auth/register.php';
             return;
         }
 
@@ -62,7 +62,8 @@ class AuthController
         $user = User::findByEmail($email);
 
         if (!$user || !password_verify($password, $user['password_hash'])) {
-            echo 'E-mail ou palavra-passe incorretos.';
+            $error = 'E-mail ou palavra-passe incorretos.';
+            require dirname(__DIR__) . '/Views/auth/login.php';
             return;
         }
 
