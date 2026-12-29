@@ -58,4 +58,46 @@ class IgdbService
 
         return json_decode($response, true);
     }
+
+    public static function find(int $id): ?array
+    {
+        $result = self::post(
+            'https://api.igdb.com/v4/games',
+            "fields name, summary, first_release_date, cover.image_id, platforms.name, 
+            involved_companies.developer, involved_companies.publisher, 
+            involved_companies.company.name; where id = $id;",
+            [
+                'Client-ID: ' . $_ENV['IGDB_CLIENT_ID'],
+                'Authorization: Bearer ' . self::token(),
+            ]
+        );
+
+        if (!$result) {
+            return null;
+        }
+
+        $game = $result[0];
+        $developers = [];
+        $publishers = [];
+
+        foreach ($game['involved_companies'] ?? [] as $item) {
+            if ($item['developer']) {
+                $developers[] = $item['company']['name'];
+            }
+            if ($item['publisher']) {
+                $publishers[] = $item['company']['name'];
+            }
+        }
+
+        return [
+            'igdb_id' => $id,
+            'title' => $game['name'],
+            'summary' => $game['summary'] ?? null,
+            'developer' => mb_substr(implode(', ', $developers), 0, 255),
+            'publisher' => mb_substr(implode(', ', $publishers), 0, 255),
+            'platforms' => mb_substr(implode(', ', array_column($game['platforms'] ?? [], 'name')), 0, 500),
+            'cover_image_id' => $game['cover']['image_id'] ?? null,
+            'release_date' => isset($game['first_release_date']) ? gmdate('Y-m-d', $game['first_release_date']) : null,
+        ];
+    }
 }
