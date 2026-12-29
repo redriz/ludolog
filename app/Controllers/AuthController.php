@@ -54,7 +54,6 @@ class AuthController
 
     public function showLogin(): void
     {
-        // Lê a mensagem e apaga-a, para aparecer só uma vez
         $success = $_SESSION['success'] ?? null;
         unset($_SESSION['success']);
 

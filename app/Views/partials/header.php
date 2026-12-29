@@ -1,5 +1,4 @@
 <?php
-// Topo comum a todas as páginas. Cada view define $title antes de o incluir.
 $loggedIn = isset($_SESSION['user_id']);
 ?>
 <!DOCTYPE html>
