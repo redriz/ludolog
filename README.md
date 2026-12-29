@@ -2,7 +2,7 @@
 
 Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd. Projeto final de curso.
 
-> Em desenvolvimento.
+> Em desenvolvimento. Marque cada funcionalidade quando estiver pronta e testada.
 
 ## Funcionalidades
 
@@ -20,7 +20,7 @@ Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd. Projeto 
 - PHP 8.4 (padrão MVC, PDO)
 - MySQL 8.4
 - Composer (autoload PSR-4 e vlucas/phpdotenv)
-- Bootstrap 5
+- Tailwind CSS e DaisyUI (via CDN)
 - Laravel Herd como servidor local (o projeto não usa o framework Laravel)
 
 ## Requisitos

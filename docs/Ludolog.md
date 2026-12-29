@@ -21,7 +21,7 @@ Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd.
 **Fora do projeto**
 - Seguir usuários, notificações e recuperação de senha
 
-**Tecnologias:** PHP 8.4 (MVC), MySQL 8.4, PDO, Composer (autoload e phpdotenv), Bootstrap 5, Herd.
+**Tecnologias:** PHP 8.4 (MVC), MySQL 8.4, PDO, Composer (autoload e phpdotenv), Tailwind CSS e DaisyUI (via CDN), Herd.
 
 ## 2. Casos de uso
 
@@ -196,9 +196,13 @@ ludolog/
 
 | Dia | Entregas |
 |---|---|
-| 27/12 | Ambiente, pastas, `.env`, banco, rotas, cadastro e login |
-| 28/12 | API, páginas de jogos, resenhas e feed |
-| 29/12 | Perfis, comentários, curtidas, testes, README e apresentação |
+| 27/12 (feito) | Ambiente, banco, rotas, cadastro e login |
+| 28 e 29/12 | API IGDB, busca e página do jogo |
+| 30/12 | Estante e resenhas (CRUD) e feed |
+| 31/12 | Perfis, privacidade e comentários |
+| 01/01 | Curtidas e visual com DaisyUI |
+| 02/01 | Upload de avatar (se der), testes, README e apresentação |
+| 03/01 | Margem para correções e entrega |
 
 **Se atrasar, cortar nesta ordem:** upload de avatar, curtidas em comentários, curtidas em resenhas, comentários.
 
