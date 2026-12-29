@@ -1,6 +1,7 @@
 <?php
 
 use App\Controllers\AuthController;
+use App\Controllers\GameController;
 use App\Core\Router;
 use Dotenv\Dotenv;
 
@@ -17,5 +18,7 @@ $router->add('GET', '/register', [AuthController::class, 'showRegister']);
 $router->add('POST', '/register', [AuthController::class, 'register']);
 $router->add('GET', '/login', [AuthController::class, 'showLogin']);
 $router->add('POST', '/login', [AuthController::class, 'login']);
+
+$router->add('GET', '/games/search', [GameController::class, 'search']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
