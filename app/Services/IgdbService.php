@@ -10,14 +10,19 @@ class IgdbService
     {
         $term = str_replace(['"', '\\'], '', $term);
 
-        return self::post(
+        $games = self::post(
             'https://api.igdb.com/v4/games',
-            "search \"$term\"; fields name, cover.image_id; limit 12;",
+            "search \"$term\"; fields name, cover.image_id, total_rating_count;
+            where version_parent = null & game_type = (0,8,9,10); limit 50;",
             [
                 'Client-ID: ' . $_ENV['IGDB_CLIENT_ID'],
                 'Authorization: Bearer ' . self::token(),
             ]
         );
+
+        usort($games, fn($a, $b) => ($b['total_rating_count'] ?? 0) <=> ($a['total_rating_count'] ?? 0));
+
+        return array_slice($games, 0, 12);
     }
 
     private static function token(): string
