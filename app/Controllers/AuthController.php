@@ -70,6 +70,8 @@ class AuthController
 
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user['id'];
-        echo 'Bem-vindo, ' . htmlspecialchars($user['username']);
+        
+        header('Location: /games/search');
+        exit;
     }
 }
