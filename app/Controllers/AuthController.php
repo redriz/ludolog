@@ -21,11 +21,11 @@ class AuthController
         $errors = [];
 
         if (!preg_match('/^[a-zA-Z0-9_]{3,30}$/', $username)) {
-            $errors[] = 'O ID deve ter de 3 a 30 letras, números ou _.';
+            $errors[] = 'O nome de utilizador deve ter de 3 a 30 letras sem acentos, números ou _.';
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors[] = 'Insira um email válido.';
+            $errors[] = 'Introduza um e-mail válido.';
         }
 
         if (preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).{8,16}$/u', $password) !== 1) {
@@ -37,7 +37,7 @@ class AuthController
         }
 
         if (!$errors && User::exists($username, $email)) {
-            $errors[] = 'Usuário ou e-mail já cadastrado.';
+            $errors[] = 'O nome de utilizador ou o e-mail já está registado.';
         }
 
         if ($errors) {
@@ -46,11 +46,18 @@ class AuthController
         }
 
         User::create($username, $email, $password);
-        echo 'Conta criada!';
+
+        $_SESSION['success'] = 'Conta criada! Já pode entrar.';
+        header('Location: /login');
+        exit;
     }
 
     public function showLogin(): void
     {
+        // Lê a mensagem e apaga-a, para aparecer só uma vez
+        $success = $_SESSION['success'] ?? null;
+        unset($_SESSION['success']);
+
         require dirname(__DIR__) . '/Views/auth/login.php';
     }
 

@@ -1,54 +1,51 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Criar conta · Ludolog</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-body-tertiary">
-    <main class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
-                <h1 class="text-center mb-4">Ludolog</h1>
-                <div class="card shadow-sm">
-                    <div class="card-body p-4">
-                        <h2 class="h4 mb-3">Criar conta</h2>
-                        <?php if (!empty($errors)): ?>
-                            <div class="alert alert-danger">
-                                <?php foreach ($errors as $error): ?>
-                                    <div><?= htmlspecialchars($error) ?></div>
-                                <?php endforeach; ?>
-                            </div>
-                        <?php endif; ?>
+<?php
+$title = 'Criar conta';
+require dirname(__DIR__) . '/partials/header.php';
+?>
 
-                        <form action="/register" method="post">
-                            <div class="mb-3">
-                                <label for="username" class="form-label">ID de usuário</label>
-                                <input id="username" name="username" type="text" class="form-control" required maxlength="30"
-                                   value="<?= htmlspecialchars($username ?? '') ?>">
-                            </div>
-                            <div class="mb-3">
-                                <label for="email" class="form-label">E-mail</label>
-                                <input id="email" name="email" type="email" class="form-control" required
-                                   value="<?= htmlspecialchars($email ?? '') ?>">
-                            </div>
-                            <div class="mb-3">
-                                <label for="password" class="form-label">Palavra-passe</label>
-                                <input id="password" name="password" type="password" class="form-control" required minlength="8" maxlength="72">
-                            </div>
-                            <div class="mb-3">
-                                <label for="password_confirm" class="form-label">Confirme a palavra-passe</label>
-                                <input id="password_confirm" name="password_confirm" type="password" class="form-control" required minlength="8" maxlength="72">
-                            </div>
-                            <button type="submit" class="btn btn-primary w-100">Criar conta</button>
-                        </form>
+<div class="card bg-base-100 border border-base-300 max-w-sm mx-auto">
+    <div class="card-body">
+        <h1 class="text-2xl font-bold mb-2">Criar conta</h1>
 
-                        <p class="text-center mt-3 mb-0">Já tem conta? <a href="/login">Entrar</a></p>
-                    </div>
-                </div>
+        <?php if (!empty($errors)): ?>
+            <div role="alert" class="alert alert-error alert-soft">
+                <ul class="flex flex-col gap-1">
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= htmlspecialchars($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
-        </div>
-    </main>
-</body>
-</html>
+        <?php endif; ?>
+
+        <form action="/register" method="post" class="flex flex-col gap-4">
+            <div>
+                <label for="username" class="block mb-1">Nome de utilizador</label>
+                <input id="username" name="username" type="text" class="input w-full" required
+                       minlength="3" maxlength="30" autocomplete="username" aria-describedby="username-help"
+                       value="<?= htmlspecialchars($username ?? '') ?>">
+                <p id="username-help" class="text-sm text-base-content/70 mt-1">3 a 30 letras sem acentos, números ou _.</p>
+            </div>
+            <div>
+                <label for="email" class="block mb-1">E-mail</label>
+                <input id="email" name="email" type="email" class="input w-full" required autocomplete="email"
+                       value="<?= htmlspecialchars($email ?? '') ?>">
+            </div>
+            <div>
+                <label for="password" class="block mb-1">Palavra-passe</label>
+                <input id="password" name="password" type="password" class="input w-full" required
+                       minlength="8" maxlength="16" autocomplete="new-password" aria-describedby="password-help">
+                <p id="password-help" class="text-sm text-base-content/70 mt-1">8 a 16 caracteres, com maiúsculas, minúsculas e um caráter especial.</p>
+            </div>
+            <div>
+                <label for="password_confirm" class="block mb-1">Confirmar palavra-passe</label>
+                <input id="password_confirm" name="password_confirm" type="password" class="input w-full" required
+                       minlength="8" maxlength="16" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn btn-accent w-full">Criar conta</button>
+        </form>
+
+        <p class="text-center mt-2">Já tem conta? <a href="/login" class="link">Entrar</a></p>
+    </div>
+</div>
+
+<?php require dirname(__DIR__) . '/partials/footer.php'; ?>

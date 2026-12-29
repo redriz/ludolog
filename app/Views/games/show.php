@@ -1,50 +1,40 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($game['title']) ?> - Ludolog</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="container py-4">
-    <a href="/games/search" class="btn btn-outline-secondary btn-sm mb-4">← Buscar jogos</a>
+<?php
+$title = $game['title'];
+require dirname(__DIR__) . '/partials/header.php';
+?>
 
-    <div class="row g-4">
-        <div class="col-8 col-md-3 mx-auto">
-            <?php if ($game['cover_image_id']): ?>
-                <img class="img-fluid rounded shadow" alt="Capa do jogo"
-                     src="https://images.igdb.com/igdb/image/upload/t_cover_big/<?= htmlspecialchars($game['cover_image_id']) ?>.jpg">
-            <?php else: ?>
-                <div class="ratio ratio-1x1 bg-secondary-subtle rounded">
-                    <div class="d-flex align-items-center justify-content-center">Sem capa</div>
-                </div>
-            <?php endif; ?>
-        </div>
-
-        <div class="col-12 col-md-9">
-            <h1><?= htmlspecialchars($game['title']) ?></h1>
-
-            <div class="mb-3">
-                <?php foreach (array_filter(explode(', ', $game['platforms'] ?? '')) as $platform): ?>
-                    <span class="badge text-bg-secondary"><?= htmlspecialchars($platform) ?></span>
-                <?php endforeach; ?>
-            </div>
-
-            <p><?= nl2br(htmlspecialchars($game['summary'] ?? 'Sem sinopse.')) ?></p>
-
-            <dl class="row">
-                <dt class="col-sm-3">Desenvolvedora</dt>
-                <dd class="col-sm-9"><?= htmlspecialchars($game['developer'] ?: 'Não informada') ?></dd>
-
-                <dt class="col-sm-3">Publisher</dt>
-                <dd class="col-sm-9"><?= htmlspecialchars($game['publisher'] ?: 'Não informada') ?></dd>
-
-                <dt class="col-sm-3">Lançamento</dt>
-                <dd class="col-sm-9">
-                    <?= $game['release_date'] ? date('d/m/Y', strtotime($game['release_date'])) : 'Não informado' ?>
-                </dd>
-            </dl>
-        </div>
+<div class="grid md:grid-cols-[16rem_1fr] gap-8">
+    <div class="w-48 md:w-full mx-auto">
+        <?php if ($game['cover_image_id']): ?>
+            <img class="w-full rounded-box" alt="Capa de <?= htmlspecialchars($game['title']) ?>"
+                 src="https://images.igdb.com/igdb/image/upload/t_cover_big/<?= htmlspecialchars($game['cover_image_id']) ?>.jpg">
+        <?php else: ?>
+            <div class="w-full aspect-[3/4] rounded-box bg-base-300 flex items-center justify-center text-base-content/70">Sem capa</div>
+        <?php endif; ?>
     </div>
-</body>
-</html>
+
+    <div>
+        <h1 class="text-3xl font-bold mb-3"><?= htmlspecialchars($game['title']) ?></h1>
+
+        <div class="flex flex-wrap gap-2 mb-6">
+            <?php foreach (array_filter(explode(', ', $game['platforms'] ?? '')) as $platform): ?>
+                <span class="badge badge-neutral h-auto"><?= htmlspecialchars($platform) ?></span>
+            <?php endforeach; ?>
+        </div>
+
+        <p class="max-w-prose leading-relaxed mb-6"><?= nl2br(htmlspecialchars($game['summary'] ?? 'Sem sinopse.')) ?></p>
+
+        <dl class="grid sm:grid-cols-[8rem_1fr] gap-x-4 gap-y-1">
+            <dt class="text-base-content/70">Estúdio</dt>
+            <dd class="mb-2"><?= htmlspecialchars($game['developer'] ?: 'Sem informação') ?></dd>
+
+            <dt class="text-base-content/70">Editora</dt>
+            <dd class="mb-2"><?= htmlspecialchars($game['publisher'] ?: 'Sem informação') ?></dd>
+
+            <dt class="text-base-content/70">Lançamento</dt>
+            <dd class="mb-2"><?= $game['release_date'] ? date('d/m/Y', strtotime($game['release_date'])) : 'Sem informação' ?></dd>
+        </dl>
+    </div>
+</div>
+
+<?php require dirname(__DIR__) . '/partials/footer.php'; ?>

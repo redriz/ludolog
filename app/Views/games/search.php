@@ -1,32 +1,32 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Buscar jogos - Ludolog</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="container py-4">
-    <form action="/games/search" method="get" class="input-group mb-4">
-        <input name="q" class="form-control" placeholder="Nome do jogo"
-               value="<?= htmlspecialchars($term) ?>">
-        <button class="btn btn-primary">Buscar</button>
-    </form>
+<?php
+$title = 'Pesquisar jogos';
+require dirname(__DIR__) . '/partials/header.php';
+?>
 
-    <?php if ($term !== '' && !$games): ?>
-        <p>Nenhum jogo encontrado.</p>
-    <?php endif; ?>
+<h1 class="text-2xl font-bold mb-4">Pesquisar jogos</h1>
 
-    <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-3">
-        <?php foreach ($games as $game): ?>
-            <a class="col text-decoration-none" href="/games/<?= (int) $game['id'] ?>">
-                <?php if (isset($game['cover'])): ?>
-                    <img class="img-fluid rounded" alt=""
-                         src="https://images.igdb.com/igdb/image/upload/t_cover_big/<?= htmlspecialchars($game['cover']['image_id']) ?>.jpg">
-                <?php endif; ?>
-                <p class="small mt-1"><?= htmlspecialchars($game['name']) ?></p>
-            </a>
-        <?php endforeach; ?>
-    </div>
-</body>
-</html>
+<form action="/games/search" method="get" class="join w-full max-w-xl mb-8">
+    <input name="q" type="search" class="input join-item flex-1" placeholder="Nome do jogo"
+           aria-label="Nome do jogo" value="<?= htmlspecialchars($term) ?>">
+    <button type="submit" class="btn btn-accent join-item">Pesquisar</button>
+</form>
+
+<?php if ($term !== '' && !$games): ?>
+    <p>Nenhum jogo encontrado para “<?= htmlspecialchars($term) ?>”.</p>
+<?php endif; ?>
+
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+    <?php foreach ($games as $game): ?>
+        <a href="/games/<?= (int) $game['id'] ?>" class="group">
+            <?php if (isset($game['cover'])): ?>
+                <img class="w-full aspect-[3/4] object-cover rounded-box group-hover:opacity-80" alt=""
+                     src="https://images.igdb.com/igdb/image/upload/t_cover_big/<?= htmlspecialchars($game['cover']['image_id']) ?>.jpg">
+            <?php else: ?>
+                <div class="w-full aspect-[3/4] rounded-box bg-base-300 flex items-center justify-center text-base-content/70">Sem capa</div>
+            <?php endif; ?>
+            <p class="text-sm mt-2 group-hover:underline"><?= htmlspecialchars($game['name']) ?></p>
+        </a>
+    <?php endforeach; ?>
+</div>
+
+<?php require dirname(__DIR__) . '/partials/footer.php'; ?>

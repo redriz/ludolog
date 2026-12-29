@@ -1,0 +1,8 @@
+    </main>
+
+    <footer class="border-t border-base-300 py-6 px-4 text-center text-sm text-base-content/70">
+        Dados e capas dos jogos fornecidos por
+        <a href="https://www.igdb.com" class="link" target="_blank" rel="noopener">IGDB</a>.
+    </footer>
+</body>
+</html>
