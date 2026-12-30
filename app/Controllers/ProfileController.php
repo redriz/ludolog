@@ -9,6 +9,8 @@ use App\Models\User;
 
 class ProfileController
 {
+    private const PER_PAGE = 15;
+
     public function show(string $username): void
     {
         unset($_SESSION['return_to']);
@@ -22,7 +24,11 @@ class ProfileController
 
         $isOwner = (int) $user['id'] === (int) ($_SESSION['user_id'] ?? 0);
         $canView = $isOwner || !$user['is_private'];
-        $reviews = $canView ? Review::findByUser((int) $user['id']) : [];
+        $page = min(100, max(1, (int) ($_GET['pagina'] ?? 1)));
+        $limit = $page * self::PER_PAGE;
+        $reviews = $canView ? Review::findByUser((int) $user['id'], $limit + 1) : [];
+        $hasMore = count($reviews) > $limit;
+        $reviews = array_slice($reviews, 0, $limit);
         $likedReviews = Like::reviewIds((int) ($_SESSION['user_id'] ?? 0));
 
         require dirname(__DIR__) . '/Views/users/show.php';

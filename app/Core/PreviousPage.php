@@ -6,10 +6,14 @@ class PreviousPage
 {
     public static function path(string $fallback): string
     {
-        $path = parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH) ?: '';
+        $url = parse_url($_SERVER['HTTP_REFERER'] ?? '') ?: [];
+        $path = $url['path'] ?? '';
 
         if (preg_match('#^/(games/\d+|users/\w+|reviews/\d+)?$#D', $path)) {
-            return $path;
+            parse_str($url['query'] ?? '', $query);
+            $page = (int) ($query['pagina'] ?? 1);
+
+            return $page > 1 ? "$path?pagina=$page" : $path;
         }
 
         return $fallback;

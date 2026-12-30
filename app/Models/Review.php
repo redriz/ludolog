@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use PDO;
 
 class Review
 {
@@ -67,9 +68,9 @@ class Review
         return $stmt->fetchAll();
     }
 
-    public static function recent(): array
+    public static function recent(int $limit): array
     {
-        $stmt = Database::connection()->query(
+        $stmt = Database::connection()->prepare(
             'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id,
                 (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count,
                 (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS like_count
@@ -78,13 +79,15 @@ class Review
             JOIN games ON games.id = reviews.game_id
             WHERE reviews.body IS NOT NULL AND users.is_private = 0 AND users.deleted_at IS NULL
             ORDER BY reviews.created_at DESC, reviews.id DESC
-            LIMIT 20'
+            LIMIT ?'
         );
+        $stmt->bindValue(1, $limit, PDO::PARAM_INT);
+        $stmt->execute();
 
         return $stmt->fetchAll();
     }
 
-    public static function findByUser(int $userId): array
+    public static function findByUser(int $userId, int $limit): array
     {
         $stmt = Database::connection()->prepare(
             'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id,
@@ -94,9 +97,12 @@ class Review
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
             WHERE reviews.user_id = ?
-            ORDER BY reviews.created_at DESC, reviews.id DESC'
+            ORDER BY reviews.created_at DESC, reviews.id DESC
+            LIMIT ?'
         );
-        $stmt->execute([$userId]);
+        $stmt->bindValue(1, $userId, PDO::PARAM_INT);
+        $stmt->bindValue(2, $limit, PDO::PARAM_INT);
+        $stmt->execute();
 
         return $stmt->fetchAll();
     }

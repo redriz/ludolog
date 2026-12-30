@@ -19,6 +19,8 @@ require dirname(__DIR__) . '/partials/header.php';
         }
         ?>
     </div>
+
+    <?php require dirname(__DIR__) . '/partials/show-more.php'; ?>
 </div>
 
 <?php
