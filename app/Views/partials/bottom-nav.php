@@ -12,7 +12,11 @@ $unreadCount = \App\Core\HeaderData::$unreadCount;
         <a href="<?= $path ?>" class="grid place-items-center [&_svg]:size-6 <?= $currentPath === $path ? 'text-accent' : '' ?>"
            aria-label="<?= $label ?><?= $hasUnread ? ' (' . $unreadCount . ' por ler)' : '' ?>" <?= $currentPath === $path ? 'aria-current="page"' : '' ?>>
             <span class="relative">
-                <?php require dirname(__DIR__) . "/icons/$icon.svg"; ?>
+                <?php if ($loggedIn && $icon === 'user'): ?>
+                    <?= \App\Core\Avatar::html($_SESSION['username'] ?? '?', \App\Core\HeaderData::$avatar, 'size-7 text-sm text-base-content ' . ($currentPath === $path ? 'outline-[var(--color-accent)]!' : '')) ?>
+                <?php else: ?>
+                    <?php require dirname(__DIR__) . "/icons/$icon.svg"; ?>
+                <?php endif; ?>
                 <?php if ($hasUnread): ?>
                     <span class="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-error text-error-content text-[0.625rem] leading-4 font-bold text-center"><?= $unreadCount > 99 ? '99+' : $unreadCount ?></span>
                 <?php endif; ?>
