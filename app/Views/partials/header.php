@@ -31,6 +31,7 @@ $loggedIn = isset($_SESSION['user_id']);
             <div class="flex items-center justify-end gap-2">
                 <?php if ($loggedIn): ?>
                     <?php $menuName = $_SESSION['username'] ?? 'Conta'; ?>
+                    <?php require __DIR__ . '/notifications-menu.php'; ?>
                     <details id="user-menu" class="dropdown dropdown-end">
                         <summary data-tip="Menu da conta" class="btn btn-ghost btn-sm h-10 px-2 gap-2 tooltip tooltip-left inline-flex! sm:before:hidden! sm:after:hidden!" aria-label="Menu de <?= htmlspecialchars($menuName) ?>">
                             <span class="avatar avatar-placeholder" aria-hidden="true">
