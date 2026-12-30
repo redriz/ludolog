@@ -18,9 +18,9 @@ require dirname(__DIR__) . '/partials/header.php';
         <form action="/login" method="post" class="flex flex-col gap-4">
             <?= \App\Core\Csrf::field() ?>
             <div>
-                <label for="email" class="block mb-1">E-mail</label>
-                <input id="email" name="email" type="email" class="input w-full" required autocomplete="email"
-                       value="<?= htmlspecialchars($email ?? '') ?>">
+                <label for="login" class="block mb-1">E-mail ou nome de utilizador</label>
+                <input id="login" name="login" type="text" class="input w-full" required autocomplete="username"
+                       autocapitalize="none" spellcheck="false" value="<?= htmlspecialchars($login ?? '') ?>">
             </div>
             <div>
                 <label for="password" class="block mb-1">Palavra-passe</label>

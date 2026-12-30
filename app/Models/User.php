@@ -150,6 +150,11 @@ class User
         return $stmt->fetch() ?: null;
     }
 
+    public static function findByLogin(string $login): ?array
+    {
+        return str_contains($login, '@') ? self::findByEmail($login) : self::findByUsername($login);
+    }
+
     public static function findByEmail(string $email): ?array
     {
         $stmt = Database::connection()->prepare('SELECT * FROM users WHERE email = ? AND deleted_at IS NULL');

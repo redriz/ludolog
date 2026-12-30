@@ -56,9 +56,7 @@ class AuthController
 
         User::create($username, $email, $password);
 
-        $_SESSION['success'] = 'Conta criada! Já pode entrar.';
-        header('Location: /login');
-        exit;
+        $this->startSession(User::findByEmail($email));
     }
 
     public function showLogin(): void
@@ -75,18 +73,31 @@ class AuthController
     {
         $this->requireGuest();
 
-        $email = trim($_POST['email'] ?? '');
+        $login = trim($_POST['login'] ?? '');
         $password = $_POST['password'] ?? '';
 
-        $user = User::findByEmail($email);
+        $user = User::findByLogin($login);
 
         if (!$user || !password_verify($password, $user['password_hash'])) {
-            $error = 'E-mail ou palavra-passe incorretos.';
+            $error = 'Os dados de acesso estão incorretos.';
             require dirname(__DIR__) . '/Views/auth/login.php';
             return;
         }
 
+        $this->startSession($user);
+    }
 
+    public function logout(): void
+    {
+        $_SESSION = [];
+        session_regenerate_id(true);
+
+        header('Location: /');
+        exit;
+    }
+
+    private function startSession(array $user): never
+    {
         session_regenerate_id(true);
         unset($_SESSION['csrf_token']);
         $_SESSION['user_id'] = $user['id'];
@@ -96,15 +107,6 @@ class AuthController
         unset($_SESSION['return_to']);
 
         header('Location: ' . $destination);
-        exit;
-    }
-
-    public function logout(): void
-    {
-        $_SESSION = [];
-        session_regenerate_id(true);
-
-        header('Location: /');
         exit;
     }
 
