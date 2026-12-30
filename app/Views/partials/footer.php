@@ -4,5 +4,7 @@
         Dados e capas dos jogos fornecidos por
         <a href="https://www.igdb.com" class="link" target="_blank" rel="noopener">IGDB</a>.
     </footer>
+
+    <?php require __DIR__ . '/search-modal.php'; ?>
 </body>
 </html>

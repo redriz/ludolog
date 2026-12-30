@@ -12,7 +12,7 @@ class IgdbService
 
         $games = self::post(
             'https://api.igdb.com/v4/games',
-            "search \"$term\"; fields name, cover.image_id, total_rating_count;
+            "search \"$term\"; fields name, cover.image_id, total_rating_count, first_release_date;
             where version_parent = null & game_type = (0,8,9,10); limit 50;",
             [
                 'Client-ID: ' . $_ENV['IGDB_CLIENT_ID'],

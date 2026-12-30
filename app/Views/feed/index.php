@@ -8,7 +8,7 @@ require dirname(__DIR__) . '/partials/header.php';
 
     <?php if (!$reviews): ?>
         <p class="mb-4">Ainda não há resenhas. Pesquise um jogo e escreva a primeira.</p>
-        <a href="/games/search" class="btn btn-accent">Pesquisar jogos</a>
+        <a href="/games/search" data-open-search class="btn btn-accent">Pesquisar jogos</a>
     <?php endif; ?>
 
     <div class="flex flex-col gap-4">

@@ -50,6 +50,7 @@ $router->add('POST', '/login', [AuthController::class, 'login']);
 $router->add('POST', '/logout', [AuthController::class, 'logout']);
 
 $router->add('GET', '/games/search', [GameController::class, 'search']);
+$router->add('GET', '/games/suggestions', [GameController::class, 'suggestions']);
 $router->add('GET', '/games/{id}', [GameController::class, 'show']);
 $router->add('POST', '/games/{id}/review', [ReviewController::class, 'save']);
 $router->add('GET', '/reviews/{id}', [ReviewController::class, 'show']);
