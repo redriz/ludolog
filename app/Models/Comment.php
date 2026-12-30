@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use PDO;
 
 class Comment
 {
@@ -27,6 +28,25 @@ class Comment
         $stmt->execute([$reviewId]);
 
         return Mention::attachToComments($stmt->fetchAll());
+    }
+
+    public static function findByUser(int $userId, int $limit): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT comments.id, comments.body, comments.created_at, games.title, users.username AS review_author
+            FROM comments
+            JOIN reviews ON reviews.id = comments.review_id
+            JOIN games ON games.id = reviews.game_id
+            JOIN users ON users.id = reviews.user_id
+            WHERE comments.user_id = ?
+            ORDER BY comments.created_at DESC, comments.id DESC
+            LIMIT ?'
+        );
+        $stmt->bindValue(1, $userId, PDO::PARAM_INT);
+        $stmt->bindValue(2, $limit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
     }
 
     public static function create(int $reviewId, int $userId, string $body, ?int $parentId = null): int

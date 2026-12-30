@@ -44,7 +44,8 @@
 
     <h3>7. Quem pode ver os seus dados</h3>
     <ul>
-        <li><strong>Outras pessoas:</strong> o nome de utilizador e a foto de perfil são públicos, mesmo num perfil privado. As resenhas e o número de seguidores também, exceto se o perfil for privado: nesse caso só os vê quem aceitar como seguidor. Os comentários são visíveis para quem tem conta, mesmo que o seu perfil seja privado. O e-mail nunca é mostrado a outras pessoas.</li>
+        <li><strong>Outras pessoas:</strong> o nome de utilizador e a foto de perfil são públicos, mesmo num perfil privado. As resenhas e o número de seguidores também, exceto se o perfil for privado: nesse caso só os vê quem aceitar como seguidor. Os comentários são visíveis para quem tem conta, mesmo que o seu perfil seja privado. O e-mail nunca é mostrado a outros utilizadores.</li>
+        <li><strong>Administração do site:</strong> para gerir contas e moderar conteúdo, vê o e-mail, as resenhas e os comentários de todas as contas, mesmo de perfis privados. Pode corrigir o nome de utilizador e o e-mail, remover a foto de perfil, apagar conteúdo e desativar ou eliminar contas.</li>
         <li><strong>IGDB (Twitch):</strong> os termos que pesquisa são enviados pelo nosso servidor, sem o identificar. As capas são carregadas diretamente dos servidores do IGDB, que recebem o seu endereço IP.</li>
         <li><strong>jsDelivr:</strong> fornece ficheiros de estilo, código e tipos de letra, e recebe o seu endereço IP.</li>
     </ul>
@@ -66,5 +67,5 @@
     <p>Pode pedir o acesso aos seus dados, a retificação, o apagamento, a limitação do tratamento e a portabilidade, e pode opor-se ao tratamento baseado em interesse legítimo. Respondemos no prazo de um mês. Se considerar que os seus direitos não foram respeitados, pode apresentar reclamação à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" class="link" target="_blank" rel="noopener">www.cnpd.pt</a>).</p>
 
     <h3>11. Segurança</h3>
-    <p>As palavras-passe são guardadas como hash, os formulários têm proteção contra pedidos falsos e só o próprio pode editar o que é seu. Nenhum sistema é totalmente seguro, por isso use uma palavra-passe que não utilize noutros sites.</p>
+    <p>As palavras-passe são guardadas como hash, os formulários têm proteção contra pedidos falsos e as resenhas e os comentários só podem ser editados por quem os escreveu. Nenhum sistema é totalmente seguro, por isso use uma palavra-passe que não utilize noutros sites.</p>
 </div>

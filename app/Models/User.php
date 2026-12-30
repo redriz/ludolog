@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use PDO;
 
 class User
 {
@@ -46,6 +47,73 @@ class User
         );
         $stmt->execute([$id]);
         Ranking::refreshGames();
+    }
+
+    public static function status(array $user): string
+    {
+        if ($user['deleted_at'] === null) {
+            return 'active';
+        }
+
+        return str_ends_with($user['email'], '@ludo.log') ? 'deleted' : 'disabled';
+    }
+
+    public static function disable(int $id): void
+    {
+        $stmt = Database::connection()->prepare('UPDATE users SET deleted_at = NOW() WHERE id = ?');
+        $stmt->execute([$id]);
+        Ranking::refreshGames();
+    }
+
+    public static function enable(int $id): void
+    {
+        $stmt = Database::connection()->prepare('UPDATE users SET deleted_at = NULL WHERE id = ?');
+        $stmt->execute([$id]);
+        Ranking::refreshGames();
+    }
+
+    public static function updateIdentity(int $id, string $username, string $email): void
+    {
+        $stmt = Database::connection()->prepare('UPDATE users SET username = ?, email = ? WHERE id = ?');
+        $stmt->execute([$username, $email, $id]);
+    }
+
+    public static function adminList(string $term, int $limit): array
+    {
+        $term = '%' . addcslashes($term, '%_\\') . '%';
+        $stmt = Database::connection()->prepare(
+            'SELECT users.id, users.username, users.email, users.avatar, users.is_admin, users.deleted_at,
+                (SELECT COUNT(*) FROM reviews WHERE reviews.user_id = users.id) AS review_count,
+                (SELECT COUNT(*) FROM comments WHERE comments.user_id = users.id) AS comment_count
+            FROM users
+            WHERE users.username LIKE ? OR users.email LIKE ?
+            ORDER BY users.created_at DESC, users.id DESC
+            LIMIT ?'
+        );
+        $stmt->bindValue(1, $term);
+        $stmt->bindValue(2, $term);
+        $stmt->bindValue(3, $limit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+    public static function findAny(int $id): ?array
+    {
+        $stmt = Database::connection()->prepare('SELECT * FROM users WHERE id = ?');
+        $stmt->execute([$id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    public static function findDisabledByLogin(string $login): ?array
+    {
+        $column = str_contains($login, '@') ? 'email' : 'username';
+        $stmt = Database::connection()->prepare("SELECT * FROM users WHERE $column = ? AND deleted_at IS NOT NULL");
+        $stmt->execute([$login]);
+        $user = $stmt->fetch();
+
+        return $user && self::status($user) === 'disabled' ? $user : null;
     }
 
     public static function isValidPassword(string $password): bool

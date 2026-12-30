@@ -3,6 +3,7 @@ $statusLabel = \App\Models\Review::STATUSES[$item['status']];
 $showGame ??= false;
 $isFullPage ??= false;
 $isAuthor = (int) $item['user_id'] === (int) ($_SESSION['user_id'] ?? 0);
+$canDelete = $isAuthor || \App\Core\Auth::isAdmin();
 $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || substr_count($item['body'] ?? '', "\n") > 5);
 ?>
 <article id="review-<?= (int) $item['id'] ?>" class="card bg-base-100 border border-base-300">
@@ -21,21 +22,23 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
                     <a href="/games/<?= (int) $item['igdb_id'] ?>" class="sm:text-lg leading-tight font-bold line-clamp-2 break-words hover:underline"><?= htmlspecialchars($item['title']) ?></a>
                 <?php endif; ?>
             </div>
-            <?php if ($isAuthor): ?>
+            <?php if ($canDelete): ?>
                 <details class="dropdown dropdown-end -mr-2 sm:-mr-3">
                     <summary class="btn btn-ghost btn-sm btn-square tooltip inline-flex!" data-tip="Opções" aria-label="Opções da resenha">
                         <?php require dirname(__DIR__) . '/icons/ellipsis-vertical.svg'; ?>
                     </summary>
                     <ul class="menu dropdown-content z-20 mt-2 w-40 p-2 rounded-box bg-base-100 border border-base-300">
-                        <li>
-                            <button type="button" class="cursor-pointer" data-open-review
-                                    data-action="/games/<?= (int) ($item['igdb_id'] ?? $game['igdb_id']) ?>/review" data-title="Editar resenha"
-                                    data-game="<?= htmlspecialchars($item['title'] ?? $game['title']) ?>" data-status="<?= $item['status'] ?>"
-                                    data-rating="<?= (int) $item['rating'] ?>" data-body="<?= htmlspecialchars($item['body'] ?? '') ?>">
-                                <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
-                                Editar
-                            </button>
-                        </li>
+                        <?php if ($isAuthor): ?>
+                            <li>
+                                <button type="button" class="cursor-pointer" data-open-review
+                                        data-action="/games/<?= (int) ($item['igdb_id'] ?? $game['igdb_id']) ?>/review" data-title="Editar resenha"
+                                        data-game="<?= htmlspecialchars($item['title'] ?? $game['title']) ?>" data-status="<?= $item['status'] ?>"
+                                        data-rating="<?= (int) $item['rating'] ?>" data-body="<?= htmlspecialchars($item['body'] ?? '') ?>">
+                                    <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
+                                    Editar
+                                </button>
+                            </li>
+                        <?php endif; ?>
                         <li>
                             <button type="button" onclick="document.getElementById('delete-review-<?= (int) $item['id'] ?>').showModal()"
                                     class="cursor-pointer hover:bg-[var(--color-error)]/15! hover:text-[var(--color-error)]! focus-visible:bg-[var(--color-error)]/15! focus-visible:text-[var(--color-error)]!">
@@ -97,16 +100,16 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
         <?php endif; ?>
     </footer>
 
-    <?php if ($isAuthor): ?>
+    <?php if ($canDelete): ?>
         <dialog id="delete-review-<?= (int) $item['id'] ?>" class="modal" aria-label="Apagar resenha">
             <div class="modal-box border border-base-300 max-w-md">
                 <h3 class="text-xl font-bold mb-2">Apagar a resenha?</h3>
-                <p>A resenha, os comentários e os gostos serão apagados. Não é possível recuperar.</p>
+                <p><?= $isAuthor ? '' : 'A resenha é de ' . htmlspecialchars($item['username']) . '. ' ?>A resenha, os comentários e os gostos serão apagados. Não é possível recuperar.</p>
                 <div class="modal-action">
                     <form method="dialog">
                         <button type="submit" class="btn btn-ghost">Cancelar</button>
                     </form>
-                    <form action="/reviews/<?= (int) $item['id'] ?>/delete" method="post">
+                    <form action="<?= $isAuthor ? '' : '/admin' ?>/reviews/<?= (int) $item['id'] ?>/delete" method="post">
                         <?= \App\Core\Csrf::field() ?>
                         <button type="submit" class="btn btn-error">Apagar</button>
                     </form>

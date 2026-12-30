@@ -1,5 +1,6 @@
 <?php
 
+use App\Controllers\AdminController;
 use App\Controllers\AuthController;
 use App\Controllers\AvatarController;
 use App\Controllers\BackgroundController;
@@ -112,6 +113,16 @@ $router->add('POST', '/background/delete', [BackgroundController::class, 'delete
 
 $router->add('POST', '/avatar', [AvatarController::class, 'update']);
 $router->add('POST', '/avatar/delete', [AvatarController::class, 'delete']);
+
+$router->add('GET', '/admin', [AdminController::class, 'index']);
+$router->add('GET', '/admin/users/{id}', [AdminController::class, 'showUser']);
+$router->add('POST', '/admin/users/{id}', [AdminController::class, 'updateUser']);
+$router->add('POST', '/admin/users/{id}/avatar/delete', [AdminController::class, 'deleteAvatar']);
+$router->add('POST', '/admin/users/{id}/disable', [AdminController::class, 'disableUser']);
+$router->add('POST', '/admin/users/{id}/enable', [AdminController::class, 'enableUser']);
+$router->add('POST', '/admin/users/{id}/delete', [AdminController::class, 'deleteUser']);
+$router->add('POST', '/admin/reviews/{id}/delete', [AdminController::class, 'deleteReview']);
+$router->add('POST', '/admin/comments/{id}/delete', [AdminController::class, 'deleteComment']);
 
 $router->add('GET', '/settings', [ProfileController::class, 'showSettings']);
 $router->add('POST', '/settings', [ProfileController::class, 'updateSettings']);

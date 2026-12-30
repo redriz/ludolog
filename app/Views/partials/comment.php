@@ -3,14 +3,15 @@ $commentId = (int) $comment['id'];
 $hasError = $form && $form['id'] === $commentId;
 $isDeleted = $comment['deleted_at'] !== null;
 $isAuthor = (int) $comment['user_id'] === (int) $_SESSION['user_id'];
-$canDelete = $isAuthor || (int) $review['user_id'] === (int) $_SESSION['user_id'];
+$isModerator = $isAuthor || (int) $review['user_id'] === (int) $_SESSION['user_id'];
+$canDelete = $isModerator || \App\Core\Auth::isAdmin();
 ?>
 <article id="comment-<?= $commentId ?>" class="p-4 -mx-4 rounded-box transition-colors hover:bg-[var(--color-base-300)]/50">
     <div class="flex items-center gap-3 mb-2">
-        <?= \App\Core\Avatar::html($isDeleted ? '?' : $comment['username'], $comment['avatar'], 'size-8 text-sm') ?>
+        <?= \App\Core\Avatar::html($isDeleted ? '?' : $comment['username'], $isDeleted ? null : $comment['avatar'], 'size-8 text-sm') ?>
         <div class="flex-1 min-w-0">
             <?php if ($isDeleted): ?>
-                <p class="font-semibold text-base-content/70">Conta eliminada</p>
+                <p class="font-semibold text-base-content/70">Conta indisponível</p>
             <?php else: ?>
                 <a href="/users/<?= rawurlencode($comment['username']) ?>" class="block font-semibold truncate hover:underline"><?= htmlspecialchars($comment['username']) ?></a>
             <?php endif; ?>
@@ -86,7 +87,7 @@ $canDelete = $isAuthor || (int) $review['user_id'] === (int) $_SESSION['user_id'
             <div class="modal-box border border-base-300 max-w-md">
                 <h3 class="text-xl font-bold mb-2">Apagar o comentário?</h3>
                 <p><?= $isAuthor || $isDeleted ? '' : 'O comentário é de ' . htmlspecialchars($comment['username']) . '. ' ?>Não é possível recuperar.</p>
-                <form action="/comments/<?= $commentId ?>/delete" method="post" class="modal-action">
+                <form action="<?= $isModerator ? '' : '/admin' ?>/comments/<?= $commentId ?>/delete" method="post" class="modal-action">
                     <?= \App\Core\Csrf::field() ?>
                     <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
                     <button type="submit" class="btn btn-error">Apagar</button>

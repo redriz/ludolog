@@ -14,4 +14,21 @@ class Auth
 
         return (int) $_SESSION['user_id'];
     }
+
+    public static function isAdmin(): bool
+    {
+        return HeaderData::$isAdmin;
+    }
+
+    public static function requireAdmin(): int
+    {
+        $userId = self::requireLogin('/admin');
+
+        if (!self::isAdmin()) {
+            ErrorPage::notFound('Página não encontrada.');
+            exit;
+        }
+
+        return $userId;
+    }
 }

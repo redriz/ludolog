@@ -47,6 +47,12 @@ require dirname(__DIR__) . '/partials/header.php';
         </form>
 
         <p class="text-center mt-2"><a href="/users/<?= rawurlencode($user['username']) ?>" class="link">Ver o meu perfil</a></p>
+        <?php if (\App\Core\Auth::isAdmin()): ?>
+            <a href="/admin" class="btn w-full">
+                <?php require dirname(__DIR__) . '/icons/shield.svg'; ?>
+                Administração
+            </a>
+        <?php endif; ?>
     </div>
 </div>
 

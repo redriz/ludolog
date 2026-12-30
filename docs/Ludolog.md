@@ -71,6 +71,8 @@ flowchart LR
 | Termos | Só cria conta quem aceitar os termos, e a data da aceitação fica guardada |
 | Conta eliminada | Fica inativa no banco, com o e-mail trocado por `deleted-<id>@ludo.log`. As resenhas deixam de aparecer e os comentários ficam sem o nome |
 | Rankings | Só contam perfis públicos. Nas resenhas entra uma por usuário, a mais curtida. No empate fica à frente quem já estava. Quem ultrapassa e volta ao empate continua à frente (`rank_position`) |
+| Administração | Só contas com `is_admin`. Edita nome de usuário e e-mail, remove a foto de perfil, desativa, reativa e elimina contas, e apaga qualquer resenha ou comentário, sem poder editar. Mudar nome ou e-mail e eliminar contas pede a senha do administrador. Contas de administração não podem ser desativadas nem eliminadas ali |
+| Conta desativada | `deleted_at` preenchido com o e-mail original. Não entra nem aparece no site, e pode ser reativada |
 | Permissões | Cada um só edita ou apaga o que é seu, exceto os comentários na própria resenha, que também pode apagar |
 
 ## 4. Banco de dados
@@ -105,6 +107,7 @@ erDiagram
         int background_game_id FK "opcional"
         varchar background_image_id "opcional"
         boolean is_private
+        boolean is_admin
         datetime terms_accepted_at "data da aceitação"
         datetime created_at
         datetime deleted_at "opcional"
@@ -232,6 +235,12 @@ flowchart TD
 | GET | `/games/{igdbId}/backgrounds` | BackgroundController@options | Sim |
 | POST | `/background` | BackgroundController@update | Sim |
 | POST | `/background/delete` | BackgroundController@delete | Sim |
+| GET | `/admin` | AdminController@index | Admin |
+| GET, POST | `/admin/users/{id}` | AdminController@showUser, updateUser | Admin |
+| POST | `/admin/users/{id}/avatar/delete` | AdminController@deleteAvatar | Admin |
+| POST | `/admin/users/{id}/disable`, `/enable`, `/delete` | AdminController@disableUser, enableUser, deleteUser | Admin |
+| POST | `/admin/reviews/{id}/delete` | AdminController@deleteReview | Admin |
+| POST | `/admin/comments/{id}/delete` | AdminController@deleteComment | Admin |
 | POST | `/avatar` | AvatarController@update | Sim |
 | POST | `/avatar/delete` | AvatarController@delete | Sim |
 | GET | `/reviews/{id}/likes` | LikeController@reviewUsers | Não |

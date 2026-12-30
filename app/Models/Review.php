@@ -37,6 +37,19 @@ class Review
         return Mention::attachToReviews($stmt->fetchAll())[0] ?? null;
     }
 
+    public static function findAny(int $id): ?array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT reviews.id, reviews.user_id, reviews.game_id, games.igdb_id
+            FROM reviews
+            JOIN games ON games.id = reviews.game_id
+            WHERE reviews.id = ?'
+        );
+        $stmt->execute([$id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
     public static function findByUserAndGame(int $userId, int $gameId): ?array
     {
         $stmt = Database::connection()->prepare(

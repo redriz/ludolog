@@ -56,6 +56,14 @@ $loggedIn = isset($_SESSION['user_id']);
                                     Definições
                                 </a>
                             </li>
+                            <?php if (\App\Core\Auth::isAdmin()): ?>
+                                <li>
+                                    <a href="/admin">
+                                        <?php require dirname(__DIR__) . '/icons/shield.svg'; ?>
+                                        Administração
+                                    </a>
+                                </li>
+                            <?php endif; ?>
                             <li>
                                 <button type="submit" form="logout-form"
                                         class="hover:bg-[var(--color-error)]/15! hover:text-[var(--color-error)]! focus-visible:bg-[var(--color-error)]/15! focus-visible:text-[var(--color-error)]!">

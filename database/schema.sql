@@ -7,6 +7,7 @@ CREATE TABLE users (
     background_game_id INT UNSIGNED NULL,
     background_image_id VARCHAR(50) NULL,
     is_private BOOLEAN NOT NULL DEFAULT FALSE,
+    is_admin BOOLEAN NOT NULL DEFAULT FALSE,
     terms_accepted_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     deleted_at DATETIME NULL

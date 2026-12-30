@@ -79,7 +79,10 @@ class AuthController
         $user = User::findByLogin($login);
 
         if (!$user || !password_verify($password, $user['password_hash'])) {
-            $error = 'Os dados de acesso estão incorretos.';
+            $disabled = User::findDisabledByLogin($login);
+            $error = $disabled && password_verify($password, $disabled['password_hash'])
+                ? 'Esta conta foi desativada pela administração.'
+                : 'Os dados de acesso estão incorretos.';
             require dirname(__DIR__) . '/Views/auth/login.php';
             return;
         }

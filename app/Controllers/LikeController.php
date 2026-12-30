@@ -63,9 +63,9 @@ class LikeController
         foreach ($users as $user) {
             $isDeleted = $user['deleted_at'] !== null;
             $results[] = [
-                'username' => $isDeleted ? 'Conta eliminada' : $user['username'],
+                'username' => $isDeleted ? 'Conta indisponível' : $user['username'],
                 'url' => $isDeleted ? null : '/users/' . rawurlencode($user['username']),
-                'avatar' => Avatar::url($user['avatar']),
+                'avatar' => $isDeleted ? null : Avatar::url($user['avatar']),
             ];
         }
 
