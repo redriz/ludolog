@@ -163,19 +163,3 @@ function setupMentions(textarea) {
 }
 
 document.querySelectorAll('textarea[data-mentions]').forEach(setupMentions);
-
-document.querySelectorAll('[data-reply]').forEach(button => {
-    const form = document.getElementById(button.dataset.reply);
-    button.setAttribute('aria-expanded', String(!form.hidden));
-
-    button.addEventListener('click', () => {
-        form.hidden = !form.hidden;
-        button.setAttribute('aria-expanded', String(!form.hidden));
-
-        if (!form.hidden) {
-            const textarea = form.querySelector('textarea');
-            textarea.focus();
-            textarea.setSelectionRange(textarea.value.length, textarea.value.length);
-        }
-    });
-});

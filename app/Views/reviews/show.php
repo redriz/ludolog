@@ -65,5 +65,16 @@ if ($loggedIn) {
 }
 
 ?>
+<dialog id="discard-reply" class="modal" aria-labelledby="discard-reply-title">
+    <div class="modal-box border border-base-300 max-w-md">
+        <h2 id="discard-reply-title" class="text-xl font-bold mb-2">Descartar a resposta?</h2>
+        <p>Já começou a escrever uma resposta. Se a descartar, o texto perde-se.</p>
+        <div class="modal-action">
+            <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Continuar a escrever</button>
+            <button type="button" class="btn btn-error" data-discard-reply>Descartar</button>
+        </div>
+    </div>
+</dialog>
 <script src="/js/mentions.js"></script>
+<script src="/js/replies.js"></script>
 <?php require dirname(__DIR__) . '/partials/footer.php'; ?>

@@ -1,9 +1,10 @@
 <?php
 $hasReplyError = $form && $form['id'] === 0 && $form['reply_to'] === $commentId;
 $isOwnComment = (int) $comment['user_id'] === (int) $_SESSION['user_id'];
-$replyBody = $isDeleted || $isOwnComment ? '' : '@' . $comment['username'] . ' ';
+$replyPrefix = $isDeleted || $isOwnComment ? '' : '@' . $comment['username'];
+$replyBody = $replyPrefix === '' ? '' : $replyPrefix . ' ';
 ?>
-<form id="reply-<?= $commentId ?>" action="/reviews/<?= (int) $review['id'] ?>/comments" method="post" class="flex flex-col gap-3 mt-2" <?= $hasReplyError ? '' : 'hidden' ?>>
+<form id="reply-<?= $commentId ?>" data-prefix="<?= htmlspecialchars($replyPrefix) ?>" action="/reviews/<?= (int) $review['id'] ?>/comments" method="post" class="flex flex-col gap-3 mt-2" <?= $hasReplyError ? '' : 'hidden' ?>>
     <?= \App\Core\Csrf::field() ?>
     <input type="hidden" name="reply_to" value="<?= $commentId ?>">
     <?php if ($hasReplyError): ?>
