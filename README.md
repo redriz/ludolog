@@ -62,6 +62,26 @@ Os comandos abaixo usam o Herd no Windows. Sem o Herd, use `composer` e `php` di
 
 5. Acesse `http://ludolog.test`.
 
+## Dados de demonstração (opcional)
+
+O arquivo `database/demo.sql` cria 12 contas fictícias com resenhas, comentários, respostas, menções, curtidas, seguidores e notificações. Algumas têm foto, fundo de perfil ou perfil privado.
+
+Importe depois do `schema.sql`, uma única vez:
+
+```powershell
+mysql -u root -p ludolog -e "source database/demo.sql"
+```
+
+Entre com qualquer uma das contas, por exemplo `marta_rpg` (pública) ou `sofia_lua` (privada). A senha de todas é `Ludolog!2027`.
+
+Para dar acesso à área de administração (`/admin`) a uma conta:
+
+```powershell
+mysql -u root -p ludolog -e "UPDATE users SET is_admin = 1 WHERE username = 'marta_rpg';"
+```
+
+Estas contas têm uma senha pública: use-as só em ambiente de teste.
+
 ## Configuração (.env)
 
 | Variável | Descrição |
@@ -86,7 +106,7 @@ ludolog/
 │   ├── Views/
 │   ├── Services/
 │   └── Core/
-├── database/schema.sql
+├── database/          (schema.sql e demo.sql)
 ├── docs/Ludolog.md
 ├── public/index.php
 ├── .env.example

@@ -5,7 +5,10 @@
 /vendor/
 
 # Uploads dos usuários
-/public/uploads/
+/public/uploads/*
+!/public/uploads/avatars/
+/public/uploads/avatars/*
+!/public/uploads/avatars/de30000000000000000000000000000?.webp
 
 # Sistema e editor
 .DS_Store
