@@ -19,6 +19,7 @@ $router->add('GET', '/register', [AuthController::class, 'showRegister']);
 $router->add('POST', '/register', [AuthController::class, 'register']);
 $router->add('GET', '/login', [AuthController::class, 'showLogin']);
 $router->add('POST', '/login', [AuthController::class, 'login']);
+$router->add('POST', '/logout', [AuthController::class, 'logout']);
 
 $router->add('GET', '/games/search', [GameController::class, 'search']);
 $router->add('GET', '/games/{id}', [GameController::class, 'show']);

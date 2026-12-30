@@ -83,4 +83,13 @@ class AuthController
         header('Location: ' . $destination);
         exit;
     }
+
+    public function logout(): void
+    {
+        $_SESSION = [];
+        session_regenerate_id(true);
+
+        header('Location: /games/search');
+        exit;
+    }
 }
