@@ -28,10 +28,19 @@ if ($canView && $user['background_image_id'] !== null) {
             <?php if ($isOwner): ?>
                 <p class="text-sm text-base-content/70"><?= $user['is_private'] ? 'Perfil privado' : 'Perfil público' ?></p>
             <?php endif; ?>
-            <?php if ($canView): ?>
-                <?php $listsPath = $isOwner ? '/' : '/users/' . rawurlencode($user['username']) . '/'; ?>
+            <?php
+            $listsPath = $isOwner ? '/' : '/users/' . rawurlencode($user['username']) . '/';
+            $followerText = $followerCount . ($followerCount === 1 ? ' seguidor' : ' seguidores');
+            ?>
+            <?php if (!$canView): ?>
                 <p class="text-sm mt-1 max-sm:flex max-sm:flex-wrap max-sm:gap-x-3 max-sm:*:whitespace-nowrap">
-                    <a href="<?= $listsPath ?>followers" class="link link-hover"><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?></a>
+                    <span><?= $followerText ?></span>
+                    <span class="max-sm:hidden">·</span>
+                    <span>A seguir <?= $followingCount ?></span>
+                </p>
+            <?php else: ?>
+                <p class="text-sm mt-1 max-sm:flex max-sm:flex-wrap max-sm:gap-x-3 max-sm:*:whitespace-nowrap">
+                    <a href="<?= $listsPath ?>followers" class="link link-hover"><?= $followerText ?></a>
                     <?php if ($requestCount): ?>
                         <span class="max-sm:hidden">·</span> <a href="/follow-requests" class="link link-hover"><?= $requestCount ?> <?= $requestCount === 1 ? 'pedido' : 'pedidos' ?></a>
                     <?php endif; ?>

@@ -6,7 +6,6 @@ use App\Core\ErrorPage;
 use App\Models\Follow;
 use App\Models\Game;
 use App\Models\Like;
-use App\Models\Notification;
 use App\Models\Review;
 use App\Models\User;
 use App\Services\AvatarService;
@@ -95,14 +94,10 @@ class ProfileController
 
         User::update($userId, $username, $email, $isPrivate);
 
-        foreach ($requests as $follower) {
-            $followerId = (int) $follower['id'];
-
-            if (Follow::accept($followerId, $userId)) {
-                Notification::acceptRequest($userId, $followerId);
-                Notification::create($followerId, $userId, 'follow_accepted');
-            }
+        if ($requests) {
+            Follow::acceptAll($userId);
         }
+
 
         $_SESSION['username'] = $username;
         $_SESSION['success'] = 'Definições guardadas.';

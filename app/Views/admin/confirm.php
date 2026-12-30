@@ -13,7 +13,7 @@
             ?>
             <div class="modal-action">
                 <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
-                <button type="submit" class="btn btn-error"><?= $dialogButton ?></button>
+                <button type="submit" class="btn <?= $dialogButtonClass ?? 'btn-error' ?>"><?= $dialogButton ?></button>
             </div>
         </form>
     </div>

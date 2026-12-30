@@ -120,6 +120,8 @@ $router->add('GET', '/admin', [AdminController::class, 'index']);
 $router->add('GET', '/admin/users/{id}', [AdminController::class, 'showUser']);
 $router->add('POST', '/admin/users/{id}', [AdminController::class, 'updateUser']);
 $router->add('POST', '/admin/users/{id}/avatar/delete', [AdminController::class, 'deleteAvatar']);
+$router->add('POST', '/admin/users/{id}/private', [AdminController::class, 'makePrivate']);
+$router->add('POST', '/admin/users/{id}/public', [AdminController::class, 'makePublic']);
 $router->add('POST', '/admin/users/{id}/disable', [AdminController::class, 'disableUser']);
 $router->add('POST', '/admin/users/{id}/enable', [AdminController::class, 'enableUser']);
 $router->add('POST', '/admin/users/{id}/delete', [AdminController::class, 'deleteUser']);

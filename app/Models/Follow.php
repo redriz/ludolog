@@ -43,6 +43,18 @@ class Follow
         return $stmt->rowCount() === 1;
     }
 
+    public static function acceptAll(int $userId): void
+    {
+        foreach (self::followers($userId, 'pending') as $follower) {
+            $followerId = (int) $follower['id'];
+
+            if (self::accept($followerId, $userId)) {
+                Notification::acceptRequest($userId, $followerId);
+                Notification::create($followerId, $userId, 'follow_accepted');
+            }
+        }
+    }
+
     public static function followers(int $userId, string $status): array
     {
         $stmt = Database::connection()->prepare(

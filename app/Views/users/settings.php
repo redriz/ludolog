@@ -41,7 +41,7 @@ require dirname(__DIR__) . '/partials/header.php';
                            aria-describedby="private-help" <?= $form['is_private'] ? 'checked' : '' ?>>
                     Perfil privado
                 </label>
-                <p id="private-help" class="text-sm text-base-content/70 mt-1">Só quem aceitar como seguidor vê as suas resenhas. Os outros veem só o seu nome e a sua foto.</p>
+                <p id="private-help" class="text-sm text-base-content/70 mt-1">Só quem aceitar como seguidor vê as suas resenhas. Os outros veem só o seu nome, a sua foto e quantas pessoas segue e o seguem.</p>
             </div>
             <button type="submit" class="btn btn-accent w-full">Guardar</button>
         </form>

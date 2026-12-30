@@ -72,6 +72,13 @@ class User
         Ranking::refreshGames();
     }
 
+    public static function setPrivate(int $id, bool $isPrivate): void
+    {
+        $stmt = Database::connection()->prepare('UPDATE users SET is_private = ? WHERE id = ?');
+        $stmt->execute([(int) $isPrivate, $id]);
+        Ranking::refreshGames();
+    }
+
     public static function updateIdentity(int $id, string $username, string $email): void
     {
         $stmt = Database::connection()->prepare('UPDATE users SET username = ?, email = ? WHERE id = ?');

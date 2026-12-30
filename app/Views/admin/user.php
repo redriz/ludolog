@@ -11,7 +11,7 @@ require dirname(__DIR__) . '/partials/header.php';
         <div class="flex-1 min-w-0">
             <h1 class="text-2xl font-bold break-words"><?= htmlspecialchars($account['username']) ?></h1>
             <div class="flex flex-wrap items-center gap-2 text-sm text-base-content/70">
-                <span>Desde <?= date('d/m/Y', strtotime($account['created_at'])) ?></span>
+                <span>Desde <?= date('d/m/Y', strtotime($account['created_at'])) ?> · <?= $account['is_private'] ? 'Perfil privado' : 'Perfil público' ?></span>
                 <?php require __DIR__ . '/status.php'; ?>
             </div>
         </div>
@@ -89,6 +89,41 @@ require dirname(__DIR__) . '/partials/header.php';
             </div>
         </dialog>
 
+        <section class="card bg-base-100 border border-base-300 mb-6">
+            <div class="card-body">
+                <h2 class="text-xl font-bold">Privacidade</h2>
+                <p class="text-base-content/70 mb-2"><?= $account['is_private']
+                    ? 'O perfil é privado: só os seguidores aceites veem as resenhas, os seguidores e quem segue.'
+                    : 'O perfil é público: toda a gente vê as resenhas, os seguidores e quem segue.' ?></p>
+                <div>
+                    <button type="button" class="btn" onclick="document.getElementById('change-privacy').showModal()"><?= $account['is_private'] ? 'Tornar público' : 'Tornar privado' ?></button>
+                </div>
+            </div>
+        </section>
+        <?php
+        $dialogId = 'change-privacy';
+        $dialogButtonClass = 'btn-accent';
+
+        if ($account['is_private']) {
+            $dialogTitle = 'Tornar público o perfil de ' . $account['username'] . '?';
+            $dialogText = 'As resenhas passam a ser visíveis para toda a gente.' . match ($requestCount) {
+                0 => '',
+                1 => ' O pedido para seguir por responder será aceite automaticamente.',
+                default => " Os $requestCount pedidos para seguir por responder serão aceites automaticamente.",
+            };
+            $dialogAction = '/admin/users/' . $accountId . '/public';
+            $dialogButton = 'Tornar público';
+        } else {
+            $dialogTitle = 'Tornar privado o perfil de ' . $account['username'] . '?';
+            $dialogText = 'As resenhas passam a ser visíveis só para os seguidores, e o perfil sai dos rankings. Os seguidores atuais mantêm-se.';
+            $dialogAction = '/admin/users/' . $accountId . '/private';
+            $dialogButton = 'Tornar privado';
+        }
+
+        require __DIR__ . '/confirm.php';
+        unset($dialogButtonClass);
+        ?>
+
         <?php if (!$account['is_admin']): ?>
             <section class="card bg-base-100 border border-base-300 mb-10">
                 <div class="card-body">
@@ -124,6 +159,18 @@ require dirname(__DIR__) . '/partials/header.php';
             ?>
         <?php endif; ?>
     <?php endif; ?>
+
+    <section class="grid items-start sm:grid-cols-2 gap-4 mb-10" aria-label="Seguidores e quem segue">
+        <?php
+        $peopleTitle = 'Seguidores';
+        $people = $followers;
+        require __DIR__ . '/people.php';
+
+        $peopleTitle = 'A seguir';
+        $people = $following;
+        require __DIR__ . '/people.php';
+        ?>
+    </section>
 
     <section id="reviews" class="mb-10">
         <h2 class="text-xl font-bold mb-4">Resenhas</h2>

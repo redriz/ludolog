@@ -6,6 +6,7 @@ use App\Core\Auth;
 use App\Core\ErrorPage;
 use App\Core\PreviousPage;
 use App\Models\Comment;
+use App\Models\Follow;
 use App\Models\Review;
 use App\Models\User;
 use App\Services\AvatarService;
@@ -81,6 +82,35 @@ class AdminController
         AvatarService::delete($account['avatar']);
         User::updateAvatar((int) $account['id'], null);
         $this->redirectToUser((int) $account['id'], 'Foto removida.');
+    }
+
+    public function makePrivate(string $id): void
+    {
+        $this->changePrivacy((int) $id, true);
+    }
+
+    public function makePublic(string $id): void
+    {
+        $this->changePrivacy((int) $id, false);
+    }
+
+    private function changePrivacy(int $id, bool $isPrivate): void
+    {
+        Auth::requireAdmin();
+        $account = $this->requireUser($id);
+
+        if (User::status($account) === 'deleted') {
+            ErrorPage::show(403, 'Ação não permitida', 'Não é possível editar uma conta eliminada.');
+            return;
+        }
+
+        User::setPrivate($id, $isPrivate);
+
+        if (!$isPrivate) {
+            Follow::acceptAll($id);
+        }
+
+        $this->redirectToUser($id, $isPrivate ? 'O perfil é agora privado.' : 'O perfil é agora público.');
     }
 
     public function disableUser(string $id): void
@@ -172,6 +202,9 @@ class AdminController
         unset($_SESSION['success']);
 
         $accountId = (int) $account['id'];
+        $followers = Follow::followers($accountId, 'accepted');
+        $following = array_filter(Follow::following($accountId), fn(array $person): bool => $person['status'] === 'accepted');
+        $requestCount = count(Follow::followers($accountId, 'pending'));
         $page = min(100, max(1, (int) ($_GET['pagina'] ?? 1)));
         $limit = $page * self::PER_PAGE;
         $reviews = Review::findByUser($accountId, $limit + 1);
