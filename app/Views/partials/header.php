@@ -16,7 +16,7 @@ $loggedIn = isset($_SESSION['user_id']);
             class="sticky top-0 z-30 bg-base-100 border-b border-base-300 transition-transform duration-150 max-sm:data-hidden:-translate-y-full max-sm:data-hidden:duration-300 motion-reduce:transition-none">
         <nav class="navbar max-w-6xl mx-auto px-4 gap-2 sm:grid sm:grid-cols-[1fr_minmax(0,24rem)_1fr]" aria-label="Menu principal">
             <div class="max-sm:flex-1">
-                <a href="/" class="text-xl font-bold">Ludolog</a>
+                <a href="/" class="text-xl font-bold transition-colors hover:text-[var(--color-accent)]">Ludolog</a>
             </div>
             <a href="/games/search" data-open-search aria-keyshortcuts="Control+K"
                data-tip="Pesquisar"
