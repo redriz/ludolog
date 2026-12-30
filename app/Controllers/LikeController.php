@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Core\ErrorPage;
+use App\Core\PreviousPage;
 use App\Models\Comment;
 use App\Models\Like;
 use App\Models\Review;
@@ -17,7 +18,7 @@ class LikeController
 
         Like::toggleReview($userId, $reviewId);
 
-        header('Location: ' . $this->previousPage($reviewId) . '#review-' . $reviewId);
+        header('Location: ' . PreviousPage::path('/reviews/' . $reviewId) . '#review-' . $reviewId);
         exit;
     }
 
@@ -53,16 +54,5 @@ class LikeController
             ErrorPage::notFound('Conteúdo não encontrado.');
             exit;
         }
-    }
-
-    private function previousPage(int $reviewId): string
-    {
-        $path = parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH) ?: '';
-
-        if (preg_match('#^/(games/\d+|users/\w+|reviews/\d+)?$#D', $path)) {
-            return $path;
-        }
-
-        return '/reviews/' . $reviewId;
     }
 }

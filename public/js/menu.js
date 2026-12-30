@@ -1,16 +1,20 @@
-const userMenu = document.getElementById('user-menu');
+const dropdowns = document.querySelectorAll('details.dropdown');
 
-if (userMenu) {
-    document.addEventListener('click', event => {
-        if (!userMenu.contains(event.target)) {
-            userMenu.open = false;
+document.addEventListener('click', event => {
+    dropdowns.forEach(dropdown => {
+        const clickedItem = event.target.closest('.dropdown-content a, .dropdown-content button');
+
+        if (!dropdown.contains(event.target) || clickedItem) {
+            dropdown.open = false;
         }
     });
+});
 
-    userMenu.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && userMenu.open) {
-            userMenu.open = false;
-            userMenu.querySelector('summary').focus();
+dropdowns.forEach(dropdown => {
+    dropdown.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && dropdown.open) {
+            dropdown.open = false;
+            dropdown.querySelector('summary').focus();
         }
     });
-}
+});

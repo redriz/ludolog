@@ -37,7 +37,6 @@ require dirname(__DIR__) . '/partials/header.php';
 
         <div class="flex flex-col gap-4">
             <?php
-            $isOwner = false;
             $showGame = true;
 
             foreach ($reviews as $item) {
@@ -48,4 +47,10 @@ require dirname(__DIR__) . '/partials/header.php';
     <?php endif; ?>
 </div>
 
-<?php require dirname(__DIR__) . '/partials/footer.php'; ?>
+<?php
+if ($loggedIn) {
+    require dirname(__DIR__) . '/partials/review-modal.php';
+}
+
+require dirname(__DIR__) . '/partials/footer.php';
+?>

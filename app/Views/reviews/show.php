@@ -8,7 +8,6 @@ require dirname(__DIR__) . '/partials/header.php';
 
     <?php
     $item = $review;
-    $isOwner = false;
     $showGame = true;
     $isFullPage = true;
     require dirname(__DIR__) . '/partials/review-card.php';
@@ -47,4 +46,10 @@ require dirname(__DIR__) . '/partials/header.php';
     </script>
 <?php endif; ?>
 
-<?php require dirname(__DIR__) . '/partials/footer.php'; ?>
+<?php
+if ($loggedIn) {
+    require dirname(__DIR__) . '/partials/review-modal.php';
+}
+
+require dirname(__DIR__) . '/partials/footer.php';
+?>

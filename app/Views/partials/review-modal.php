@@ -1,29 +1,31 @@
 <?php
-$form ??= $review ?? ['status' => '', 'rating' => 1, 'body' => ''];
-$selectedRating = max(1, min(10, (int) $form['rating']));
+$reviewForm ??= ['status' => '', 'rating' => 1, 'body' => ''];
+$reviewAction = empty($reviewErrors) ? '' : '/games/' . (int) $game['igdb_id'] . '/review';
+$selectedRating = max(1, min(10, (int) $reviewForm['rating']));
 ?>
 <dialog id="review-modal" class="modal" aria-labelledby="review-modal-title">
     <div class="modal-box border border-base-300">
-        <h2 id="review-modal-title" class="text-xl font-bold mb-4"><?= $review ? 'Editar resenha' : 'Escrever resenha' ?></h2>
+        <h2 id="review-modal-title" class="text-xl font-bold">Resenha</h2>
+        <p id="review-modal-game" class="text-base-content/70 mb-4"><?= empty($reviewErrors) ? '' : htmlspecialchars($game['title']) ?></p>
 
-        <?php if (!empty($errors)): ?>
-            <div role="alert" class="alert alert-error alert-soft mb-4">
+        <?php if (!empty($reviewErrors)): ?>
+            <div id="review-errors" role="alert" class="alert alert-error alert-soft mb-4">
                 <ul class="flex flex-col gap-1">
-                    <?php foreach ($errors as $error): ?>
+                    <?php foreach ($reviewErrors as $error): ?>
                         <li><?= htmlspecialchars($error) ?></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
         <?php endif; ?>
 
-        <form action="/games/<?= (int) $game['igdb_id'] ?>/review" method="post" class="flex flex-col gap-4">
+        <form id="review-form" action="<?= $reviewAction ?>" method="post" class="flex flex-col gap-4">
             <?= \App\Core\Csrf::field() ?>
             <div>
                 <label for="status" class="block mb-1">Estado</label>
                 <select id="status" name="status" class="select w-full" required>
                     <option value="">Escolha o estado</option>
                     <?php foreach (\App\Models\Review::STATUSES as $value => $label): ?>
-                        <option value="<?= $value ?>" <?= $form['status'] === $value ? 'selected' : '' ?>><?= htmlspecialchars($label) ?></option>
+                        <option value="<?= $value ?>" <?= $reviewForm['status'] === $value ? 'selected' : '' ?>><?= htmlspecialchars($label) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -43,7 +45,7 @@ $selectedRating = max(1, min(10, (int) $form['rating']));
             <div>
                 <label for="body" class="block mb-1">Resenha (opcional)</label>
                 <textarea id="body" name="body" rows="6" maxlength="5000" class="textarea w-full"
-                          placeholder="O que achou do jogo?"><?= htmlspecialchars($form['body'] ?? '') ?></textarea>
+                          placeholder="O que achou do jogo?"><?= htmlspecialchars($reviewForm['body'] ?? '') ?></textarea>
             </div>
 
             <div class="modal-action mt-0">
@@ -54,15 +56,4 @@ $selectedRating = max(1, min(10, (int) $form['rating']));
     </div>
 </dialog>
 
-<script>
-    const reviewModal = document.getElementById('review-modal');
-
-    document.querySelectorAll('[data-open-review]').forEach(button => {
-        button.addEventListener('click', () => reviewModal.showModal());
-    });
-    document.querySelector('[data-close-review]').addEventListener('click', () => reviewModal.close());
-
-    <?php if (!empty($errors)): ?>
-        reviewModal.showModal();
-    <?php endif; ?>
-</script>
+<script src="/js/review.js"></script>

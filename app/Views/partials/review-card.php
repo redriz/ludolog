@@ -2,6 +2,7 @@
 $statusLabel = \App\Models\Review::STATUSES[$item['status']];
 $showGame ??= false;
 $isFullPage ??= false;
+$isAuthor = (int) $item['user_id'] === (int) ($_SESSION['user_id'] ?? 0);
 $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || substr_count($item['body'] ?? '', "\n") > 5);
 ?>
 <article id="review-<?= (int) $item['id'] ?>" class="card bg-base-100 border border-base-300">
@@ -17,10 +18,37 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
                 <p class="text-sm text-base-content/70"><?= date('d/m/Y', strtotime($item['created_at'])) ?></p>
             </div>
         </div>
-        <div class="max-w-1/2 sm:max-w-3/5 shrink-0 text-right">
-            <p class="text-sm text-base-content/70"><?= htmlspecialchars($statusLabel) ?></p>
-            <?php if ($showGame): ?>
-                <a href="/games/<?= (int) $item['igdb_id'] ?>" class="sm:text-lg leading-tight font-bold line-clamp-2 break-words hover:underline"><?= htmlspecialchars($item['title']) ?></a>
+        <div class="flex items-center gap-2 max-w-3/5 shrink-0">
+            <div class="min-w-0 text-right">
+                <p class="text-sm text-base-content/70"><?= htmlspecialchars($statusLabel) ?></p>
+                <?php if ($showGame): ?>
+                    <a href="/games/<?= (int) $item['igdb_id'] ?>" class="sm:text-lg leading-tight font-bold line-clamp-2 break-words hover:underline"><?= htmlspecialchars($item['title']) ?></a>
+                <?php endif; ?>
+            </div>
+            <?php if ($isAuthor): ?>
+                <details class="dropdown dropdown-end -mr-2 sm:-mr-3">
+                    <summary class="btn btn-ghost btn-sm btn-square tooltip inline-flex!" data-tip="Opções" aria-label="Opções da resenha">
+                        <?php require dirname(__DIR__) . '/icons/ellipsis-vertical.svg'; ?>
+                    </summary>
+                    <ul class="menu dropdown-content z-20 mt-2 w-40 p-2 rounded-box bg-base-100 border border-base-300">
+                        <li>
+                            <button type="button" data-open-review
+                                    data-action="/games/<?= (int) ($item['igdb_id'] ?? $game['igdb_id']) ?>/review" data-title="Editar resenha"
+                                    data-game="<?= htmlspecialchars($item['title'] ?? $game['title']) ?>" data-status="<?= $item['status'] ?>"
+                                    data-rating="<?= (int) $item['rating'] ?>" data-body="<?= htmlspecialchars($item['body'] ?? '') ?>">
+                                <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
+                                Editar
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" onclick="document.getElementById('delete-review-<?= (int) $item['id'] ?>').showModal()"
+                                    class="hover:bg-[var(--color-error)]/15! hover:text-[var(--color-error)]! focus-visible:bg-[var(--color-error)]/15! focus-visible:text-[var(--color-error)]!">
+                                <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
+                                Apagar
+                            </button>
+                        </li>
+                    </ul>
+                </details>
             <?php endif; ?>
         </div>
     </header>
@@ -65,33 +93,23 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
                 Comentários<?= $loggedIn ? ' (' . (int) $item['comment_count'] . ')' : '' ?>
             </a>
         <?php endif; ?>
-        <?php if ($isOwner): ?>
-            <div class="flex ml-auto">
-                <button type="button" class="btn btn-ghost btn-sm max-sm:px-2 tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Editar" data-open-review>
-                    <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
-                    <span class="max-sm:sr-only">Editar</span>
-                </button>
-                <button type="button" class="btn btn-ghost btn-sm max-sm:px-2 text-error tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Apagar"
-                        onclick="this.nextElementSibling.showModal()">
-                    <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
-                    <span class="max-sm:sr-only">Apagar</span>
-                </button>
-                <dialog class="modal" aria-label="Apagar resenha">
-                    <div class="modal-box border border-base-300 max-w-md">
-                        <h3 class="text-xl font-bold mb-2">Apagar a resenha?</h3>
-                        <p>A resenha, os comentários e os gostos serão apagados. Não é possível recuperar.</p>
-                        <div class="modal-action">
-                            <form method="dialog">
-                                <button type="submit" class="btn btn-ghost">Cancelar</button>
-                            </form>
-                            <form action="/reviews/<?= (int) $item['id'] ?>/delete" method="post">
-                                <?= \App\Core\Csrf::field() ?>
-                                <button type="submit" class="btn btn-error">Apagar</button>
-                            </form>
-                        </div>
-                    </div>
-                </dialog>
-            </div>
-        <?php endif; ?>
     </footer>
+
+    <?php if ($isAuthor): ?>
+        <dialog id="delete-review-<?= (int) $item['id'] ?>" class="modal" aria-label="Apagar resenha">
+            <div class="modal-box border border-base-300 max-w-md">
+                <h3 class="text-xl font-bold mb-2">Apagar a resenha?</h3>
+                <p>A resenha, os comentários e os gostos serão apagados. Não é possível recuperar.</p>
+                <div class="modal-action">
+                    <form method="dialog">
+                        <button type="submit" class="btn btn-ghost">Cancelar</button>
+                    </form>
+                    <form action="/reviews/<?= (int) $item['id'] ?>/delete" method="post">
+                        <?= \App\Core\Csrf::field() ?>
+                        <button type="submit" class="btn btn-error">Apagar</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+    <?php endif; ?>
 </article>

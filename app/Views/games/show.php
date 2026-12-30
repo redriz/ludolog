@@ -48,7 +48,9 @@ require dirname(__DIR__) . '/partials/header.php';
         <?php if (!$loggedIn): ?>
             <a href="/login" class="btn btn-sm">Entrar para escrever</a>
         <?php elseif (!$review): ?>
-            <button type="button" class="btn btn-accent btn-sm" data-open-review>Escrever resenha</button>
+            <button type="button" class="btn btn-accent btn-sm" data-open-review
+                    data-action="/games/<?= (int) $game['igdb_id'] ?>/review" data-title="Escrever resenha"
+                    data-game="<?= htmlspecialchars($game['title']) ?>" data-status="" data-rating="1" data-body="">Escrever resenha</button>
         <?php endif; ?>
     </div>
 
@@ -56,12 +58,10 @@ require dirname(__DIR__) . '/partials/header.php';
         <?php
         if ($review) {
             $item = $review;
-            $isOwner = true;
             require dirname(__DIR__) . '/partials/review-card.php';
         }
 
         foreach ($reviews as $item) {
-            $isOwner = false;
             require dirname(__DIR__) . '/partials/review-card.php';
         }
         ?>

@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Core\ErrorPage;
+use App\Core\PreviousPage;
 use App\Models\Comment;
 use App\Models\Game;
 use App\Models\Like;
@@ -29,24 +30,24 @@ class ReviewController
         $status = $_POST['status'] ?? '';
         $rating = $_POST['rating'] ?? '';
         $body = trim(str_replace("\r\n", "\n", $_POST['body'] ?? ''));
-        $errors = [];
+        $reviewErrors = [];
 
         if (!in_array($status, array_keys(Review::STATUSES), true)) {
-            $errors[] = 'Escolha um estado válido.';
+            $reviewErrors[] = 'Escolha um estado válido.';
         }
 
         $range = ['options' => ['min_range' => 1, 'max_range' => 10]];
 
         if (filter_var($rating, FILTER_VALIDATE_INT, $range) === false) {
-            $errors[] = 'A nota deve ser de 1 a 10.';
+            $reviewErrors[] = 'A nota deve ser de 1 a 10.';
         }
 
         if (mb_strlen($body) > 5000) {
-            $errors[] = 'O texto pode ter no máximo 5000 caracteres.';
+            $reviewErrors[] = 'O texto pode ter no máximo 5000 caracteres.';
         }
 
-        if ($errors) {
-            $form = ['status' => $status, 'rating' => $rating, 'body' => $body];
+        if ($reviewErrors) {
+            $reviewForm = ['status' => $status, 'rating' => $rating, 'body' => $body];
             $review = Review::findByUserAndGame($userId, (int) $game['id']);
             $reviews = Review::findByGame((int) $game['id'], $userId);
             $likedReviews = Like::reviewIds($userId);
@@ -62,7 +63,9 @@ class ReviewController
             $body === '' ? null : $body
         );
 
-        header('Location: /games/' . $game['igdb_id']);
+        $review = Review::findByUserAndGame($userId, (int) $game['id']);
+
+        header('Location: ' . PreviousPage::path('/games/' . $game['igdb_id']) . '#review-' . $review['id']);
         exit;
     }
 
@@ -106,7 +109,10 @@ class ReviewController
 
         Review::delete((int) $review['id']);
 
-        header('Location: /games/' . $review['igdb_id']);
+        $gamePath = '/games/' . $review['igdb_id'];
+        $path = PreviousPage::path($gamePath);
+
+        header('Location: ' . (str_starts_with($path, '/reviews/') ? $gamePath : $path));
         exit;
     }
 }
