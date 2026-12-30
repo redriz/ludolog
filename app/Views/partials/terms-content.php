@@ -28,7 +28,7 @@
     <h3>4. Alterações e lei aplicável</h3>
     <p>Se estes termos mudarem de forma importante, a data no início é atualizada e a alteração é anunciada no site. Aplica-se a lei portuguesa.</p>
 
-    <h2>Política de Privacidade</h2>
+    <h2 id="privacidade">Política de Privacidade</h2>
 
     <h3>5. Quem é responsável pelos dados</h3>
     <p>O responsável pelo tratamento é o autor do projeto Ludolog. Para qualquer questão sobre os seus dados, contacte: <a href="mailto:privacidade@ludolog.test" class="link">privacidade@ludolog.test</a>.</p>
