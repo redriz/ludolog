@@ -43,6 +43,20 @@ class User
         $stmt->execute([$username, $email, (int) $isPrivate, $id]);
     }
 
+    public static function search(string $term): array
+    {
+        $term = addcslashes($term, '%_\\');
+        $stmt = Database::connection()->prepare(
+            'SELECT username, is_private FROM users
+            WHERE username LIKE ?
+            ORDER BY username LIKE ? DESC, username
+            LIMIT 12'
+        );
+        $stmt->execute(["%$term%", "$term%"]);
+
+        return $stmt->fetchAll();
+    }
+
     public static function findById(int $id): ?array
     {
         $stmt = Database::connection()->prepare('SELECT * FROM users WHERE id = ?');

@@ -3,8 +3,15 @@ const searchInput = document.getElementById('search-input');
 const searchStatus = document.getElementById('search-status');
 const searchResults = document.getElementById('search-results');
 
+const groups = {
+    games: { title: 'Jogos', button: 'Exibir apenas jogos' },
+    users: { title: 'Utilizadores', button: 'Exibir apenas utilizadores' },
+};
+const groupLimit = 4;
+
 let searchTimer = null;
 let searchRequest = null;
+let searchData = null;
 let activeIndex = -1;
 
 function openSearch() {
@@ -26,90 +33,156 @@ function showStatus(message) {
     activeIndex = -1;
 }
 
-function setActive(index) {
-    const items = [...searchResults.children];
+function getOptions() {
+    return [...searchResults.querySelectorAll('[role="option"]')];
+}
 
-    if (!items.length) {
+function setActive(index) {
+    const options = getOptions();
+
+    if (!options.length) {
         return;
     }
 
-    activeIndex = (index + items.length) % items.length;
-    items.forEach((item, i) => {
-        item.setAttribute('aria-selected', String(i === activeIndex));
-        item.firstElementChild.classList.toggle('bg-base-300', i === activeIndex);
+    activeIndex = (index + options.length) % options.length;
+    options.forEach((option, i) => {
+        option.setAttribute('aria-selected', String(i === activeIndex));
+        option.classList.toggle('bg-base-300', i === activeIndex);
     });
-    items[activeIndex].scrollIntoView({ block: 'nearest' });
-    searchInput.setAttribute('aria-activedescendant', items[activeIndex].id);
+    options[activeIndex].scrollIntoView({ block: 'nearest' });
+    searchInput.setAttribute('aria-activedescendant', options[activeIndex].id);
 }
 
-function createResult(game, index) {
-    const item = document.createElement('li');
-    item.id = `search-result-${index}`;
-    item.setAttribute('role', 'option');
+function createElement(tag, className, text = '') {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
 
-    const link = document.createElement('a');
-    link.href = `/games/${game.id}`;
+    return element;
+}
+
+function createImage(item) {
+    if (!item.image) {
+        return createElement('span', 'size-10 shrink-0 rounded-full bg-base-200 border border-base-300 grid place-items-center', item.name.charAt(0).toUpperCase());
+    }
+
+    const image = createElement('img', 'w-10 aspect-[3/4] object-cover rounded-selector shrink-0');
+    image.src = item.image;
+    image.alt = '';
+
+    return image;
+}
+
+function createOption(item) {
+    const link = createElement('a', 'flex items-center gap-3 p-2 rounded-field');
+    link.href = item.url;
     link.tabIndex = -1;
-    link.className = 'flex items-center gap-3 p-2 rounded-field';
+    link.setAttribute('role', 'option');
 
-    const cover = document.createElement('img');
-    cover.src = game.cover;
-    cover.alt = '';
-    cover.className = 'w-10 aspect-[3/4] object-cover rounded-selector shrink-0';
+    const text = createElement('span', 'min-w-0');
+    text.append(
+        createElement('span', 'block font-semibold break-words', item.name),
+        createElement('span', 'block text-sm text-base-content/70', item.detail),
+    );
 
-    const text = document.createElement('span');
-    text.className = 'min-w-0';
+    link.append(createImage(item), text);
+    link.addEventListener('mousemove', () => {
+        const index = getOptions().indexOf(link);
 
-    const name = document.createElement('span');
-    name.className = 'block font-semibold';
-    name.textContent = game.name;
-
-    const year = document.createElement('span');
-    year.className = 'block text-sm text-base-content/70';
-    year.textContent = game.year ?? 'Sem data';
-
-    text.append(name, year);
-    link.append(cover, text);
-    item.append(link);
-    item.addEventListener('mousemove', () => {
         if (activeIndex !== index) {
             setActive(index);
         }
     });
 
-    return item;
+    return link;
+}
+
+function createFilterButton(text, filter) {
+    const button = createElement('button', 'btn btn-ghost btn-xs', text);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+        renderResults(filter);
+        searchResults.scrollTop = 0;
+        searchInput.focus();
+    });
+
+    return button;
+}
+
+function createGroup(type, items, button) {
+    const group = createElement('div', 'mb-2');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', groups[type].title);
+
+    const header = createElement('div', 'flex items-center justify-between gap-2 px-2 py-1');
+    header.append(createElement('span', 'text-sm text-base-content/70', groups[type].title));
+
+    if (button) {
+        header.append(button);
+    }
+
+    group.append(header, ...items.map(createOption));
+
+    return group;
+}
+
+function renderResults(filter = null) {
+    const found = Object.keys(groups).filter(type => searchData[type].length);
+    const visible = filter ? [filter] : found;
+
+    searchResults.replaceChildren(...visible.map(type => {
+        if (filter) {
+            return createGroup(type, searchData[type], createFilterButton('Exibir tudo', null));
+        }
+
+        if (found.length === 1) {
+            return createGroup(type, searchData[type], null);
+        }
+
+        return createGroup(type, searchData[type].slice(0, groupLimit), createFilterButton(groups[type].button, type));
+    }));
+
+    if (searchData.gamesError) {
+        searchResults.append(createElement('p', 'px-2 py-2 text-sm text-error', 'Os jogos não estão disponíveis neste momento.'));
+    }
+
+    getOptions().forEach((option, i) => {
+        option.id = `search-result-${i}`;
+    });
+    searchResults.classList.remove('hidden');
+    searchStatus.classList.add('hidden');
+    searchInput.setAttribute('aria-expanded', 'true');
+    setActive(0);
 }
 
 async function search(term) {
     searchRequest = new AbortController();
     const { signal } = searchRequest;
+    const errorMessage = 'A pesquisa não está disponível neste momento. Tente de novo daqui a pouco.';
 
     try {
-        const response = await fetch(`/games/suggestions?q=${encodeURIComponent(term)}`, { signal });
+        const response = await fetch(`/search/suggestions?q=${encodeURIComponent(term)}`, { signal });
 
         if (!response.ok) {
             throw new Error(`Erro ${response.status}`);
         }
 
-        const games = await response.json();
+        const data = await response.json();
 
         if (signal.aborted) {
             return;
         }
 
-        if (!games.length) {
-            showStatus(`Nenhum jogo encontrado para “${term}”.`);
-            return;
-        }
+        searchData = data;
 
-        searchResults.replaceChildren(...games.map(createResult));
-        searchResults.classList.remove('hidden');
-        searchStatus.classList.add('hidden');
-        searchInput.setAttribute('aria-expanded', 'true');
-        setActive(0);
+        if (data.games.length || data.users.length) {
+            renderResults();
+        } else {
+            showStatus(data.gamesError ? errorMessage : `Nada encontrado para “${term}”.`);
+        }
     } catch (error) {
         if (!signal.aborted) {
-            showStatus('A pesquisa não está disponível neste momento. Tente de novo daqui a pouco.');
+            showStatus(errorMessage);
         }
     }
 }
@@ -137,7 +210,7 @@ searchInput.addEventListener('keydown', event => {
 
     if (event.key === 'Enter' && !event.isComposing) {
         event.preventDefault();
-        searchResults.children[activeIndex]?.firstElementChild.click();
+        getOptions()[activeIndex]?.click();
     }
 });
 

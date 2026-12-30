@@ -19,10 +19,10 @@ $loggedIn = isset($_SESSION['user_id']);
                 <a href="/" class="text-xl font-bold">Ludolog</a>
             </div>
             <a href="/games/search" data-open-search aria-keyshortcuts="Control+K"
-               data-tip="Pesquisar jogos"
+               data-tip="Pesquisar"
                class="tooltip tooltip-bottom sm:before:hidden! sm:after:hidden! flex! items-center gap-2 h-9 px-3 sm:w-full rounded-field bg-base-200 border border-base-300 text-sm hover:brightness-125">
                 <?php require dirname(__DIR__) . '/icons/search.svg'; ?>
-                <span class="max-sm:sr-only flex-1 text-base-content/70">Pesquisar jogos</span>
+                <span class="max-sm:sr-only flex-1 text-base-content/70">Pesquisar jogos e utilizadores</span>
                 <span class="hidden md:pointer-fine:flex gap-1" aria-hidden="true">
                     <kbd class="kbd kbd-xs">Ctrl</kbd>
                     <kbd class="kbd kbd-xs">K</kbd>

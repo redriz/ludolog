@@ -33,40 +33,6 @@ class GameController
         require dirname(__DIR__) . '/Views/games/search.php';
     }
 
-    public function suggestions(): void
-    {
-        header('Content-Type: application/json; charset=utf-8');
-
-        $term = mb_substr(trim($_GET['q'] ?? ''), 0, 100);
-
-        if (mb_strlen($term) < 2) {
-            echo '[]';
-            return;
-        }
-
-        try {
-            $games = IgdbService::search($term);
-        } catch (RuntimeException $e) {
-            error_log($e->getMessage());
-            http_response_code(503);
-            echo '[]';
-            return;
-        }
-
-        $results = [];
-
-        foreach ($games as $game) {
-            $results[] = [
-                'id' => $game['id'],
-                'name' => $game['name'],
-                'year' => isset($game['first_release_date']) ? gmdate('Y', $game['first_release_date']) : null,
-                'cover' => Game::coverUrl($game['cover']['image_id'] ?? null, 't_cover_small'),
-            ];
-        }
-
-        echo json_encode($results);
-    }
-
     public function show(string $igdbId): void
     {
         if (!preg_match('/^[1-9]\d{0,8}$/D', $igdbId)) {

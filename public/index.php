@@ -7,6 +7,7 @@ use App\Controllers\GameController;
 use App\Controllers\LikeController;
 use App\Controllers\ProfileController;
 use App\Controllers\ReviewController;
+use App\Controllers\SearchController;
 use App\Core\Csrf;
 use App\Core\ErrorPage;
 use App\Core\Router;
@@ -49,8 +50,8 @@ $router->add('GET', '/login', [AuthController::class, 'showLogin']);
 $router->add('POST', '/login', [AuthController::class, 'login']);
 $router->add('POST', '/logout', [AuthController::class, 'logout']);
 
+$router->add('GET', '/search/suggestions', [SearchController::class, 'suggestions']);
 $router->add('GET', '/games/search', [GameController::class, 'search']);
-$router->add('GET', '/games/suggestions', [GameController::class, 'suggestions']);
 $router->add('GET', '/games/{id}', [GameController::class, 'show']);
 $router->add('POST', '/games/{id}/review', [ReviewController::class, 'save']);
 $router->add('GET', '/reviews/{id}', [ReviewController::class, 'show']);
