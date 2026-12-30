@@ -64,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Csrf::isValid()) {
 $router = new Router();
 $router->add('GET', '/', [FeedController::class, 'index']);
 
+$router->add('GET', '/about', [PageController::class, 'about']);
 $router->add('GET', '/terms', [PageController::class, 'terms']);
 
 $router->add('GET', '/register', [AuthController::class, 'showRegister']);
