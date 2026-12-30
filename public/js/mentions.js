@@ -6,7 +6,8 @@ function setupMentions(textarea) {
 
     const list = document.createElement('div');
     list.id = `mentions-${Math.random().toString(36).slice(2)}`;
-    list.className = 'absolute left-0 top-full z-20 mt-1 w-64 max-w-full max-h-64 overflow-y-auto p-1 rounded-box bg-base-100 border border-base-300 hidden';
+    const position = 'mentionsAbove' in textarea.dataset ? 'bottom-full mb-1' : 'top-full mt-1';
+    list.className = `absolute left-0 ${position} z-20 w-64 max-w-full max-h-64 overflow-y-auto p-1 rounded-box bg-base-100 border border-base-300 hidden`;
     list.setAttribute('role', 'listbox');
     list.setAttribute('aria-label', 'Utilizadores');
     wrapper.append(list);
@@ -101,7 +102,7 @@ function setupMentions(textarea) {
         const { signal } = request;
 
         try {
-            const query = new URLSearchParams({ review: textarea.dataset.mentions, q: term });
+            const query = new URLSearchParams({ context: textarea.dataset.mentions, q: term });
             const response = await fetch(`/mentions?${query}`, { signal });
             const users = response.ok ? await response.json() : [];
 

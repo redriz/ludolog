@@ -44,8 +44,8 @@ $selectedRating = max(1, min(10, (int) $reviewForm['rating']));
 
             <div>
                 <label for="body" class="block mb-1">Resenha (opcional)</label>
-                <textarea id="body" name="body" rows="6" maxlength="5000" class="textarea w-full"
-                          placeholder="O que achou do jogo?"><?= htmlspecialchars($reviewForm['body'] ?? '') ?></textarea>
+                <textarea id="body" name="body" rows="6" maxlength="5000" class="textarea w-full" data-mentions="review" data-mentions-above
+                          placeholder="O que achou do jogo? Use @ para mencionar seguidores e quem segue"><?= htmlspecialchars($reviewForm['body'] ?? '') ?></textarea>
             </div>
 
             <div class="modal-action mt-0">

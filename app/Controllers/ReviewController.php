@@ -8,7 +8,9 @@ use App\Core\PreviousPage;
 use App\Models\Comment;
 use App\Models\Game;
 use App\Models\Like;
+use App\Models\Notification;
 use App\Models\Review;
+use App\Models\ReviewMention;
 use App\Models\User;
 
 class ReviewController
@@ -66,9 +68,26 @@ class ReviewController
         );
 
         $review = Review::findByUserAndGame($userId, (int) $game['id']);
+        $this->updateMentions((int) $review['id'], $userId, $body);
 
         header('Location: ' . PreviousPage::path('/games/' . $game['igdb_id']) . '#review-' . $review['id']);
         exit;
+    }
+
+    private function updateMentions(int $reviewId, int $authorId, string $body): void
+    {
+        $mentions = ReviewMention::sync($reviewId, $authorId, $body);
+        $review = Review::find($reviewId);
+
+        foreach ($mentions['added'] as $mentionedId) {
+            if (Review::isVisibleTo($review, $mentionedId)) {
+                Notification::create($mentionedId, $authorId, 'review_mention', $reviewId);
+            }
+        }
+
+        foreach ($mentions['removed'] as $mentionedId) {
+            Notification::delete($mentionedId, $authorId, 'review_mention', $reviewId);
+        }
     }
 
     public function show(string $id): void

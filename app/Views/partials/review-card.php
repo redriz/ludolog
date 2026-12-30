@@ -76,7 +76,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
             </div>
 
             <?php if ($item['body'] !== null): ?>
-                <p class="mt-1 whitespace-pre-line break-words leading-relaxed <?= $isLong ? 'line-clamp-6' : '' ?>"><?= htmlspecialchars($item['body']) ?></p>
+                <p class="mt-1 whitespace-pre-line break-words leading-relaxed <?= $isLong ? 'line-clamp-6' : '' ?>"><?= \App\Core\Mentions::toHtml($item['body'], $item['mentions']) ?></p>
             <?php endif; ?>
 
             <?php if ($isLong): ?>

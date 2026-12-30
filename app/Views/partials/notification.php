@@ -1,6 +1,6 @@
 <?php
 $notificationUrl = match ($notification['type']) {
-    'review_like' => '/reviews/' . (int) $notification['review_id'],
+    'review_like', 'review_mention' => '/reviews/' . (int) $notification['review_id'],
     'review_comment', 'comment_reply', 'comment_mention' => '/reviews/' . (int) $notification['review_id'] . '#comment-' . (int) $notification['comment_id'],
     default => '/users/' . rawurlencode($notification['username']),
 };

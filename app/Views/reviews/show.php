@@ -75,6 +75,5 @@ if ($loggedIn) {
         </div>
     </div>
 </dialog>
-<script src="/js/mentions.js"></script>
 <script src="/js/replies.js"></script>
 <?php require dirname(__DIR__) . '/partials/footer.php'; ?>

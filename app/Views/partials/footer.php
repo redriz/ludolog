@@ -13,5 +13,6 @@
     <script src="/js/notifications.js"></script>
     <script src="/js/header.js"></script>
     <script src="/js/time.js"></script>
+    <script src="/js/mentions.js"></script>
 </body>
 </html>
