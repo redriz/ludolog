@@ -6,7 +6,9 @@
                    class="flex-1 min-w-0 h-14 bg-transparent border-0 outline-none" placeholder="Nome do jogo"
                    role="combobox" aria-label="Nome do jogo" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
             <form method="dialog">
-                <button type="submit" class="btn btn-ghost btn-sm">Fechar</button>
+                <button type="submit" class="btn btn-ghost btn-sm btn-square tooltip tooltip-left inline-flex!" data-tip="Fechar pesquisa" aria-label="Fechar pesquisa">
+                    <?php require dirname(__DIR__) . '/icons/x.svg'; ?>
+                </button>
             </form>
         </div>
         <p id="search-status" class="px-4 py-4 text-base-content/70" role="status">Escreva pelo menos 2 letras.</p>

@@ -37,3 +37,7 @@
 html {
     font-family: "Oxanium Variable", system-ui, sans-serif;
 }
+
+.tooltip {
+    --tt-bg: var(--color-base-300);
+}

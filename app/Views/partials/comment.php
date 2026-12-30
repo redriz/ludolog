@@ -16,7 +16,7 @@ $hasError = $form && $form['id'] === $commentId;
 
         <?php if ((int) $comment['user_id'] === (int) $_SESSION['user_id']): ?>
             <div class="flex">
-                <button type="button" class="btn btn-ghost btn-sm" onclick="this.nextElementSibling.showModal()">
+                <button type="button" class="btn btn-ghost btn-sm tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Editar" onclick="this.nextElementSibling.showModal()">
                     <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
                     <span class="max-sm:sr-only">Editar</span>
                 </button>
@@ -38,7 +38,7 @@ $hasError = $form && $form['id'] === $commentId;
                     </div>
                 </dialog>
 
-                <button type="button" class="btn btn-ghost btn-sm text-error" onclick="this.nextElementSibling.showModal()">
+                <button type="button" class="btn btn-ghost btn-sm text-error tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Apagar" onclick="this.nextElementSibling.showModal()">
                     <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
                     <span class="max-sm:sr-only">Apagar</span>
                 </button>

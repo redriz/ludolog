@@ -19,7 +19,8 @@ $loggedIn = isset($_SESSION['user_id']);
                 <a href="/" class="text-xl font-bold">Ludolog</a>
             </div>
             <a href="/games/search" data-open-search aria-keyshortcuts="Control+K"
-               class="flex items-center gap-2 h-9 px-3 sm:w-full rounded-field bg-base-200 border border-base-300 text-sm hover:brightness-125">
+               data-tip="Pesquisar jogos"
+               class="tooltip tooltip-bottom sm:before:hidden! sm:after:hidden! flex! items-center gap-2 h-9 px-3 sm:w-full rounded-field bg-base-200 border border-base-300 text-sm hover:brightness-125">
                 <?php require dirname(__DIR__) . '/icons/search.svg'; ?>
                 <span class="max-sm:sr-only flex-1 text-base-content/70">Pesquisar jogos</span>
                 <span class="hidden md:pointer-fine:flex gap-1" aria-hidden="true">
@@ -31,7 +32,7 @@ $loggedIn = isset($_SESSION['user_id']);
                 <?php if ($loggedIn): ?>
                     <?php $menuName = $_SESSION['username'] ?? 'Conta'; ?>
                     <details id="user-menu" class="dropdown dropdown-end">
-                        <summary class="btn btn-ghost btn-sm h-10 px-2 gap-2" aria-label="Menu de <?= htmlspecialchars($menuName) ?>">
+                        <summary data-tip="Menu da conta" class="btn btn-ghost btn-sm h-10 px-2 gap-2 tooltip tooltip-left inline-flex! sm:before:hidden! sm:after:hidden!" aria-label="Menu de <?= htmlspecialchars($menuName) ?>">
                             <span class="avatar avatar-placeholder" aria-hidden="true">
                                 <span class="bg-base-300 size-8 rounded-full grid place-items-center">
                                     <span class="text-sm"><?= htmlspecialchars(mb_strtoupper(mb_substr($menuName, 0, 1))) ?></span>

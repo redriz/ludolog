@@ -67,11 +67,11 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
         <?php endif; ?>
         <?php if ($isOwner): ?>
             <div class="flex ml-auto">
-                <button type="button" class="btn btn-ghost btn-sm max-sm:px-2" data-open-review>
+                <button type="button" class="btn btn-ghost btn-sm max-sm:px-2 tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Editar" data-open-review>
                     <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
                     <span class="max-sm:sr-only">Editar</span>
                 </button>
-                <button type="button" class="btn btn-ghost btn-sm max-sm:px-2 text-error"
+                <button type="button" class="btn btn-ghost btn-sm max-sm:px-2 text-error tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Apagar"
                         onclick="this.nextElementSibling.showModal()">
                     <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
                     <span class="max-sm:sr-only">Apagar</span>
