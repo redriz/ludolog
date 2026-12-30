@@ -58,4 +58,11 @@ $hasError = $form && $form['id'] === $commentId;
     </div>
 
     <p class="whitespace-pre-line break-words leading-relaxed"><?= htmlspecialchars($comment['body']) ?></p>
+
+    <?php
+    $likeAction = '/comments/' . $commentId . '/like';
+    $isLiked = in_array($commentId, $likedComments, true);
+    $likeCount = $comment['like_count'];
+    require __DIR__ . '/like-button.php';
+    ?>
 </article>

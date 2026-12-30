@@ -20,7 +20,8 @@ class Review
     public static function find(int $id): ?array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT reviews.*, users.username, users.is_private, games.igdb_id, games.title, games.cover_image_id
+            'SELECT reviews.*, users.username, users.is_private, games.igdb_id, games.title, games.cover_image_id,
+                (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS like_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
@@ -35,7 +36,8 @@ class Review
     {
         $stmt = Database::connection()->prepare(
             'SELECT reviews.*, users.username,
-                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count,
+                (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS like_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             WHERE reviews.user_id = ? AND reviews.game_id = ?'
@@ -49,7 +51,8 @@ class Review
     {
         $stmt = Database::connection()->prepare(
             'SELECT reviews.*, users.username,
-                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count,
+                (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS like_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             WHERE reviews.game_id = ?
@@ -67,7 +70,8 @@ class Review
     {
         $stmt = Database::connection()->query(
             'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id,
-                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count,
+                (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS like_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
@@ -83,7 +87,8 @@ class Review
     {
         $stmt = Database::connection()->prepare(
             'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id,
-                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count,
+                (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS like_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id

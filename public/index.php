@@ -4,6 +4,7 @@ use App\Controllers\AuthController;
 use App\Controllers\CommentController;
 use App\Controllers\FeedController;
 use App\Controllers\GameController;
+use App\Controllers\LikeController;
 use App\Controllers\ProfileController;
 use App\Controllers\ReviewController;
 use App\Core\Csrf;
@@ -42,6 +43,9 @@ $router->add('POST', '/reviews/{id}/delete', [ReviewController::class, 'delete']
 $router->add('POST', '/reviews/{id}/comments', [CommentController::class, 'store']);
 $router->add('POST', '/comments/{id}/edit', [CommentController::class, 'update']);
 $router->add('POST', '/comments/{id}/delete', [CommentController::class, 'delete']);
+
+$router->add('POST', '/reviews/{id}/like', [LikeController::class, 'toggleReview']);
+$router->add('POST', '/comments/{id}/like', [LikeController::class, 'toggleComment']);
 
 $router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
 $router->add('GET', '/settings', [ProfileController::class, 'showSettings']);

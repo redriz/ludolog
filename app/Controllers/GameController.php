@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Game;
+use App\Models\Like;
 use App\Models\Review;
 use App\Services\IgdbService;
 
@@ -45,6 +46,7 @@ class GameController
 
         $review = Review::findByUserAndGame($userId, (int) $game['id']);
         $reviews = Review::findByGame((int) $game['id'], $userId);
+        $likedReviews = Like::reviewIds($userId);
 
         require dirname(__DIR__) . '/Views/games/show.php';
     }

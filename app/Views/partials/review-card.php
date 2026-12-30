@@ -74,10 +74,18 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
             <a href="/games/<?= (int) $item['igdb_id'] ?>#review-<?= (int) $item['id'] ?>" class="link self-start">Ler tudo</a>
         <?php endif; ?>
 
-        <?php if (!$isFullPage): ?>
-            <a href="/reviews/<?= (int) $item['id'] ?>#comments" class="link link-hover text-sm text-base-content/70 self-start">
-                Comentários<?= $loggedIn ? ' (' . (int) $item['comment_count'] . ')' : '' ?>
-            </a>
-        <?php endif; ?>
+        <div class="flex items-center gap-2">
+            <?php
+            $likeAction = '/reviews/' . (int) $item['id'] . '/like';
+            $isLiked = in_array((int) $item['id'], $likedReviews, true);
+            $likeCount = $item['like_count'];
+            require __DIR__ . '/like-button.php';
+            ?>
+            <?php if (!$isFullPage): ?>
+                <a href="/reviews/<?= (int) $item['id'] ?>#comments" class="btn btn-ghost btn-sm">
+                    Comentários<?= $loggedIn ? ' (' . (int) $item['comment_count'] . ')' : '' ?>
+                </a>
+            <?php endif; ?>
+        </div>
     </div>
 </article>

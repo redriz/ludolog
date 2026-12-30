@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Like;
 use App\Models\Review;
 use App\Models\User;
 
@@ -22,6 +23,7 @@ class ProfileController
         $isOwner = (int) $user['id'] === (int) ($_SESSION['user_id'] ?? 0);
         $canView = $isOwner || !$user['is_private'];
         $reviews = $canView ? Review::findByUser((int) $user['id']) : [];
+        $likedReviews = Like::reviewIds((int) ($_SESSION['user_id'] ?? 0));
 
         require dirname(__DIR__) . '/Views/users/show.php';
     }

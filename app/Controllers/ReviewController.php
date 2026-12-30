@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\Comment;
 use App\Models\Game;
+use App\Models\Like;
 use App\Models\Review;
 
 class ReviewController
@@ -48,6 +49,7 @@ class ReviewController
             $form = ['status' => $status, 'rating' => $rating, 'body' => $body];
             $review = Review::findByUserAndGame($userId, (int) $game['id']);
             $reviews = Review::findByGame((int) $game['id'], $userId);
+            $likedReviews = Like::reviewIds($userId);
             require dirname(__DIR__) . '/Views/games/show.php';
             return;
         }
@@ -81,6 +83,8 @@ class ReviewController
         }
 
         $comments = Comment::findByReview((int) $review['id']);
+        $likedReviews = Like::reviewIds((int) $_SESSION['user_id']);
+        $likedComments = Like::commentIds((int) $_SESSION['user_id']);
         $form = $_SESSION['comment_form'] ?? null;
         unset($_SESSION['comment_form']);
 
