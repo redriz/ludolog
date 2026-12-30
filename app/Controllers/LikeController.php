@@ -6,6 +6,7 @@ use App\Core\ErrorPage;
 use App\Core\PreviousPage;
 use App\Models\Comment;
 use App\Models\Like;
+use App\Models\Notification;
 use App\Models\Review;
 
 class LikeController
@@ -14,9 +15,14 @@ class LikeController
     {
         $reviewId = (int) $id;
         $userId = $this->requireLogin($reviewId);
-        $this->requireVisibleReview($reviewId, $userId);
+        $review = $this->requireVisibleReview($reviewId, $userId);
+        $ownerId = (int) $review['user_id'];
 
-        Like::toggleReview($userId, $reviewId);
+        if (Like::toggleReview($userId, $reviewId)) {
+            Notification::create($ownerId, $userId, 'review_like', $reviewId);
+        } else {
+            Notification::delete($ownerId, $userId, 'review_like', $reviewId);
+        }
 
         header('Location: ' . PreviousPage::path('/reviews/' . $reviewId) . '#review-' . $reviewId);
         exit;
@@ -46,7 +52,7 @@ class LikeController
         return (int) $_SESSION['user_id'];
     }
 
-    private function requireVisibleReview(int $reviewId, int $userId): void
+    private function requireVisibleReview(int $reviewId, int $userId): array
     {
         $review = Review::find($reviewId);
 
@@ -54,5 +60,7 @@ class LikeController
             ErrorPage::notFound('Conteúdo não encontrado.');
             exit;
         }
+
+        return $review;
     }
 }

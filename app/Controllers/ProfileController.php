@@ -3,7 +3,9 @@
 namespace App\Controllers;
 
 use App\Core\ErrorPage;
+use App\Models\Follow;
 use App\Models\Like;
+use App\Models\Notification;
 use App\Models\Review;
 use App\Models\User;
 
@@ -22,14 +24,21 @@ class ProfileController
             return;
         }
 
-        $isOwner = (int) $user['id'] === (int) ($_SESSION['user_id'] ?? 0);
-        $canView = $isOwner || !$user['is_private'];
+        $profileId = (int) $user['id'];
+        $viewerId = (int) ($_SESSION['user_id'] ?? 0);
+        $isOwner = $profileId === $viewerId;
+        $followStatus = Follow::status($viewerId, $profileId);
+        $hasRequested = Follow::status($profileId, $viewerId) === 'pending';
+        $canView = $isOwner || !$user['is_private'] || $followStatus === 'accepted';
+        $followerCount = count(Follow::followers($profileId, 'accepted'));
+        $followingCount = Follow::countFollowing($profileId);
+        $requestCount = $isOwner ? count(Follow::followers($profileId, 'pending')) : 0;
         $page = min(100, max(1, (int) ($_GET['pagina'] ?? 1)));
         $limit = $page * self::PER_PAGE;
-        $reviews = $canView ? Review::findByUser((int) $user['id'], $limit + 1) : [];
+        $reviews = $canView ? Review::findByUser($profileId, $limit + 1) : [];
         $hasMore = count($reviews) > $limit;
         $reviews = array_slice($reviews, 0, $limit);
-        $likedReviews = Like::reviewIds((int) ($_SESSION['user_id'] ?? 0));
+        $likedReviews = Like::reviewIds($viewerId);
 
         require dirname(__DIR__) . '/Views/users/show.php';
     }
@@ -71,7 +80,25 @@ class ProfileController
             return;
         }
 
+        $requests = $user['is_private'] && !$isPrivate ? Follow::followers($userId, 'pending') : [];
+
+        if ($requests && ($_POST['accept_requests'] ?? '') !== '1') {
+            $requestCount = count($requests);
+            $form = ['username' => $username, 'email' => $email, 'is_private' => false];
+            require dirname(__DIR__) . '/Views/users/settings.php';
+            return;
+        }
+
         User::update($userId, $username, $email, $isPrivate);
+
+        foreach ($requests as $follower) {
+            $followerId = (int) $follower['id'];
+
+            if (Follow::accept($followerId, $userId)) {
+                Notification::delete($userId, $followerId, 'follow_request');
+                Notification::create($followerId, $userId, 'follow_accepted');
+            }
+        }
 
         $_SESSION['username'] = $username;
         $_SESSION['success'] = 'Definições guardadas.';

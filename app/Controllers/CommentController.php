@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Core\ErrorPage;
 use App\Models\Comment;
+use App\Models\Notification;
 use App\Models\Review;
 
 class CommentController
@@ -19,7 +20,8 @@ class CommentController
         }
 
         $body = $this->validBody((int) $review['id']);
-        Comment::create((int) $review['id'], $userId, $body);
+        $commentId = Comment::create((int) $review['id'], $userId, $body);
+        Notification::create((int) $review['user_id'], $userId, 'review_comment', (int) $review['id'], $commentId);
         $this->redirectToReview((int) $review['id']);
     }
 
