@@ -90,6 +90,7 @@ erDiagram
         varchar publisher "opcional"
         varchar platforms "opcional"
         varchar cover_image_id "opcional"
+        varchar background_image_id "opcional"
         date release_date "opcional"
     }
     reviews {

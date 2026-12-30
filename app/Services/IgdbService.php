@@ -25,6 +25,23 @@ class IgdbService
         return array_slice($games, 0, 12);
     }
 
+    private static function backgroundId(array $game): ?string
+    {
+        $best = null;
+
+        foreach ($game['artworks'] ?? [] as $image) {
+            $width = $image['width'] ?? 0;
+            $ratio = $width / max(1, $image['height'] ?? 0);
+            $isSuitable = $width >= 1200 && $ratio >= 1.3 && $ratio <= 2.4 && empty($image['alpha_channel']);
+
+            if ($isSuitable && $width > ($best['width'] ?? 0)) {
+                $best = $image;
+            }
+        }
+
+        return $best['image_id'] ?? $game['screenshots'][0]['image_id'] ?? null;
+    }
+
     private static function token(): string
     {
         if (($_SESSION['igdb_expires'] ?? 0) > time()) {
@@ -79,6 +96,7 @@ class IgdbService
         $result = self::post(
             'https://api.igdb.com/v4/games',
             "fields name, summary, first_release_date, cover.image_id, platforms.name, 
+            artworks.image_id, artworks.width, artworks.height, artworks.alpha_channel, screenshots.image_id,
             involved_companies.developer, involved_companies.publisher, 
             involved_companies.company.name; where id = $id;",
             [
@@ -112,6 +130,7 @@ class IgdbService
             'publisher' => mb_substr(implode(', ', $publishers), 0, 255),
             'platforms' => mb_substr(implode(', ', array_column($game['platforms'] ?? [], 'name')), 0, 500),
             'cover_image_id' => $game['cover']['image_id'] ?? null,
+            'background_image_id' => self::backgroundId($game),
             'release_date' => isset($game['first_release_date']) ? gmdate('Y-m-d', $game['first_release_date']) : null,
         ];
     }

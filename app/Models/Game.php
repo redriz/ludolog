@@ -26,8 +26,8 @@ class Game
     public static function create(array $game): void
     {
         $stmt = Database::connection()->prepare(
-            'INSERT INTO games (igdb_id, title, summary, developer, publisher, platforms, cover_image_id, release_date) 
-            VALUES (:igdb_id, :title, :summary, :developer, :publisher, :platforms, :cover_image_id, :release_date)'
+            'INSERT INTO games (igdb_id, title, summary, developer, publisher, platforms, cover_image_id, background_image_id, release_date) 
+            VALUES (:igdb_id, :title, :summary, :developer, :publisher, :platforms, :cover_image_id, :background_image_id, :release_date)'
         );
         $stmt->execute($game);
     }

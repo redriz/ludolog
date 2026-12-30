@@ -11,7 +11,7 @@ $loggedIn = isset($_SESSION['user_id']);
     <link href="/css/theme.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="min-h-screen flex flex-col bg-base-200">
+<body class="isolate min-h-screen flex flex-col bg-base-200">
     <header class="bg-base-100 border-b border-base-300">
         <nav class="navbar max-w-6xl mx-auto px-4 gap-2 sm:grid sm:grid-cols-[1fr_minmax(0,24rem)_1fr]" aria-label="Menu principal">
             <div class="max-sm:flex-1">

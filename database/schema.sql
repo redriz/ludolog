@@ -17,6 +17,7 @@ CREATE TABLE games (
     publisher VARCHAR(255) NULL,
     platforms VARCHAR(500) NULL,
     cover_image_id VARCHAR(50) NULL,
+    background_image_id VARCHAR(50) NULL,
     release_date DATE NULL
 );
 
