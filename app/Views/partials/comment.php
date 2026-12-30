@@ -3,7 +3,7 @@ $commentId = (int) $comment['id'];
 $hasError = $form && $form['id'] === $commentId;
 $isDeleted = $comment['deleted_at'] !== null;
 ?>
-<article id="comment-<?= $commentId ?>" class="border-t border-base-300 pt-4">
+<article id="comment-<?= $commentId ?>" class="<?= $comment['parent_id'] === null ? 'border-t border-base-300 pt-4' : '' ?>">
     <div class="flex items-center gap-3 mb-2">
         <div class="avatar avatar-placeholder" aria-hidden="true">
             <div class="bg-base-300 w-8 rounded-full">
@@ -26,14 +26,14 @@ $isDeleted = $comment['deleted_at'] !== null;
                     <span class="max-sm:sr-only">Editar</span>
                 </button>
                 <dialog id="edit-comment-<?= $commentId ?>" class="modal" aria-label="Editar comentário">
-                    <div class="modal-box border border-base-300">
+                    <div class="modal-box overflow-visible border border-base-300">
                         <h3 class="text-xl font-bold mb-4">Editar comentário</h3>
                         <?php if ($hasError): ?>
                             <div role="alert" class="alert alert-error alert-soft mb-4"><?= htmlspecialchars($form['error']) ?></div>
                         <?php endif; ?>
                         <form action="/comments/<?= $commentId ?>/edit" method="post">
                             <?= \App\Core\Csrf::field() ?>
-                            <textarea name="body" rows="5" maxlength="1000" required class="textarea w-full"
+                            <textarea name="body" rows="5" maxlength="1000" required class="textarea w-full" data-mentions="<?= (int) $review['id'] ?>"
                                       aria-label="Comentário"><?= htmlspecialchars($hasError ? $form['body'] : $comment['body']) ?></textarea>
                             <div class="modal-action">
                                 <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
@@ -62,12 +62,21 @@ $isDeleted = $comment['deleted_at'] !== null;
         <?php endif; ?>
     </div>
 
-    <p class="whitespace-pre-line break-words leading-relaxed"><?= htmlspecialchars($comment['body']) ?></p>
+    <p class="whitespace-pre-line break-words leading-relaxed"><?= \App\Core\Mentions::toHtml($comment['body'], $mentionedUsers) ?></p>
 
-    <?php
-    $likeAction = '/comments/' . $commentId . '/like';
-    $isLiked = in_array($commentId, $likedComments, true);
-    $likeCount = $comment['like_count'];
-    require __DIR__ . '/like-button.php';
-    ?>
+    <div class="flex flex-wrap items-start gap-x-2">
+        <?php
+        $likeAction = '/comments/' . $commentId . '/like';
+        $isLiked = in_array($commentId, $likedComments, true);
+        $likeCount = $comment['like_count'];
+        require __DIR__ . '/like-button.php';
+        ?>
+        <button type="button" class="btn btn-ghost btn-sm max-sm:px-2" data-reply="reply-<?= $commentId ?>"
+                aria-controls="reply-<?= $commentId ?>">
+            <?php require dirname(__DIR__) . '/icons/reply.svg'; ?>
+            Responder
+        </button>
+    </div>
+
+    <?php require __DIR__ . '/reply-form.php'; ?>
 </article>

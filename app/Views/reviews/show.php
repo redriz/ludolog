@@ -18,11 +18,12 @@ require dirname(__DIR__) . '/partials/header.php';
 
         <form action="/reviews/<?= (int) $review['id'] ?>/comments" method="post" class="flex flex-col gap-3 mb-6">
             <?= \App\Core\Csrf::field() ?>
-            <?php if ($form && $form['id'] === 0): ?>
+            <?php $hasNewError = $form && $form['id'] === 0 && $form['reply_to'] === 0; ?>
+            <?php if ($hasNewError): ?>
                 <div role="alert" class="alert alert-error alert-soft"><?= htmlspecialchars($form['error']) ?></div>
             <?php endif; ?>
-            <textarea name="body" rows="3" maxlength="1000" required class="textarea w-full"
-                      aria-label="Escrever comentário" placeholder="Escreva um comentário"><?= $form && $form['id'] === 0 ? htmlspecialchars($form['body']) : '' ?></textarea>
+            <textarea name="body" rows="3" maxlength="1000" required class="textarea w-full" data-mentions="<?= (int) $review['id'] ?>"
+                      aria-label="Escrever comentário" placeholder="Escreva um comentário. Use @ para mencionar alguém"><?= $hasNewError ? htmlspecialchars($form['body']) : '' ?></textarea>
             <button type="submit" class="btn btn-accent btn-sm self-end">Comentar</button>
         </form>
 
@@ -31,11 +32,23 @@ require dirname(__DIR__) . '/partials/header.php';
         <?php endif; ?>
 
         <div class="flex flex-col gap-4">
-            <?php
-            foreach ($comments as $comment) {
-                require dirname(__DIR__) . '/partials/comment.php';
-            }
-            ?>
+            <?php foreach ($threads as $thread): ?>
+                <div>
+                    <?php
+                    $comment = $thread;
+                    require dirname(__DIR__) . '/partials/comment.php';
+                    ?>
+                    <?php if (isset($replies[$thread['id']])): ?>
+                        <div class="flex flex-col gap-4 mt-4 ml-4 pl-4 border-l border-base-300">
+                            <?php
+                            foreach ($replies[$thread['id']] as $comment) {
+                                require dirname(__DIR__) . '/partials/comment.php';
+                            }
+                            ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; ?>
         </div>
     </section>
 </div>
@@ -51,5 +64,6 @@ if ($loggedIn) {
     require dirname(__DIR__) . '/partials/review-modal.php';
 }
 
-require dirname(__DIR__) . '/partials/footer.php';
 ?>
+<script src="/js/mentions.js"></script>
+<?php require dirname(__DIR__) . '/partials/footer.php'; ?>

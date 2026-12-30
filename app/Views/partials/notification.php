@@ -1,7 +1,7 @@
 <?php
 $notificationUrl = match ($notification['type']) {
     'review_like' => '/reviews/' . (int) $notification['review_id'],
-    'review_comment' => '/reviews/' . (int) $notification['review_id'] . '#comment-' . (int) $notification['comment_id'],
+    'review_comment', 'comment_reply', 'comment_mention' => '/reviews/' . (int) $notification['review_id'] . '#comment-' . (int) $notification['comment_id'],
     default => '/users/' . rawurlencode($notification['username']),
 };
 $showActions = $notification['type'] === 'follow_request' && $notification['is_pending'];
