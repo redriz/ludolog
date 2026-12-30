@@ -15,7 +15,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
             </div>
             <div class="min-w-0">
                 <a href="/users/<?= rawurlencode($item['username']) ?>" class="block font-semibold truncate hover:underline"><?= htmlspecialchars($item['username']) ?></a>
-                <p class="text-sm text-base-content/70"><?= date('d/m/Y', strtotime($item['created_at'])) ?></p>
+                <?= \App\Core\TimeAgo::html($item['created_at']) ?>
             </div>
         </div>
         <div class="flex items-center gap-2 max-w-3/5 shrink-0">

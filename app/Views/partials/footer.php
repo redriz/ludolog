@@ -12,5 +12,6 @@
     <script src="/js/menu.js"></script>
     <script src="/js/notifications.js"></script>
     <script src="/js/header.js"></script>
+    <script src="/js/time.js"></script>
 </body>
 </html>

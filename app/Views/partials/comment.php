@@ -16,7 +16,7 @@ $isDeleted = $comment['deleted_at'] !== null;
             <?php else: ?>
                 <a href="/users/<?= rawurlencode($comment['username']) ?>" class="block font-semibold truncate hover:underline"><?= htmlspecialchars($comment['username']) ?></a>
             <?php endif; ?>
-            <p class="text-sm text-base-content/70"><?= date('d/m/Y H:i', strtotime($comment['created_at'])) ?></p>
+            <?= \App\Core\TimeAgo::html($comment['created_at']) ?>
         </div>
 
         <?php if ((int) $comment['user_id'] === (int) $_SESSION['user_id']): ?>

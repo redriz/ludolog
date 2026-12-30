@@ -21,6 +21,8 @@ use Dotenv\Dotenv;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+date_default_timezone_set('Europe/Lisbon');
+
 set_exception_handler(function (Throwable $e): void {
     error_log((string) $e);
 
