@@ -2,8 +2,9 @@
 $commentId = (int) $comment['id'];
 $hasError = $form && $form['id'] === $commentId;
 $isDeleted = $comment['deleted_at'] !== null;
+$isAuthor = (int) $comment['user_id'] === (int) $_SESSION['user_id'];
 ?>
-<article id="comment-<?= $commentId ?>" class="<?= $comment['parent_id'] === null ? 'border-t border-base-300 pt-4' : '' ?>">
+<article id="comment-<?= $commentId ?>" class="p-4 -mx-4 rounded-box transition-colors hover:bg-[var(--color-base-300)]/50">
     <div class="flex items-center gap-3 mb-2">
         <div class="avatar avatar-placeholder" aria-hidden="true">
             <div class="bg-base-300 w-8 rounded-full">
@@ -19,52 +20,33 @@ $isDeleted = $comment['deleted_at'] !== null;
             <?= \App\Core\TimeAgo::html($comment['created_at']) ?>
         </div>
 
-        <?php if ((int) $comment['user_id'] === (int) $_SESSION['user_id']): ?>
-            <div class="flex">
-                <button type="button" class="btn btn-ghost btn-sm tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Editar" onclick="this.nextElementSibling.showModal()">
-                    <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
-                    <span class="max-sm:sr-only">Editar</span>
-                </button>
-                <dialog id="edit-comment-<?= $commentId ?>" class="modal" aria-label="Editar comentário">
-                    <div class="modal-box overflow-visible border border-base-300">
-                        <h3 class="text-xl font-bold mb-4">Editar comentário</h3>
-                        <?php if ($hasError): ?>
-                            <div role="alert" class="alert alert-error alert-soft mb-4"><?= htmlspecialchars($form['error']) ?></div>
-                        <?php endif; ?>
-                        <form action="/comments/<?= $commentId ?>/edit" method="post">
-                            <?= \App\Core\Csrf::field() ?>
-                            <textarea name="body" rows="5" maxlength="1000" required class="textarea w-full" data-mentions="<?= (int) $review['id'] ?>"
-                                      aria-label="Comentário"><?= htmlspecialchars($hasError ? $form['body'] : $comment['body']) ?></textarea>
-                            <div class="modal-action">
-                                <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
-                                <button type="submit" class="btn btn-accent">Guardar</button>
-                            </div>
-                        </form>
-                    </div>
-                </dialog>
-
-                <button type="button" class="btn btn-ghost btn-sm text-error tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Apagar" onclick="this.nextElementSibling.showModal()">
-                    <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
-                    <span class="max-sm:sr-only">Apagar</span>
-                </button>
-                <dialog class="modal" aria-label="Apagar comentário">
-                    <div class="modal-box border border-base-300 max-w-md">
-                        <h3 class="text-xl font-bold mb-2">Apagar o comentário?</h3>
-                        <p>Não é possível recuperar.</p>
-                        <form action="/comments/<?= $commentId ?>/delete" method="post" class="modal-action">
-                            <?= \App\Core\Csrf::field() ?>
-                            <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
-                            <button type="submit" class="btn btn-error">Apagar</button>
-                        </form>
-                    </div>
-                </dialog>
-            </div>
+        <?php if ($isAuthor): ?>
+            <details class="dropdown dropdown-end self-start">
+                <summary class="btn btn-ghost btn-sm btn-square tooltip tooltip-left inline-flex!" data-tip="Opções" aria-label="Opções do comentário">
+                    <?php require dirname(__DIR__) . '/icons/ellipsis-vertical.svg'; ?>
+                </summary>
+                <ul class="menu dropdown-content z-20 mt-2 w-40 p-2 rounded-box bg-base-100 border border-base-300">
+                    <li>
+                        <button type="button" class="cursor-pointer" onclick="document.getElementById('edit-comment-<?= $commentId ?>').showModal()">
+                            <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
+                            Editar
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" onclick="document.getElementById('delete-comment-<?= $commentId ?>').showModal()"
+                                class="cursor-pointer hover:bg-[var(--color-error)]/15! hover:text-[var(--color-error)]! focus-visible:bg-[var(--color-error)]/15! focus-visible:text-[var(--color-error)]!">
+                            <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
+                            Apagar
+                        </button>
+                    </li>
+                </ul>
+            </details>
         <?php endif; ?>
     </div>
 
     <p class="whitespace-pre-line break-words leading-relaxed"><?= \App\Core\Mentions::toHtml($comment['body'], $mentionedUsers) ?></p>
 
-    <div class="flex flex-wrap items-start gap-x-2">
+    <div class="flex flex-wrap items-start gap-x-2 mt-2 pl-3 max-sm:pl-2">
         <?php
         $likeAction = '/comments/' . $commentId . '/like';
         $isLiked = in_array($commentId, $likedComments, true);
@@ -79,4 +61,36 @@ $isDeleted = $comment['deleted_at'] !== null;
     </div>
 
     <?php require __DIR__ . '/reply-form.php'; ?>
+
+    <?php if ($isAuthor): ?>
+        <dialog id="edit-comment-<?= $commentId ?>" class="modal" aria-label="Editar comentário">
+            <div class="modal-box overflow-visible border border-base-300">
+                <h3 class="text-xl font-bold mb-4">Editar comentário</h3>
+                <?php if ($hasError): ?>
+                    <div role="alert" class="alert alert-error alert-soft mb-4"><?= htmlspecialchars($form['error']) ?></div>
+                <?php endif; ?>
+                <form action="/comments/<?= $commentId ?>/edit" method="post">
+                    <?= \App\Core\Csrf::field() ?>
+                    <textarea name="body" rows="5" maxlength="1000" required class="textarea w-full" data-mentions="<?= (int) $review['id'] ?>"
+                              aria-label="Comentário"><?= htmlspecialchars($hasError ? $form['body'] : $comment['body']) ?></textarea>
+                    <div class="modal-action">
+                        <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
+                        <button type="submit" class="btn btn-accent">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+
+        <dialog id="delete-comment-<?= $commentId ?>" class="modal" aria-label="Apagar comentário">
+            <div class="modal-box border border-base-300 max-w-md">
+                <h3 class="text-xl font-bold mb-2">Apagar o comentário?</h3>
+                <p>Não é possível recuperar.</p>
+                <form action="/comments/<?= $commentId ?>/delete" method="post" class="modal-action">
+                    <?= \App\Core\Csrf::field() ?>
+                    <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
+                    <button type="submit" class="btn btn-error">Apagar</button>
+                </form>
+            </div>
+        </dialog>
+    <?php endif; ?>
 </article>

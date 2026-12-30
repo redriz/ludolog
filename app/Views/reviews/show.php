@@ -31,15 +31,15 @@ require dirname(__DIR__) . '/partials/header.php';
             <p class="text-base-content/70">Ainda não há comentários.</p>
         <?php endif; ?>
 
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-2">
             <?php foreach ($threads as $thread): ?>
-                <div>
+                <div class="border-t border-base-300 pt-2">
                     <?php
                     $comment = $thread;
                     require dirname(__DIR__) . '/partials/comment.php';
                     ?>
                     <?php if (isset($replies[$thread['id']])): ?>
-                        <div class="flex flex-col gap-4 mt-4 ml-4 pl-4 border-l border-base-300">
+                        <div class="flex flex-col gap-1 mt-1 ml-4 pl-5 border-l border-base-300">
                             <?php
                             foreach ($replies[$thread['id']] as $comment) {
                                 require dirname(__DIR__) . '/partials/comment.php';
