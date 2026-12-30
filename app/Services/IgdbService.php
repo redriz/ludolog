@@ -2,27 +2,52 @@
 
 namespace App\Services;
 
+use CurlHandle;
 use RuntimeException;
 
 class IgdbService
 {
     public static function search(string $term): array
     {
-        $term = str_replace(['"', '\\'], '', $term);
+        $term = trim(str_replace(['"', '\\'], '', $term));
 
-        $games = self::post(
-            'https://api.igdb.com/v4/games',
-            "search \"$term\"; fields name, cover.image_id, total_rating_count, first_release_date;
-            where version_parent = null & game_type = (0,8,9,10); limit 50;",
-            [
-                'Client-ID: ' . $_ENV['IGDB_CLIENT_ID'],
-                'Authorization: Bearer ' . self::token(),
-            ]
-        );
+        if ($term === '') {
+            return [];
+        }
+
+        $filters = [];
+
+        foreach (array_slice(preg_split('/\s+/u', $term), 0, 6) as $word) {
+            $filters[] = self::wordFilter($word);
+        }
+
+        $fields = 'fields name, cover.image_id, total_rating_count, first_release_date;';
+        $where = 'where version_parent = null & game_type = (0,8,9,10)';
+
+        [$partial, $complete] = self::postAll('https://api.igdb.com/v4/games', [
+            "$fields $where & " . implode(' & ', $filters) . '; sort total_rating_count desc; limit 50;',
+            "search \"$term\"; $fields $where; limit 50;",
+        ], [
+            'Client-ID: ' . $_ENV['IGDB_CLIENT_ID'],
+            'Authorization: Bearer ' . self::token(),
+        ]);
+
+        $games = array_values(array_column([...$partial, ...$complete], null, 'id'));
 
         usort($games, fn($a, $b) => ($b['total_rating_count'] ?? 0) <=> ($a['total_rating_count'] ?? 0));
 
         return array_slice($games, 0, 12);
+    }
+
+    private static function wordFilter(string $word): string
+    {
+        if (preg_match("/^[a-z0-9][a-z0-9'-]*$/iD", $word)) {
+            $slug = strtolower(str_replace("'", '-', $word));
+
+            return "(slug ~ \"$slug\"* | slug ~ *\"-$slug\"*)";
+        }
+
+        return "(name ~ \"$word\"* | name ~ *\" $word\"*)";
     }
 
     private static function backgroundId(array $game): ?string
@@ -62,27 +87,51 @@ class IgdbService
 
     private static function post(string $url, string $body, array $headers = []): array
     {
-        $curl = curl_init($url);
-        curl_setopt_array($curl, [
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => $body,
-            CURLOPT_HTTPHEADER => $headers,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 10,
-        ]);
+        return self::postAll($url, [$body], $headers)[0];
+    }
 
-        $response = curl_exec($curl);
+    private static function postAll(string $url, array $bodies, array $headers = []): array
+    {
+        $multi = curl_multi_init();
+        $requests = [];
+
+        foreach ($bodies as $body) {
+            $curl = curl_init($url);
+            curl_setopt_array($curl, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => $body,
+                CURLOPT_HTTPHEADER => $headers,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 10,
+            ]);
+            curl_multi_add_handle($multi, $curl);
+            $requests[] = $curl;
+        }
+
+        do {
+            curl_multi_exec($multi, $running);
+
+            if ($running) {
+                curl_multi_select($multi);
+            }
+        } while ($running);
+
+        return array_map(self::readResponse(...), $requests);
+    }
+
+    private static function readResponse(CurlHandle $curl): array
+    {
         $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
         if ($status === 401) {
             unset($_SESSION['igdb_token'], $_SESSION['igdb_expires']);
         }
 
-        if ($response === false || $status !== 200) {
+        if ($status !== 200) {
             throw new RuntimeException("Erro na API (código $status)");
         }
 
-        $data = json_decode($response, true);
+        $data = json_decode((string) curl_multi_getcontent($curl), true);
 
         if (!is_array($data)) {
             throw new RuntimeException('Resposta inválida da API');
