@@ -30,10 +30,10 @@ $selectedRating = max(1, min(10, (int) $form['rating']));
 
             <fieldset>
                 <legend class="mb-1">Nota</legend>
-                <div class="rating rating-lg rating-half">
+                <div class="rating rating-half">
                     <?php for ($i = 1; $i <= 10; $i++): ?>
                         <input type="radio" name="rating" value="<?= $i ?>"
-                               class="mask mask-star-2 <?= $i % 2 ? 'mask-half-1' : 'mask-half-2' ?> bg-warning border-0"
+                               class="mask mask-pixel-star w-4.5! h-9! <?= $i % 2 ? 'mask-half-1' : 'mask-half-2 not-last:mr-1.5' ?> bg-warning border-0"
                                aria-label="<?= str_replace('.', ',', (string) ($i / 2)) ?> estrelas"
                                <?= $selectedRating === $i ? 'checked' : '' ?>>
                     <?php endfor; ?>

@@ -41,3 +41,8 @@ html {
 .tooltip {
     --tt-bg: var(--color-base-300);
 }
+
+.mask-pixel-star {
+    -webkit-mask-image: url("/img/pixel-star.svg");
+    mask-image: url("/img/pixel-star.svg");
+}

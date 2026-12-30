@@ -34,10 +34,10 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
         <?php endif; ?>
 
         <div class="flex-1 min-w-0">
-            <div class="rating rating-sm rating-half" role="img"
+            <div class="rating rating-half" role="img"
                  aria-label="Nota: <?= str_replace('.', ',', (string) ($item['rating'] / 2)) ?> de 5 estrelas">
                 <?php for ($i = 1; $i <= 10; $i++): ?>
-                    <div class="mask mask-star-2 <?= $i % 2 ? 'mask-half-1' : 'mask-half-2' ?> bg-warning"
+                    <div class="mask mask-pixel-star w-3! h-6! <?= $i % 2 ? 'mask-half-1' : 'mask-half-2 not-last:mr-1' ?> bg-warning"
                          <?= $i === (int) $item['rating'] ? 'aria-current="true"' : '' ?>></div>
                 <?php endfor; ?>
             </div>
