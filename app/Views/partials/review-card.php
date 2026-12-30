@@ -94,7 +94,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
         <?php if (!$isFullPage): ?>
             <a href="/reviews/<?= (int) $item['id'] ?>#comments" class="btn btn-ghost btn-sm max-sm:px-2 whitespace-nowrap">
                 <?php require dirname(__DIR__) . '/icons/message-circle.svg'; ?>
-                Comentários<?= $loggedIn ? ' (' . (int) $item['comment_count'] . ')' : '' ?>
+                Comentários (<?= (int) $item['comment_count'] ?>)
             </a>
         <?php endif; ?>
     </footer>
