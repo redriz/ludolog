@@ -78,7 +78,7 @@ class AuthController
         unset($_SESSION['csrf_token']);
         $_SESSION['user_id'] = $user['id'];
         
-        $destination = $_SESSION['return_to'] ?? '/games/search';
+        $destination = $_SESSION['return_to'] ?? '/';
         unset($_SESSION['return_to']);
 
         header('Location: ' . $destination);
@@ -90,7 +90,7 @@ class AuthController
         $_SESSION = [];
         session_regenerate_id(true);
 
-        header('Location: /games/search');
+        header('Location: /');
         exit;
     }
 }

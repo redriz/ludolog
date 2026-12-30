@@ -15,7 +15,7 @@ $loggedIn = isset($_SESSION['user_id']);
     <header class="bg-base-100 border-b border-base-300">
         <nav class="navbar max-w-6xl mx-auto px-4 gap-2" aria-label="Menu principal">
             <div class="flex-1">
-                <a href="/games/search" class="text-xl font-bold">Ludolog</a>
+                <a href="/" class="text-xl font-bold">Ludolog</a>
             </div>
             <a href="/games/search" class="btn btn-ghost btn-sm">
                 <?php require dirname(__DIR__) . '/icons/search.svg'; ?>

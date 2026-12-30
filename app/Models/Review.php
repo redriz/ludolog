@@ -55,6 +55,21 @@ class Review
         return $stmt->fetchAll();
     }
 
+    public static function recent(): array
+    {
+        $stmt = Database::connection()->query(
+            'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id
+            FROM reviews
+            JOIN users ON users.id = reviews.user_id
+            JOIN games ON games.id = reviews.game_id
+            WHERE reviews.body IS NOT NULL AND users.is_private = 0
+            ORDER BY reviews.created_at DESC, reviews.id DESC
+            LIMIT 20'
+        );
+
+        return $stmt->fetchAll();
+    }
+
     public static function save(int $userId, int $gameId, string $status, int $rating, ?string $body): void
     {
         $stmt = Database::connection()->prepare(

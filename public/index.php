@@ -1,6 +1,7 @@
 <?php
 
 use App\Controllers\AuthController;
+use App\Controllers\FeedController;
 use App\Controllers\GameController;
 use App\Controllers\ReviewController;
 use App\Core\Csrf;
@@ -22,6 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Csrf::isValid()) {
 }
 
 $router = new Router();
+$router->add('GET', '/', [FeedController::class, 'index']);
+
 $router->add('GET', '/register', [AuthController::class, 'showRegister']);
 $router->add('POST', '/register', [AuthController::class, 'register']);
 $router->add('GET', '/login', [AuthController::class, 'showLogin']);

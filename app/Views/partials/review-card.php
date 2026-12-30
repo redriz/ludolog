@@ -1,5 +1,9 @@
-<?php $statusLabel = \App\Models\Review::STATUSES[$item['status']]; ?>
-<article class="card bg-base-100 border border-base-300">
+<?php
+$statusLabel = \App\Models\Review::STATUSES[$item['status']];
+$showGame ??= false;
+$isLong = $showGame && (mb_strlen($item['body'] ?? '') > 500 || substr_count($item['body'] ?? '', "\n") > 5);
+?>
+<article id="review-<?= (int) $item['id'] ?>" class="card bg-base-100 border border-base-300">
     <div class="card-body gap-3">
         <div class="flex items-center gap-3">
             <div class="avatar avatar-placeholder" aria-hidden="true">
@@ -43,6 +47,16 @@
             <?php endif; ?>
         </div>
 
+        <?php if ($showGame): ?>
+            <a href="/games/<?= (int) $item['igdb_id'] ?>" class="flex items-center gap-3 group">
+                <?php if ($item['cover_image_id']): ?>
+                    <img class="w-14 aspect-[3/4] object-cover rounded-field" alt=""
+                         src="https://images.igdb.com/igdb/image/upload/t_cover_small/<?= htmlspecialchars($item['cover_image_id']) ?>.jpg">
+                <?php endif; ?>
+                <span class="text-lg font-bold group-hover:underline"><?= htmlspecialchars($item['title']) ?></span>
+            </a>
+        <?php endif; ?>
+
         <div class="rating rating-sm rating-half" role="img"
              aria-label="Nota: <?= str_replace('.', ',', (string) ($item['rating'] / 2)) ?> de 5 estrelas">
             <?php for ($i = 1; $i <= 10; $i++): ?>
@@ -52,7 +66,11 @@
         </div>
 
         <?php if ($item['body'] !== null): ?>
-            <p class="whitespace-pre-line break-words leading-relaxed"><?= htmlspecialchars($item['body']) ?></p>
+            <p class="whitespace-pre-line break-words leading-relaxed <?= $isLong ? 'line-clamp-6' : '' ?>"><?= htmlspecialchars($item['body']) ?></p>
+        <?php endif; ?>
+
+        <?php if ($isLong): ?>
+            <a href="/games/<?= (int) $item['igdb_id'] ?>#review-<?= (int) $item['id'] ?>" class="link self-start">Ler tudo</a>
         <?php endif; ?>
     </div>
 </article>
