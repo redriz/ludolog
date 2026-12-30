@@ -27,7 +27,15 @@ require dirname(__DIR__) . '/partials/header.php';
             <?php endif; ?>
         </div>
         <?php if ($isOwner): ?>
-            <a href="/settings" class="btn btn-sm">Definições</a>
+            <div class="flex gap-2">
+                <a href="/settings" class="btn btn-sm tooltip inline-flex! sm:before:hidden! sm:after:hidden!" data-tip="Definições">
+                    <?php require dirname(__DIR__) . '/icons/settings.svg'; ?>
+                    <span class="max-sm:sr-only">Definições</span>
+                </a>
+                <button type="submit" form="logout-form" class="btn btn-sm tooltip tooltip-left max-sm:inline-flex! sm:hidden! text-error" data-tip="Sair" aria-label="Sair">
+                    <?php require dirname(__DIR__) . '/icons/log-out.svg'; ?>
+                </button>
+            </div>
         <?php else: ?>
             <form action="/users/<?= rawurlencode($user['username']) ?>/follow" method="post">
                 <?= \App\Core\Csrf::field() ?>

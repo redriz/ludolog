@@ -6,6 +6,8 @@
         <a href="/terms" class="link block mt-1">Termos e privacidade</a>
     </footer>
 
+    <?php require __DIR__ . '/bottom-nav.php'; ?>
+
     <?php require __DIR__ . '/search-modal.php'; ?>
     <script src="/js/menu.js"></script>
     <script src="/js/notifications.js"></script>
