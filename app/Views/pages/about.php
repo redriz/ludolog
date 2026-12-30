@@ -37,7 +37,7 @@ require dirname(__DIR__) . '/partials/header.php';
     <ul class="list-disc pl-6 leading-relaxed">
         <li>Dados e capas dos jogos: <a href="https://www.igdb.com" class="link" target="_blank" rel="noopener">IGDB</a></li>
         <li>Ícones: <a href="https://lucide.dev" class="link" target="_blank" rel="noopener">Lucide</a></li>
-        <li>Tipo de letra: <a href="https://fonts.google.com/specimen/Oxanium" class="link" target="_blank" rel="noopener">Oxanium</a></li>
+        <li>Tipos de letra: <a href="https://fonts.google.com/specimen/Oxanium" class="link" target="_blank" rel="noopener">Oxanium</a> e <a href="https://fonts.google.com/specimen/Pixelify+Sans" class="link" target="_blank" rel="noopener">Pixelify Sans</a></li>
     </ul>
 </div>
 

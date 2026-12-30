@@ -19,7 +19,7 @@ $loggedIn = isset($_SESSION['user_id']);
             <div class="flex">
                 <a href="/" class="inline-flex items-center gap-2 text-xl font-bold transition-colors hover:text-[var(--color-accent)]">
                     <?php require dirname(__DIR__) . '/icons/logo.svg'; ?>
-                    Ludolog
+                    <span class="logo-name">Ludolog</span>
                 </a>
             </div>
             <?php if (empty($hideSearchBar)): ?>

@@ -26,7 +26,7 @@ $footerLinks = [
         <div class="max-sm:col-span-2">
             <a href="/" class="inline-flex items-center gap-3 text-3xl font-bold transition-colors hover:text-[var(--color-accent)] [&>svg]:h-14">
                 <?php require dirname(__DIR__) . '/icons/logo.svg'; ?>
-                Ludolog
+                <span class="logo-name">Ludolog</span>
             </a>
             <p class="mt-4 max-w-xs text-base-content/70">O seu diário de jogos: registe o que joga, dê a sua nota e leia as resenhas de outras pessoas.</p>
         </div>
