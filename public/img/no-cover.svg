@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 352" role="img" aria-label="Sem capa">
+  <rect width="264" height="352" fill="#27272a"/>
+  <g fill="none" stroke="#a1a1aa" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="72" y="124" width="120" height="72" rx="32"/>
+    <path d="M100 148v24M88 160h24M152 168h.1M170 152h.1"/>
+  </g>
+  <text x="132" y="236" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="20" text-anchor="middle">Sem capa</text>
+</svg>

@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\ErrorPage;
 use App\Models\Like;
 use App\Models\Review;
 use App\Models\User;
@@ -15,8 +16,7 @@ class ProfileController
         $user = User::findByUsername($username);
 
         if (!$user) {
-            http_response_code(404);
-            echo 'Utilizador não encontrado';
+            ErrorPage::notFound('Utilizador não encontrado.');
             return;
         }
 

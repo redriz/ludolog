@@ -2,10 +2,12 @@
 
 namespace App\Controllers;
 
+use App\Core\ErrorPage;
 use App\Models\Game;
 use App\Models\Like;
 use App\Models\Review;
 use App\Services\IgdbService;
+use RuntimeException;
 
 class GameController
 {
@@ -15,22 +17,43 @@ class GameController
         unset($_SESSION['return_to']);
 
         $term = trim($_GET['q'] ?? '');
-        $games = $term === '' ? [] : IgdbService::search($term);
+        $games = [];
+        $apiError = false;
+
+        try {
+            if ($term !== '') {
+                $games = IgdbService::search($term);
+            }
+        } catch (RuntimeException $e) {
+            error_log($e->getMessage());
+            http_response_code(503);
+            $apiError = true;
+        }
 
         require dirname(__DIR__) . '/Views/games/search.php';
     }
 
     public function show(string $igdbId): void
     {
+        if (!preg_match('/^[1-9]\d{0,8}$/D', $igdbId)) {
+            ErrorPage::notFound('Jogo não encontrado.');
+            return;
+        }
+
         $id = (int) $igdbId;
         $game = Game::findByIgdbId($id);
 
         if (!$game) {
-            $data = IgdbService::find($id);
+            try {
+                $data = IgdbService::find($id);
+            } catch (RuntimeException $e) {
+                error_log($e->getMessage());
+                ErrorPage::show(503, 'Serviço indisponível', 'Não foi possível obter os dados deste jogo. Tente de novo daqui a pouco.');
+                return;
+            }
 
             if (!$data) {
-                http_response_code(404);
-                echo 'Jogo não encontrado';
+                ErrorPage::notFound('Jogo não encontrado.');
                 return;
             }
 

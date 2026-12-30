@@ -14,19 +14,17 @@ require dirname(__DIR__) . '/partials/header.php';
     </button>
 </form>
 
-<?php if ($term !== '' && !$games): ?>
+<?php if ($apiError): ?>
+    <div role="alert" class="alert alert-error alert-soft max-w-xl">A pesquisa não está disponível neste momento. Tente de novo daqui a pouco.</div>
+<?php elseif ($term !== '' && !$games): ?>
     <p>Nenhum jogo encontrado para “<?= htmlspecialchars($term) ?>”.</p>
 <?php endif; ?>
 
 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
     <?php foreach ($games as $game): ?>
         <a href="/games/<?= (int) $game['id'] ?>" class="group">
-            <?php if (isset($game['cover'])): ?>
-                <img class="w-full aspect-[3/4] object-cover rounded-box group-hover:opacity-80" alt=""
-                     src="https://images.igdb.com/igdb/image/upload/t_cover_big/<?= htmlspecialchars($game['cover']['image_id']) ?>.jpg">
-            <?php else: ?>
-                <div class="w-full aspect-[3/4] rounded-box bg-base-300 flex items-center justify-center text-base-content/70">Sem capa</div>
-            <?php endif; ?>
+            <img class="w-full aspect-[3/4] object-cover rounded-box group-hover:opacity-80" alt=""
+                 src="<?= htmlspecialchars(\App\Models\Game::coverUrl($game['cover']['image_id'] ?? null)) ?>">
             <p class="text-sm mt-2 group-hover:underline"><?= htmlspecialchars($game['name']) ?></p>
         </a>
     <?php endforeach; ?>

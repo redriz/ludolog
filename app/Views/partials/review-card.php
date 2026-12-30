@@ -50,10 +50,8 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
 
         <?php if ($showGame): ?>
             <a href="/games/<?= (int) $item['igdb_id'] ?>" class="flex items-center gap-3 group">
-                <?php if ($item['cover_image_id']): ?>
-                    <img class="w-14 aspect-[3/4] object-cover rounded-field" alt=""
-                         src="https://images.igdb.com/igdb/image/upload/t_cover_small/<?= htmlspecialchars($item['cover_image_id']) ?>.jpg">
-                <?php endif; ?>
+                <img class="w-14 aspect-[3/4] object-cover rounded-field" alt=""
+                     src="<?= htmlspecialchars(\App\Models\Game::coverUrl($item['cover_image_id'], 't_cover_small')) ?>">
                 <span class="text-lg font-bold group-hover:underline"><?= htmlspecialchars($item['title']) ?></span>
             </a>
         <?php endif; ?>

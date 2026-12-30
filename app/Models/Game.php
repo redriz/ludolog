@@ -6,6 +6,15 @@ use App\Core\Database;
 
 class Game
 {
+    public static function coverUrl(?string $imageId, string $size = 't_cover_big'): string
+    {
+        if (!$imageId) {
+            return '/img/no-cover.svg';
+        }
+
+        return "https://images.igdb.com/igdb/image/upload/$size/$imageId.jpg";
+    }
+
     public static function findByIgdbId(int $igdbId): ?array
     {
         $stmt = Database::connection()->prepare('SELECT * FROM games WHERE igdb_id = ?');

@@ -5,12 +5,8 @@ require dirname(__DIR__) . '/partials/header.php';
 
 <div class="grid md:grid-cols-[16rem_1fr] gap-8">
     <div class="w-48 md:w-full mx-auto">
-        <?php if ($game['cover_image_id']): ?>
-            <img class="w-full rounded-box" alt="Capa de <?= htmlspecialchars($game['title']) ?>"
-                 src="https://images.igdb.com/igdb/image/upload/t_cover_big/<?= htmlspecialchars($game['cover_image_id']) ?>.jpg">
-        <?php else: ?>
-            <div class="w-full aspect-[3/4] rounded-box bg-base-300 flex items-center justify-center text-base-content/70">Sem capa</div>
-        <?php endif; ?>
+        <img class="w-full aspect-[3/4] object-cover rounded-box" alt="Capa de <?= htmlspecialchars($game['title']) ?>"
+             src="<?= htmlspecialchars(\App\Models\Game::coverUrl($game['cover_image_id'])) ?>">
     </div>
 
     <div>

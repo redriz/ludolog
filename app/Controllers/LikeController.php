@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\ErrorPage;
 use App\Models\Comment;
 use App\Models\Like;
 use App\Models\Review;
@@ -49,8 +50,7 @@ class LikeController
         $review = Review::find($reviewId);
 
         if (!$review || !Review::isVisibleTo($review, $userId)) {
-            http_response_code(404);
-            echo 'Conteúdo não encontrado';
+            ErrorPage::notFound('Conteúdo não encontrado.');
             exit;
         }
     }

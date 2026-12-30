@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\ErrorPage;
 use App\Models\Comment;
 use App\Models\Game;
 use App\Models\Like;
@@ -21,8 +22,7 @@ class ReviewController
         $game = Game::findByIgdbId((int) $igdbId);
 
         if (!$game) {
-            http_response_code(404);
-            echo 'Jogo não encontrado';
+            ErrorPage::notFound('Jogo não encontrado.');
             return;
         }
 
@@ -77,8 +77,7 @@ class ReviewController
         $review = Review::find((int) $id);
 
         if (!$review || !Review::isVisibleTo($review, (int) $_SESSION['user_id'])) {
-            http_response_code(404);
-            echo 'Resenha não encontrada';
+            ErrorPage::notFound('Resenha não encontrada.');
             return;
         }
 
@@ -101,8 +100,7 @@ class ReviewController
         $review = Review::find((int) $id);
 
         if (!$review || (int) $review['user_id'] !== (int) $_SESSION['user_id']) {
-            http_response_code(404);
-            echo 'Resenha não encontrada';
+            ErrorPage::notFound('Resenha não encontrada.');
             return;
         }
 

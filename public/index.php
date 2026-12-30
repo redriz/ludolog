@@ -8,13 +8,28 @@ use App\Controllers\LikeController;
 use App\Controllers\ProfileController;
 use App\Controllers\ReviewController;
 use App\Core\Csrf;
+use App\Core\ErrorPage;
 use App\Core\Router;
 use Dotenv\Dotenv;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+set_exception_handler(function (Throwable $e): void {
+    error_log((string) $e);
+
+    while (ob_get_level() > 0) {
+        ob_end_clean();
+    }
+
+    ErrorPage::show(500, 'Ocorreu um erro', 'Não foi possível concluir o pedido. Tente de novo daqui a pouco.');
+});
+
 Dotenv::createImmutable(dirname(__DIR__))->load();
 session_start();
+
+$isValidText = fn($value) => is_string($value) && mb_check_encoding($value, 'UTF-8');
+$_GET = array_filter($_GET, $isValidText);
+$_POST = array_filter($_POST, $isValidText);
 
 // $db = App\Core\Database::connection();
 // echo 'Conectado ao MySQL ' . $db->query('SELECT VERSION()')->fetchColumn();

@@ -57,11 +57,21 @@ class IgdbService
         $response = curl_exec($curl);
         $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
+        if ($status === 401) {
+            unset($_SESSION['igdb_token'], $_SESSION['igdb_expires']);
+        }
+
         if ($response === false || $status !== 200) {
             throw new RuntimeException("Erro na API (código $status)");
         }
 
-        return json_decode($response, true);
+        $data = json_decode($response, true);
+
+        if (!is_array($data)) {
+            throw new RuntimeException('Resposta inválida da API');
+        }
+
+        return $data;
     }
 
     public static function find(int $id): ?array

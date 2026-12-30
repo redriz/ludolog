@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\ErrorPage;
 use App\Models\Comment;
 use App\Models\Review;
 
@@ -13,8 +14,7 @@ class CommentController
         $review = Review::find((int) $reviewId);
 
         if (!$review || !Review::isVisibleTo($review, $userId)) {
-            http_response_code(404);
-            echo 'Resenha não encontrada';
+            ErrorPage::notFound('Resenha não encontrada.');
             return;
         }
 
@@ -54,8 +54,7 @@ class CommentController
         $comment = Comment::find($id);
 
         if (!$comment || (int) $comment['user_id'] !== $userId) {
-            http_response_code(404);
-            echo 'Comentário não encontrado';
+            ErrorPage::notFound('Comentário não encontrado.');
             exit;
         }
 
