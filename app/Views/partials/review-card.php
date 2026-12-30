@@ -1,7 +1,8 @@
 <?php
 $statusLabel = \App\Models\Review::STATUSES[$item['status']];
 $showGame ??= false;
-$isLong = $showGame && (mb_strlen($item['body'] ?? '') > 500 || substr_count($item['body'] ?? '', "\n") > 5);
+$isFullPage ??= false;
+$isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || substr_count($item['body'] ?? '', "\n") > 5);
 ?>
 <article id="review-<?= (int) $item['id'] ?>" class="card bg-base-100 border border-base-300">
     <div class="card-body gap-3">
@@ -71,6 +72,12 @@ $isLong = $showGame && (mb_strlen($item['body'] ?? '') > 500 || substr_count($it
 
         <?php if ($isLong): ?>
             <a href="/games/<?= (int) $item['igdb_id'] ?>#review-<?= (int) $item['id'] ?>" class="link self-start">Ler tudo</a>
+        <?php endif; ?>
+
+        <?php if (!$isFullPage): ?>
+            <a href="/reviews/<?= (int) $item['id'] ?>#comments" class="link link-hover text-sm text-base-content/70 self-start">
+                Comentários<?= $loggedIn ? ' (' . (int) $item['comment_count'] . ')' : '' ?>
+            </a>
         <?php endif; ?>
     </div>
 </article>

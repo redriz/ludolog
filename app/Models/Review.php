@@ -12,11 +12,17 @@ class Review
         'finished' => 'Terminado',
     ];
 
+    public static function isVisibleTo(array $review, int $userId): bool
+    {
+        return !$review['is_private'] || (int) $review['user_id'] === $userId;
+    }
+
     public static function find(int $id): ?array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT reviews.*, games.igdb_id
+            'SELECT reviews.*, users.username, users.is_private, games.igdb_id, games.title, games.cover_image_id
             FROM reviews
+            JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
             WHERE reviews.id = ?'
         );
@@ -28,7 +34,8 @@ class Review
     public static function findByUserAndGame(int $userId, int $gameId): ?array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT reviews.*, users.username
+            'SELECT reviews.*, users.username,
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             WHERE reviews.user_id = ? AND reviews.game_id = ?'
@@ -41,7 +48,8 @@ class Review
     public static function findByGame(int $gameId, int $exceptUserId): array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT reviews.*, users.username
+            'SELECT reviews.*, users.username,
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             WHERE reviews.game_id = ?
@@ -58,7 +66,8 @@ class Review
     public static function recent(): array
     {
         $stmt = Database::connection()->query(
-            'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id
+            'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id,
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
@@ -73,7 +82,8 @@ class Review
     public static function findByUser(int $userId): array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id
+            'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id,
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id

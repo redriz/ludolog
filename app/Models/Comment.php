@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Models;
+
+use App\Core\Database;
+
+class Comment
+{
+    public static function find(int $id): ?array
+    {
+        $stmt = Database::connection()->prepare('SELECT * FROM comments WHERE id = ?');
+        $stmt->execute([$id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    public static function findByReview(int $reviewId): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT comments.*, users.username
+            FROM comments
+            JOIN users ON users.id = comments.user_id
+            WHERE comments.review_id = ?
+            ORDER BY comments.created_at, comments.id'
+        );
+        $stmt->execute([$reviewId]);
+
+        return $stmt->fetchAll();
+    }
+
+    public static function create(int $reviewId, int $userId, string $body): void
+    {
+        $stmt = Database::connection()->prepare(
+            'INSERT INTO comments (review_id, user_id, body) VALUES (?, ?, ?)'
+        );
+        $stmt->execute([$reviewId, $userId, $body]);
+    }
+
+    public static function update(int $id, string $body): void
+    {
+        $stmt = Database::connection()->prepare('UPDATE comments SET body = ? WHERE id = ?');
+        $stmt->execute([$body, $id]);
+    }
+
+    public static function delete(int $id): void
+    {
+        $stmt = Database::connection()->prepare('DELETE FROM comments WHERE id = ?');
+        $stmt->execute([$id]);
+    }
+}

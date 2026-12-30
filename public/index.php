@@ -1,6 +1,7 @@
 <?php
 
 use App\Controllers\AuthController;
+use App\Controllers\CommentController;
 use App\Controllers\FeedController;
 use App\Controllers\GameController;
 use App\Controllers\ProfileController;
@@ -35,7 +36,12 @@ $router->add('POST', '/logout', [AuthController::class, 'logout']);
 $router->add('GET', '/games/search', [GameController::class, 'search']);
 $router->add('GET', '/games/{id}', [GameController::class, 'show']);
 $router->add('POST', '/games/{id}/review', [ReviewController::class, 'save']);
+$router->add('GET', '/reviews/{id}', [ReviewController::class, 'show']);
 $router->add('POST', '/reviews/{id}/delete', [ReviewController::class, 'delete']);
+
+$router->add('POST', '/reviews/{id}/comments', [CommentController::class, 'store']);
+$router->add('POST', '/comments/{id}/edit', [CommentController::class, 'update']);
+$router->add('POST', '/comments/{id}/delete', [CommentController::class, 'delete']);
 
 $router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
 $router->add('GET', '/settings', [ProfileController::class, 'showSettings']);

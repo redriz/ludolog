@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Comment;
 use App\Models\Game;
 use App\Models\Review;
 
@@ -61,6 +62,29 @@ class ReviewController
 
         header('Location: /games/' . $game['igdb_id']);
         exit;
+    }
+
+    public function show(string $id): void
+    {
+        if (!isset($_SESSION['user_id'])) {
+            $_SESSION['return_to'] = '/reviews/' . (int) $id;
+            header('Location: /login');
+            exit;
+        }
+
+        $review = Review::find((int) $id);
+
+        if (!$review || !Review::isVisibleTo($review, (int) $_SESSION['user_id'])) {
+            http_response_code(404);
+            echo 'Resenha não encontrada';
+            return;
+        }
+
+        $comments = Comment::findByReview((int) $review['id']);
+        $form = $_SESSION['comment_form'] ?? null;
+        unset($_SESSION['comment_form']);
+
+        require dirname(__DIR__) . '/Views/reviews/show.php';
     }
 
     public function delete(string $id): void
