@@ -18,7 +18,10 @@ require dirname(__DIR__) . '/partials/header.php';
             <?php if ($canView): ?>
                 <p class="text-sm mt-1">
                     <?php if ($isOwner): ?>
-                        <a href="/followers" class="link link-hover"><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?><?= $requestCount ? ' (' . $requestCount . ' por aceitar)' : '' ?></a>
+                        <a href="/followers" class="link link-hover"><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?></a>
+                        <?php if ($requestCount): ?>
+                            · <a href="/follow-requests" class="link link-hover"><?= $requestCount ?> <?= $requestCount === 1 ? 'pedido' : 'pedidos' ?></a>
+                        <?php endif; ?>
                     <?php else: ?>
                         <?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?>
                     <?php endif; ?>

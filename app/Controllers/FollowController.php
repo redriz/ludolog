@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\ErrorPage;
+use App\Core\HeaderData;
 use App\Core\PreviousPage;
 use App\Models\Follow;
 use App\Models\Notification;
@@ -14,10 +15,23 @@ class FollowController
     public function index(): void
     {
         $userId = Auth::requireLogin('/followers');
-        $requests = Follow::followers($userId, 'pending');
         $followers = Follow::followers($userId, 'accepted');
 
         require dirname(__DIR__) . '/Views/users/followers.php';
+    }
+
+    public function requests(): void
+    {
+        $userId = Auth::requireLogin('/follow-requests');
+
+        if (!HeaderData::$isPrivate) {
+            header('Location: /notifications');
+            exit;
+        }
+
+        $requests = Follow::followers($userId, 'pending');
+
+        require dirname(__DIR__) . '/Views/users/follow-requests.php';
     }
 
     public function toggle(string $username): void

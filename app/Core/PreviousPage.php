@@ -9,7 +9,7 @@ class PreviousPage
         $url = parse_url($_SERVER['HTTP_REFERER'] ?? '') ?: [];
         $path = $url['path'] ?? '';
 
-        if (preg_match('#^/(games/\d+|users/\w+|reviews/\d+|notifications|followers)?$#D', $path)) {
+        if (preg_match('#^/(games/\d+|users/\w+|reviews/\d+|notifications|followers|follow-requests)?$#D', $path)) {
             parse_str($url['query'] ?? '', $query);
             $page = (int) ($query['pagina'] ?? 1);
 

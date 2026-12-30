@@ -48,7 +48,7 @@ if (isset($_SESSION['user_id'])) {
 
     if ($currentUser) {
         $_SESSION['username'] = $currentUser['username'];
-        HeaderData::load((int) $currentUser['id']);
+        HeaderData::load($currentUser);
     } else {
         $_SESSION = [];
     }
@@ -90,6 +90,7 @@ $router->add('POST', '/users/{username}/follow', [FollowController::class, 'togg
 $router->add('POST', '/users/{username}/accept', [FollowController::class, 'accept']);
 $router->add('POST', '/users/{username}/remove', [FollowController::class, 'remove']);
 $router->add('GET', '/followers', [FollowController::class, 'index']);
+$router->add('GET', '/follow-requests', [FollowController::class, 'requests']);
 
 $router->add('GET', '/mentions', [MentionController::class, 'suggestions']);
 $router->add('GET', '/notifications', [NotificationController::class, 'index']);

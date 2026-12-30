@@ -8,7 +8,10 @@
         <?php endif; ?>
     </summary>
     <div class="dropdown-content z-20 mt-2 w-96 rounded-box bg-base-100 border border-base-300">
-        <p class="px-4 py-3 font-bold border-b border-base-300">Notificações</p>
+        <div class="flex items-center justify-between gap-4 h-14 px-4 border-b border-base-300">
+            <p class="font-bold">Notificações</p>
+            <?php require __DIR__ . '/follow-requests-link.php'; ?>
+        </div>
         <div class="flex flex-col gap-1 p-2 max-h-[60vh] overflow-y-auto">
             <?php
             foreach (\App\Core\HeaderData::$notifications as $notification) {

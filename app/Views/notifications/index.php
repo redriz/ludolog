@@ -4,7 +4,10 @@ require dirname(__DIR__) . '/partials/header.php';
 ?>
 
 <div class="max-w-2xl mx-auto">
-    <h1 class="text-2xl font-bold mb-4">Notificações</h1>
+    <div class="flex items-center justify-between gap-4 mb-4">
+        <h1 class="text-2xl font-bold">Notificações</h1>
+        <?php require dirname(__DIR__) . '/partials/follow-requests-link.php'; ?>
+    </div>
 
     <?php if (!$notifications): ?>
         <p class="text-base-content/70">Ainda não tem notificações.</p>
