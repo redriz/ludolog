@@ -52,7 +52,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
         </div>
     </div>
 
-    <footer class="flex items-center gap-2 px-4 sm:px-6 py-2 border-t border-base-300">
+    <footer class="flex flex-wrap items-center gap-2 max-sm:gap-0 px-4 sm:px-6 py-2 border-t border-base-300">
         <?php
         $likeAction = '/reviews/' . (int) $item['id'] . '/like';
         $isLiked = in_array((int) $item['id'], $likedReviews, true);
@@ -60,17 +60,18 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
         require __DIR__ . '/like-button.php';
         ?>
         <?php if (!$isFullPage): ?>
-            <a href="/reviews/<?= (int) $item['id'] ?>#comments" class="btn btn-ghost btn-sm">
+            <a href="/reviews/<?= (int) $item['id'] ?>#comments" class="btn btn-ghost btn-sm max-sm:px-2 whitespace-nowrap">
+                <?php require dirname(__DIR__) . '/icons/message-circle.svg'; ?>
                 Comentários<?= $loggedIn ? ' (' . (int) $item['comment_count'] . ')' : '' ?>
             </a>
         <?php endif; ?>
         <?php if ($isOwner): ?>
             <div class="flex ml-auto">
-                <button type="button" class="btn btn-ghost btn-sm" data-open-review>
+                <button type="button" class="btn btn-ghost btn-sm max-sm:px-2" data-open-review>
                     <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
                     <span class="max-sm:sr-only">Editar</span>
                 </button>
-                <button type="button" class="btn btn-ghost btn-sm text-error"
+                <button type="button" class="btn btn-ghost btn-sm max-sm:px-2 text-error"
                         onclick="this.nextElementSibling.showModal()">
                     <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
                     <span class="max-sm:sr-only">Apagar</span>
