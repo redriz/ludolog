@@ -29,20 +29,20 @@ if ($canView && $user['background_image_id'] !== null) {
                 <p class="text-sm text-base-content/70"><?= $user['is_private'] ? 'Perfil privado' : 'Perfil público' ?></p>
             <?php endif; ?>
             <?php if ($canView): ?>
-                <p class="text-sm mt-1">
+                <p class="text-sm mt-1 max-sm:flex max-sm:flex-wrap max-sm:gap-x-3 max-sm:*:whitespace-nowrap">
                     <?php if ($isOwner): ?>
                         <a href="/followers" class="link link-hover"><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?></a>
                         <?php if ($requestCount): ?>
-                            · <a href="/follow-requests" class="link link-hover"><?= $requestCount ?> <?= $requestCount === 1 ? 'pedido' : 'pedidos' ?></a>
+                            <span class="max-sm:hidden">·</span> <a href="/follow-requests" class="link link-hover"><?= $requestCount ?> <?= $requestCount === 1 ? 'pedido' : 'pedidos' ?></a>
                         <?php endif; ?>
                     <?php else: ?>
-                        <?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?>
+                        <span><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?></span>
                     <?php endif; ?>
-                    ·
+                    <span class="max-sm:hidden">·</span>
                     <?php if ($isOwner): ?>
                         <a href="/following" class="link link-hover">A seguir <?= $followingCount ?></a>
                     <?php else: ?>
-                        A seguir <?= $followingCount ?>
+                        <span>A seguir <?= $followingCount ?></span>
                     <?php endif; ?>
                 </p>
             <?php endif; ?>
