@@ -1,6 +1,7 @@
 <?php
 
 use App\Controllers\AuthController;
+use App\Controllers\AvatarController;
 use App\Controllers\CommentController;
 use App\Controllers\FeedController;
 use App\Controllers\FollowController;
@@ -98,6 +99,9 @@ $router->add('GET', '/follow-requests', [FollowController::class, 'requests']);
 $router->add('GET', '/mentions', [MentionController::class, 'suggestions']);
 $router->add('GET', '/notifications', [NotificationController::class, 'index']);
 $router->add('POST', '/notifications/read', [NotificationController::class, 'markRead']);
+
+$router->add('POST', '/avatar', [AvatarController::class, 'update']);
+$router->add('POST', '/avatar/delete', [AvatarController::class, 'delete']);
 
 $router->add('GET', '/settings', [ProfileController::class, 'showSettings']);
 $router->add('POST', '/settings', [ProfileController::class, 'updateSettings']);

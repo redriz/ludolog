@@ -45,7 +45,7 @@ class Follow
     public static function followers(int $userId, string $status): array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT users.id, users.username, follows.status
+            'SELECT users.id, users.username, users.avatar, follows.status
             FROM follows
             JOIN users ON users.id = follows.follower_id
             WHERE follows.followed_id = ? AND follows.status = ? AND users.deleted_at IS NULL
@@ -59,7 +59,7 @@ class Follow
     public static function following(int $userId): array
     {
         $stmt = Database::connection()->prepare(
-            "SELECT users.id, users.username, follows.status
+            "SELECT users.id, users.username, users.avatar, follows.status
             FROM follows
             JOIN users ON users.id = follows.followed_id
             WHERE follows.follower_id = ? AND users.deleted_at IS NULL

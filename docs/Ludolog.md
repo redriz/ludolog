@@ -220,6 +220,8 @@ flowchart TD
 | GET | `/followers` | FollowController@followers | Sim |
 | GET | `/following` | FollowController@following | Sim |
 | GET | `/follow-requests` | FollowController@requests | Sim |
+| POST | `/avatar` | AvatarController@update | Sim |
+| POST | `/avatar/delete` | AvatarController@delete | Sim |
 | GET | `/reviews/{id}/likes` | LikeController@reviewUsers | Não |
 | GET | `/comments/{id}/likes` | LikeController@commentUsers | Sim |
 | GET | `/mentions` | MentionController@suggestions | Sim |

@@ -63,7 +63,7 @@ function createElement(tag, className, text = '') {
 
 function createImage(item) {
     if (!item.image) {
-        return createElement('span', 'avatar-letter size-10 shrink-0 rounded-full bg-base-200 border border-base-300 grid place-items-center', item.name.charAt(0).toUpperCase());
+        return createAvatar(item.name, item.avatar, 'size-10');
     }
 
     const image = createElement('img', 'w-10 aspect-[3/4] object-cover rounded-selector shrink-0');

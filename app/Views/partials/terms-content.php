@@ -36,14 +36,14 @@
     <h3>6. Que dados tratamos e porquê</h3>
     <ul>
         <li><strong>Conta:</strong> nome de utilizador, e-mail, palavra-passe (guardada apenas como hash, nunca em texto legível), definição de privacidade e datas de registo, de aceitação destes termos e de eliminação. Servem para criar e gerir a conta. Fundamento: execução do contrato (artigo 6.º, n.º 1, alínea b) do RGPD).</li>
-        <li><strong>Conteúdo:</strong> estados dos jogos, notas, resenhas, comentários, gostos, quem segue e quem o segue, e as notificações que estas ações geram. Servem para mostrar a sua atividade no site. Fundamento: execução do contrato.</li>
+        <li><strong>Conteúdo:</strong> foto de perfil (opcional), estados dos jogos, notas, resenhas, comentários, gostos, quem segue e quem o segue, e as notificações que estas ações geram. Servem para mostrar a sua atividade no site. Fundamento: execução do contrato.</li>
         <li><strong>Dados técnicos:</strong> endereço IP, data e página pedida, nos registos do servidor e de erros. Servem para manter o site seguro e a funcionar. Fundamento: interesse legítimo (artigo 6.º, n.º 1, alínea f) do RGPD).</li>
     </ul>
     <p>O nome de utilizador, o e-mail e a palavra-passe são necessários para ter conta. Não vendemos dados, não mostramos publicidade e não tomamos decisões automatizadas sobre si.</p>
 
     <h3>7. Quem pode ver os seus dados</h3>
     <ul>
-        <li><strong>Outras pessoas:</strong> o nome de utilizador é público. As resenhas e o número de seguidores também, exceto se o perfil for privado: nesse caso só os vê quem aceitar como seguidor. Os comentários são visíveis para quem tem conta, mesmo que o seu perfil seja privado. O e-mail nunca é mostrado a outras pessoas.</li>
+        <li><strong>Outras pessoas:</strong> o nome de utilizador e a foto de perfil são públicos, mesmo num perfil privado. As resenhas e o número de seguidores também, exceto se o perfil for privado: nesse caso só os vê quem aceitar como seguidor. Os comentários são visíveis para quem tem conta, mesmo que o seu perfil seja privado. O e-mail nunca é mostrado a outras pessoas.</li>
         <li><strong>IGDB (Twitch):</strong> os termos que pesquisa são enviados pelo nosso servidor, sem o identificar. As capas são carregadas diretamente dos servidores do IGDB, que recebem o seu endereço IP.</li>
         <li><strong>jsDelivr:</strong> fornece ficheiros de estilo, código e tipos de letra, e recebe o seu endereço IP.</li>
     </ul>
@@ -55,7 +55,8 @@
     <h3>9. Durante quanto tempo guardamos os dados</h3>
     <ul>
         <li>Enquanto a conta estiver ativa, guardamos os dados da conta e o conteúdo.</li>
-        <li>Quando elimina a conta nas Definições, ela fica inativa: o e-mail é substituído, o perfil e as resenhas deixam de aparecer e os comentários ficam sem o seu nome. Os registos, incluindo o nome de utilizador, continuam guardados na base de dados.</li>
+        <li>Quando elimina a conta nas Definições, ela fica inativa: o e-mail é substituído, o perfil e as resenhas deixam de aparecer e os comentários ficam sem o seu nome. A foto de perfil é apagada. Os restantes registos, incluindo o nome de utilizador, continuam guardados na base de dados.</li>
+        <li>Quando remove ou troca a foto de perfil, a anterior é apagada do servidor.</li>
         <li>Pode pedir o apagamento definitivo desses registos a qualquer momento, através do contacto do ponto 5.</li>
         <li>Se o projeto terminar, a base de dados é apagada.</li>
     </ul>

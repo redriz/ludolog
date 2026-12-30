@@ -40,7 +40,7 @@ class Like
     private static function users(string $table, string $column, int $id): array
     {
         $stmt = Database::connection()->prepare(
-            "SELECT users.username, users.deleted_at
+            "SELECT users.username, users.avatar, users.deleted_at
             FROM $table
             JOIN users ON users.id = $table.user_id
             WHERE $table.$column = ?

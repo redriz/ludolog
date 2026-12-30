@@ -6,11 +6,7 @@ $isAuthor = (int) $comment['user_id'] === (int) $_SESSION['user_id'];
 ?>
 <article id="comment-<?= $commentId ?>" class="p-4 -mx-4 rounded-box transition-colors hover:bg-[var(--color-base-300)]/50">
     <div class="flex items-center gap-3 mb-2">
-        <div class="avatar avatar-placeholder" aria-hidden="true">
-            <div class="bg-base-300 w-8 rounded-full">
-                <span class="text-sm"><?= $isDeleted ? '?' : htmlspecialchars(mb_strtoupper(mb_substr($comment['username'], 0, 1))) ?></span>
-            </div>
-        </div>
+        <?= \App\Core\Avatar::html($isDeleted ? '?' : $comment['username'], $comment['avatar'], 'size-8 text-sm') ?>
         <div class="flex-1 min-w-0">
             <?php if ($isDeleted): ?>
                 <p class="font-semibold text-base-content/70">Conta eliminada</p>

@@ -42,7 +42,7 @@ class User
     public static function deactivate(int $id): void
     {
         $stmt = Database::connection()->prepare(
-            "UPDATE users SET email = CONCAT('deleted-', id, '@ludo.log'), deleted_at = NOW() WHERE id = ?"
+            "UPDATE users SET email = CONCAT('deleted-', id, '@ludo.log'), avatar = NULL, deleted_at = NOW() WHERE id = ?"
         );
         $stmt->execute([$id]);
     }
@@ -66,11 +66,17 @@ class User
         $stmt->execute([$username, $email, (int) $isPrivate, $id]);
     }
 
+    public static function updateAvatar(int $id, ?string $filename): void
+    {
+        $stmt = Database::connection()->prepare('UPDATE users SET avatar = ? WHERE id = ?');
+        $stmt->execute([$filename, $id]);
+    }
+
     public static function search(string $term): array
     {
         $term = addcslashes($term, '%_\\');
         $stmt = Database::connection()->prepare(
-            'SELECT username, is_private FROM users
+            'SELECT username, avatar, is_private FROM users
             WHERE username LIKE ? AND deleted_at IS NULL
             ORDER BY username LIKE ? DESC, username
             LIMIT 12'
@@ -83,7 +89,7 @@ class User
     public static function mentionSuggestions(int $userId, int $authorId, string $term, int $maxPriority = 5): array
     {
         $stmt = Database::connection()->prepare(
-            "SELECT users.username,
+            "SELECT users.username, users.avatar,
                 CASE
                     WHEN following.status IS NOT NULL AND follower.status IS NOT NULL THEN 1
                     WHEN users.id = :author_id THEN 2

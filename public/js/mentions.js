@@ -69,9 +69,7 @@ function setupMentions(textarea) {
         option.className = 'flex items-center gap-2 p-2 rounded-field cursor-pointer';
         option.setAttribute('role', 'option');
 
-        const picture = document.createElement('span');
-        picture.className = 'avatar-letter size-8 shrink-0 rounded-full bg-base-200 border border-base-300 grid place-items-center text-sm';
-        picture.textContent = user.username.charAt(0).toUpperCase();
+        const picture = createAvatar(user.username, user.avatar, 'size-8 text-sm');
 
         const text = document.createElement('span');
         text.className = 'min-w-0';

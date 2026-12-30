@@ -5,11 +5,17 @@ require dirname(__DIR__) . '/partials/header.php';
 
 <div class="max-w-2xl mx-auto">
     <div class="flex items-center gap-4 mb-8">
-        <div class="avatar avatar-placeholder" aria-hidden="true">
-            <div class="bg-base-300 w-16 rounded-full">
-                <span class="text-2xl"><?= htmlspecialchars(mb_strtoupper(mb_substr($user['username'], 0, 1))) ?></span>
-            </div>
-        </div>
+        <?php if ($isOwner): ?>
+            <button type="button" class="group relative shrink-0 rounded-full cursor-pointer outline-offset-2 outline-[var(--color-accent)] hover:outline-2 focus-visible:outline-2"
+                    data-open-avatar aria-haspopup="dialog" aria-label="Alterar foto de perfil">
+                <?= \App\Core\Avatar::html($user['username'], $user['avatar'], 'size-16 text-2xl') ?>
+                <span class="absolute -right-0.5 -bottom-0.5 grid place-items-center size-6 rounded-full bg-accent text-accent-content opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100 [&_svg]:size-3.5">
+                    <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
+                </span>
+            </button>
+        <?php else: ?>
+            <?= \App\Core\Avatar::html($user['username'], $user['avatar'], 'size-16 text-2xl') ?>
+        <?php endif; ?>
         <div class="flex-1 min-w-0">
             <h1 class="text-2xl font-bold break-words"><?= htmlspecialchars($user['username']) ?></h1>
             <?php if ($isOwner): ?>
@@ -107,6 +113,10 @@ require dirname(__DIR__) . '/partials/header.php';
 <?php
 if ($loggedIn) {
     require dirname(__DIR__) . '/partials/review-modal.php';
+}
+
+if ($isOwner) {
+    require dirname(__DIR__) . '/partials/avatar-modal.php';
 }
 
 require dirname(__DIR__) . '/partials/footer.php';

@@ -17,9 +17,7 @@ function createLikeItem(user) {
         row.classList.add('hover:bg-[var(--color-base-300)]');
     }
 
-    const picture = document.createElement('span');
-    picture.className = 'avatar-letter size-8 shrink-0 rounded-full bg-base-200 border border-base-300 grid place-items-center text-sm';
-    picture.textContent = user.url ? user.username.charAt(0).toUpperCase() : '?';
+    const picture = createAvatar(user.url ? user.username : '?', user.avatar, 'size-8 text-sm');
 
     const name = document.createElement('span');
     name.className = 'font-semibold truncate';

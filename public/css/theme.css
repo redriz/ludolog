@@ -70,8 +70,7 @@ html {
     mask-image: url("/img/pixel-star.svg");
 }
 
-.avatar-placeholder,
-.avatar-letter {
+.avatar-picture {
     user-select: none;
     -webkit-user-select: none;
 }

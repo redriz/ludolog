@@ -8,11 +8,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
 <article id="review-<?= (int) $item['id'] ?>" class="card bg-base-100 border border-base-300">
     <header class="flex items-center justify-between gap-4 px-4 sm:px-6 py-3 border-b border-base-300">
         <div class="flex items-center gap-3 min-w-0">
-            <div class="avatar avatar-placeholder" aria-hidden="true">
-                <div class="bg-base-300 w-10 rounded-full">
-                    <span><?= htmlspecialchars(mb_strtoupper(mb_substr($item['username'], 0, 1))) ?></span>
-                </div>
-            </div>
+            <?= \App\Core\Avatar::html($item['username'], $item['avatar']) ?>
             <div class="min-w-0">
                 <a href="/users/<?= rawurlencode($item['username']) ?>" class="block font-semibold truncate hover:underline"><?= htmlspecialchars($item['username']) ?></a>
                 <?= \App\Core\TimeAgo::html($item['created_at']) ?>

@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\Avatar;
 use App\Models\Game;
 use App\Models\User;
 use App\Services\IgdbService;
@@ -38,6 +39,7 @@ class SearchController
                 'url' => '/users/' . rawurlencode($user['username']),
                 'name' => $user['username'],
                 'detail' => $user['is_private'] ? 'Perfil privado' : 'Perfil público',
+                'avatar' => Avatar::url($user['avatar']),
             ];
         }
 

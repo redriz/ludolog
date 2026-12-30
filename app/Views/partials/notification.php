@@ -8,7 +8,7 @@ $showActions = $notification['type'] === 'follow_request' && $notification['is_p
 ?>
 <div class="p-3 rounded-field hover:bg-base-200 <?= $notification['read_at'] === null ? 'bg-base-200' : '' ?>">
     <a href="<?= $notificationUrl ?>" class="flex items-start gap-3">
-        <span class="avatar-letter bg-base-300 size-8 shrink-0 rounded-full grid place-items-center text-sm" aria-hidden="true"><?= htmlspecialchars(mb_strtoupper(mb_substr($notification['username'], 0, 1))) ?></span>
+        <?= \App\Core\Avatar::html($notification['username'], $notification['avatar'], 'size-8 text-sm') ?>
         <span class="flex-1 min-w-0">
             <span class="block text-sm break-words">
                 <strong><?= htmlspecialchars($notification['username']) ?></strong>

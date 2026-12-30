@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Core\Auth;
+use App\Core\Avatar;
 use App\Models\Review;
 use App\Models\User;
 
@@ -27,7 +28,11 @@ class MentionController
         }
 
         foreach ($users as $user) {
-            $results[] = ['username' => $user['username'], 'detail' => User::RELATIONS[$user['priority']]];
+            $results[] = [
+                'username' => $user['username'],
+                'detail' => User::RELATIONS[$user['priority']],
+                'avatar' => Avatar::url($user['avatar']),
+            ];
         }
 
         header('Content-Type: application/json; charset=utf-8');

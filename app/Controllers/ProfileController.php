@@ -8,6 +8,7 @@ use App\Models\Like;
 use App\Models\Notification;
 use App\Models\Review;
 use App\Models\User;
+use App\Services\AvatarService;
 
 class ProfileController
 {
@@ -155,6 +156,7 @@ class ProfileController
             return;
         }
 
+        AvatarService::delete($user['avatar']);
         User::deactivate((int) $user['id']);
 
         $_SESSION = ['success' => 'A sua conta foi eliminada.'];

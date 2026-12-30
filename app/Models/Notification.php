@@ -51,7 +51,7 @@ class Notification
     public static function latest(int $userId, int $limit): array
     {
         $stmt = Database::connection()->prepare(
-            "SELECT notifications.*, users.username, games.title,
+            "SELECT notifications.*, users.username, users.avatar, games.title,
                 EXISTS (
                     SELECT 1 FROM follows
                     WHERE follows.follower_id = notifications.actor_id

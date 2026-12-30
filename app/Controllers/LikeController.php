@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\Avatar;
 use App\Core\ErrorPage;
 use App\Core\PreviousPage;
 use App\Models\Comment;
@@ -64,6 +65,7 @@ class LikeController
             $results[] = [
                 'username' => $isDeleted ? 'Conta eliminada' : $user['username'],
                 'url' => $isDeleted ? null : '/users/' . rawurlencode($user['username']),
+                'avatar' => Avatar::url($user['avatar']),
             ];
         }
 

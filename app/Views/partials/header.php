@@ -33,11 +33,7 @@ $loggedIn = isset($_SESSION['user_id']);
                     <?php require __DIR__ . '/notifications-menu.php'; ?>
                     <details id="user-menu" class="dropdown dropdown-end">
                         <summary class="btn btn-ghost btn-sm h-10 px-2 gap-2" aria-label="Menu de <?= htmlspecialchars($menuName) ?>">
-                            <span class="avatar avatar-placeholder" aria-hidden="true">
-                                <span class="bg-base-300 size-8 rounded-full grid place-items-center">
-                                    <span class="text-sm"><?= htmlspecialchars(mb_strtoupper(mb_substr($menuName, 0, 1))) ?></span>
-                                </span>
-                            </span>
+                            <?= \App\Core\Avatar::html($menuName, \App\Core\HeaderData::$avatar, 'size-8 text-sm') ?>
                             <span class="max-w-32 truncate"><?= htmlspecialchars($menuName) ?></span>
                         </summary>
                         <ul class="menu dropdown-content z-20 mt-2 w-48 p-2 rounded-box bg-base-100 border border-base-300">
