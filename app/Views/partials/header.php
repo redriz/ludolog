@@ -16,7 +16,7 @@ $loggedIn = isset($_SESSION['user_id']);
     <header id="site-header"
             class="sticky top-0 z-30 bg-base-100 border-b border-base-300 transition-transform duration-150 max-sm:data-hidden:-translate-y-full max-sm:data-hidden:duration-300 motion-reduce:transition-none">
         <nav class="navbar max-w-6xl mx-auto px-4 gap-4 sm:gap-2 sm:grid sm:grid-cols-[1fr_minmax(0,24rem)_1fr]" aria-label="Menu principal">
-            <div>
+            <div class="flex">
                 <a href="/" class="inline-flex items-center gap-2 text-xl font-bold transition-colors hover:text-[var(--color-accent)]">
                     <?php require dirname(__DIR__) . '/icons/logo.svg'; ?>
                     Ludolog
