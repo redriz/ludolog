@@ -3,6 +3,7 @@ $commentId = (int) $comment['id'];
 $hasError = $form && $form['id'] === $commentId;
 $isDeleted = $comment['deleted_at'] !== null;
 $isAuthor = (int) $comment['user_id'] === (int) $_SESSION['user_id'];
+$canDelete = $isAuthor || (int) $review['user_id'] === (int) $_SESSION['user_id'];
 ?>
 <article id="comment-<?= $commentId ?>" class="p-4 -mx-4 rounded-box transition-colors hover:bg-[var(--color-base-300)]/50">
     <div class="flex items-center gap-3 mb-2">
@@ -16,18 +17,20 @@ $isAuthor = (int) $comment['user_id'] === (int) $_SESSION['user_id'];
             <?= \App\Core\TimeAgo::html($comment['created_at']) ?>
         </div>
 
-        <?php if ($isAuthor): ?>
+        <?php if ($canDelete): ?>
             <details class="dropdown dropdown-end self-start">
                 <summary class="btn btn-ghost btn-sm btn-square tooltip tooltip-left inline-flex!" data-tip="Opções" aria-label="Opções do comentário">
                     <?php require dirname(__DIR__) . '/icons/ellipsis-vertical.svg'; ?>
                 </summary>
                 <ul class="menu dropdown-content z-20 mt-2 w-40 p-2 rounded-box bg-base-100 border border-base-300">
-                    <li>
-                        <button type="button" class="cursor-pointer" onclick="document.getElementById('edit-comment-<?= $commentId ?>').showModal()">
-                            <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
-                            Editar
-                        </button>
-                    </li>
+                    <?php if ($isAuthor): ?>
+                        <li>
+                            <button type="button" class="cursor-pointer" onclick="document.getElementById('edit-comment-<?= $commentId ?>').showModal()">
+                                <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
+                                Editar
+                            </button>
+                        </li>
+                    <?php endif; ?>
                     <li>
                         <button type="button" onclick="document.getElementById('delete-comment-<?= $commentId ?>').showModal()"
                                 class="cursor-pointer hover:bg-[var(--color-error)]/15! hover:text-[var(--color-error)]! focus-visible:bg-[var(--color-error)]/15! focus-visible:text-[var(--color-error)]!">
@@ -76,11 +79,13 @@ $isAuthor = (int) $comment['user_id'] === (int) $_SESSION['user_id'];
                 </form>
             </div>
         </dialog>
+    <?php endif; ?>
 
+    <?php if ($canDelete): ?>
         <dialog id="delete-comment-<?= $commentId ?>" class="modal" aria-label="Apagar comentário">
             <div class="modal-box border border-base-300 max-w-md">
                 <h3 class="text-xl font-bold mb-2">Apagar o comentário?</h3>
-                <p>Não é possível recuperar.</p>
+                <p><?= $isAuthor || $isDeleted ? '' : 'O comentário é de ' . htmlspecialchars($comment['username']) . '. ' ?>Não é possível recuperar.</p>
                 <form action="/comments/<?= $commentId ?>/delete" method="post" class="modal-action">
                     <?= \App\Core\Csrf::field() ?>
                     <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>

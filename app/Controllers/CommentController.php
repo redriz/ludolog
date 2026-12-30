@@ -66,7 +66,17 @@ class CommentController
 
     public function delete(string $id): void
     {
-        $comment = $this->ownComment((int) $id);
+        $userId = $this->requireLogin();
+        $comment = Comment::find((int) $id);
+        $review = $comment ? Review::find((int) $comment['review_id']) : null;
+        $isCommentAuthor = $comment && (int) $comment['user_id'] === $userId;
+        $isReviewAuthor = $review && (int) $review['user_id'] === $userId;
+
+        if (!$isCommentAuthor && !$isReviewAuthor) {
+            ErrorPage::notFound('Comentário não encontrado.');
+            return;
+        }
+
         Comment::delete((int) $comment['id']);
         $this->redirectToReview((int) $comment['review_id']);
     }

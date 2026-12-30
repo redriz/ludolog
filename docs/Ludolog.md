@@ -67,10 +67,10 @@ flowchart LR
 | Troca de nome | As menções guardam a pessoa e o nome escrito: o texto fica igual e o link vai para o perfil atual |
 | Notificações | Novo seguidor, pedido, pedido aceito, curtida e comentário na resenha, resposta e menção. As próprias ações não notificam |
 | Comentários de perfil privado | Continuam visíveis nas resenhas de outros |
-| Comentários | O autor pode editar e apagar o próprio comentário |
+| Comentários | O autor pode editar e apagar o próprio comentário. O autor da resenha pode apagar qualquer comentário nela |
 | Termos | Só cria conta quem aceitar os termos, e a data da aceitação fica guardada |
 | Conta eliminada | Fica inativa no banco, com o e-mail trocado por `deleted-<id>@ludo.log`. As resenhas deixam de aparecer e os comentários ficam sem o nome |
-| Permissões | Cada um só edita ou apaga o que é seu |
+| Permissões | Cada um só edita ou apaga o que é seu, exceto os comentários na própria resenha, que também pode apagar |
 
 ## 4. Banco de dados
 

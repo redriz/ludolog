@@ -14,6 +14,7 @@
     <h3>2. O que publica</h3>
     <ul>
         <li>As resenhas e os comentários continuam a ser seus. Ao publicá-los, autoriza o Ludolog a mostrá-los no site.</li>
+        <li>Quem escreve uma resenha pode apagar os comentários feitos nela.</li>
         <li>É responsável pelo que escreve. Não é permitido publicar conteúdo ilegal, ofensivo, discriminatório, que viole direitos de autor ou que exponha dados pessoais de outras pessoas.</li>
         <li>O conteúdo que não respeite estas regras pode ser removido e a conta pode ser desativada.</li>
     </ul>
@@ -65,5 +66,5 @@
     <p>Pode pedir o acesso aos seus dados, a retificação, o apagamento, a limitação do tratamento e a portabilidade, e pode opor-se ao tratamento baseado em interesse legítimo. Respondemos no prazo de um mês. Se considerar que os seus direitos não foram respeitados, pode apresentar reclamação à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" class="link" target="_blank" rel="noopener">www.cnpd.pt</a>).</p>
 
     <h3>11. Segurança</h3>
-    <p>As palavras-passe são guardadas como hash, os formulários têm proteção contra pedidos falsos e só o próprio pode alterar o que é seu. Nenhum sistema é totalmente seguro, por isso use uma palavra-passe que não utilize noutros sites.</p>
+    <p>As palavras-passe são guardadas como hash, os formulários têm proteção contra pedidos falsos e só o próprio pode editar o que é seu. Nenhum sistema é totalmente seguro, por isso use uma palavra-passe que não utilize noutros sites.</p>
 </div>
