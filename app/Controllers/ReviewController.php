@@ -3,11 +3,13 @@
 namespace App\Controllers;
 
 use App\Core\ErrorPage;
+use App\Core\Mentions;
 use App\Core\PreviousPage;
 use App\Models\Comment;
 use App\Models\Game;
 use App\Models\Like;
 use App\Models\Review;
+use App\Models\User;
 
 class ReviewController
 {
@@ -85,6 +87,18 @@ class ReviewController
         }
 
         $comments = Comment::findByReview((int) $review['id']);
+        $mentionedUsers = User::findByUsernames(Mentions::usernames(implode("\n", array_column($comments, 'body'))));
+        $threads = [];
+        $replies = [];
+
+        foreach ($comments as $comment) {
+            if ($comment['parent_id'] === null) {
+                $threads[] = $comment;
+            } else {
+                $replies[$comment['parent_id']][] = $comment;
+            }
+        }
+
         $likedReviews = Like::reviewIds((int) $_SESSION['user_id']);
         $likedComments = Like::commentIds((int) $_SESSION['user_id']);
         $form = $_SESSION['comment_form'] ?? null;

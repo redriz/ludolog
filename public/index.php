@@ -6,6 +6,7 @@ use App\Controllers\FeedController;
 use App\Controllers\FollowController;
 use App\Controllers\GameController;
 use App\Controllers\LikeController;
+use App\Controllers\MentionController;
 use App\Controllers\NotificationController;
 use App\Controllers\PageController;
 use App\Controllers\ProfileController;
@@ -88,6 +89,7 @@ $router->add('POST', '/users/{username}/accept', [FollowController::class, 'acce
 $router->add('POST', '/users/{username}/remove', [FollowController::class, 'remove']);
 $router->add('GET', '/followers', [FollowController::class, 'index']);
 
+$router->add('GET', '/mentions', [MentionController::class, 'suggestions']);
 $router->add('GET', '/notifications', [NotificationController::class, 'index']);
 $router->add('POST', '/notifications/read', [NotificationController::class, 'markRead']);
 
