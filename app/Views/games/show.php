@@ -41,36 +41,50 @@ require dirname(__DIR__) . '/partials/header.php';
     </div>
 </div>
 
-<section class="max-w-2xl mt-12">
-    <div class="flex items-center justify-between gap-4 mb-4">
-        <h2 class="text-xl font-bold">Resenhas</h2>
+<div class="max-w-2xl mt-12 flex flex-col gap-10">
+    <?php if ($loggedIn): ?>
+        <section>
+            <h2 class="text-xl font-bold mb-4">A sua resenha</h2>
 
-        <?php if (!$loggedIn): ?>
-            <a href="/login" class="btn btn-sm">Entrar para escrever</a>
-        <?php elseif (!$review): ?>
-            <button type="button" class="btn btn-accent btn-sm" data-open-review
-                    data-action="/games/<?= (int) $game['igdb_id'] ?>/review" data-title="Escrever resenha"
-                    data-game="<?= htmlspecialchars($game['title']) ?>" data-status="" data-rating="1" data-body="">Escrever resenha</button>
+            <?php
+            if ($review) {
+                $item = $review;
+                require dirname(__DIR__) . '/partials/review-card.php';
+            }
+            ?>
+
+            <?php if (!$review): ?>
+                <div class="flex flex-wrap items-center justify-between gap-4 px-4 sm:px-6 py-4 rounded-box bg-base-100 border border-base-300">
+                    <p class="text-base-content/70">Ainda não escreveu sobre este jogo.</p>
+                    <button type="button" class="btn btn-accent btn-sm" data-open-review
+                            data-action="/games/<?= (int) $game['igdb_id'] ?>/review" data-title="Escrever resenha"
+                            data-game="<?= htmlspecialchars($game['title']) ?>" data-status="" data-rating="1" data-body="">Escrever resenha</button>
+                </div>
+            <?php endif; ?>
+        </section>
+    <?php endif; ?>
+
+    <section>
+        <div class="flex items-center justify-between gap-4 mb-4">
+            <h2 class="text-xl font-bold"><?= $loggedIn ? 'Outras resenhas' : 'Resenhas' ?></h2>
+            <?php if (!$loggedIn): ?>
+                <a href="/login" class="btn btn-sm">Entrar para escrever</a>
+            <?php endif; ?>
+        </div>
+
+        <?php if (!$reviews): ?>
+            <p class="text-base-content/70"><?= $loggedIn ? 'Ainda não há resenhas de outras pessoas.' : 'Ainda não há resenhas deste jogo.' ?></p>
         <?php endif; ?>
-    </div>
 
-    <div class="flex flex-col gap-4">
-        <?php
-        if ($review) {
-            $item = $review;
-            require dirname(__DIR__) . '/partials/review-card.php';
-        }
-
-        foreach ($reviews as $item) {
-            require dirname(__DIR__) . '/partials/review-card.php';
-        }
-        ?>
-
-        <?php if (!$review && !$reviews): ?>
-            <p class="text-base-content/70">Ainda não há resenhas deste jogo.</p>
-        <?php endif; ?>
-    </div>
-</section>
+        <div class="flex flex-col gap-4">
+            <?php
+            foreach ($reviews as $item) {
+                require dirname(__DIR__) . '/partials/review-card.php';
+            }
+            ?>
+        </div>
+    </section>
+</div>
 
 <?php
 if ($loggedIn) {
