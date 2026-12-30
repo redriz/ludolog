@@ -237,6 +237,87 @@ SET @comment_29 = LAST_INSERT_ID();
 INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
 VALUES (@review_gui_celeste, @gui_speedrun, @comment_29, '@ines_pixel 9 812. Mas foram rápidas.', NOW() - INTERVAL 15 HOUR, NOW() - INTERVAL 15 HOUR);
 SET @comment_30 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_marta_elden, @vasco_lento, NULL, 'Calma, o castelo não foge.', NOW() - INTERVAL 26 HOUR, NOW() - INTERVAL 26 HOUR);
+SET @comment_32 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_marta_elden, @marta_rpg, @comment_32, '@vasco_lento ele não, eu é que fujo dele.', NOW() - INTERVAL 25 HOUR, NOW() - INTERVAL 25 HOUR);
+SET @comment_33 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_marta_elden, @rafa_souls, NULL, 'Já sabes a quem pedir ajuda.', NOW() - INTERVAL 24 HOUR, NOW() - INTERVAL 24 HOUR);
+SET @comment_34 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_ines_stardew, @sofia_lua, NULL, 'Eu avisei. Amanhã há feira na aldeia, só mais um dia.', NOW() - INTERVAL 205 HOUR, NOW() - INTERVAL 205 HOUR);
+SET @comment_35 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_ines_stardew, @ines_pixel, @comment_35, '@sofia_lua és a pior influência.', NOW() - INTERVAL 204 HOUR, NOW() - INTERVAL 204 HOUR);
+SET @comment_36 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_tiago_portal, @miguel_retro, NULL, 'Acabei-o em 2011 e ainda canto a música do fim.', NOW() - INTERVAL 430 HOUR, NOW() - INTERVAL 430 HOUR);
+SET @comment_37 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_tiago_portal, @tiago88, @comment_37, '@miguel_retro agora fiquei com ela na cabeça.', NOW() - INTERVAL 429 HOUR, NOW() - INTERVAL 429 HOUR);
+SET @comment_38 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_duarte_rdr, @vasco_lento, NULL, 'Dez minutos? Eu demoro vinte, e é de propósito.', NOW() - INTERVAL 66 HOUR, NOW() - INTERVAL 66 HOUR);
+SET @comment_39 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_duarte_rdr, @duarte_fps, @comment_39, '@vasco_lento tens mais paciência do que eu.', NOW() - INTERVAL 65 HOUR, NOW() - INTERVAL 65 HOUR);
+SET @comment_40 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_ines_hollow, @miguel_retro, NULL, 'Compra o mapa antes de mais nada.', NOW() - INTERVAL 55 HOUR, NOW() - INTERVAL 55 HOUR);
+SET @comment_41 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_ines_hollow, @ines_pixel, @comment_41, '@miguel_retro só agora é que me dizem?', NOW() - INTERVAL 54 HOUR, NOW() - INTERVAL 54 HOUR);
+SET @comment_42 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_ines_hollow, @carolina_boss, NULL, 'Perdida é a maneira certa de jogar.', NOW() - INTERVAL 50 HOUR, NOW() - INTERVAL 50 HOUR);
+SET @comment_43 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_bea_hades, @sofia_lua, NULL, 'Eu perdia só para fazer festas ao Cérbero.', NOW() - INTERVAL 105 HOUR, NOW() - INTERVAL 105 HOUR);
+SET @comment_44 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_bea_hades, @beatriz_indie, @comment_44, '@sofia_lua é a verdadeira razão do jogo.', NOW() - INTERVAL 104 HOUR, NOW() - INTERVAL 104 HOUR);
+SET @comment_45 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_leonor_rdr, @vasco_lento, NULL, 'Parei duas semanas antes do fim, só para não acabar.', NOW() - INTERVAL 130 HOUR, NOW() - INTERVAL 130 HOUR);
+SET @comment_46 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_leonor_rdr, @leonor_save, @comment_46, '@vasco_lento percebo tão bem.', NOW() - INTERVAL 129 HOUR, NOW() - INTERVAL 129 HOUR);
+SET @comment_47 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_gui_portal, @tiago88, NULL, 'Partir ao meio como? Explica lá isso.', NOW() - INTERVAL 215 HOUR, NOW() - INTERVAL 215 HOUR);
+SET @comment_48 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_gui_portal, @gui_speedrun, @comment_48, '@tiago88 um dia mostro-te. Traz lanche.', NOW() - INTERVAL 214 HOUR, NOW() - INTERVAL 214 HOUR);
+SET @comment_49 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_gui_celeste, @miguel_retro, NULL, 'Eu ainda estou no hotel. Não digo há quanto tempo.', NOW() - INTERVAL 14 HOUR, NOW() - INTERVAL 14 HOUR);
+SET @comment_50 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_marta_disco, @leonor_save, NULL, 'A gravata tem sempre razão.', NOW() - INTERVAL 90 HOUR, NOW() - INTERVAL 90 HOUR);
+SET @comment_51 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_duarte_portal, @miguel_retro, NULL, 'E sem um único tiro. Já não se fazem assim.', NOW() - INTERVAL 270 HOUR, NOW() - INTERVAL 270 HOUR);
+SET @comment_52 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_leonor_zelda, @sofia_lua, NULL, 'E depois começa a chover a meio da subida.', NOW() - INTERVAL 345 HOUR, NOW() - INTERVAL 345 HOUR);
+SET @comment_53 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_leonor_zelda, @leonor_save, @comment_53, '@sofia_lua sempre. Sempre!', NOW() - INTERVAL 344 HOUR, NOW() - INTERVAL 344 HOUR);
+SET @comment_54 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_carol_elden, @rafa_souls, NULL, 'O espaço entre eles é metade da graça.', NOW() - INTERVAL 36 HOUR, NOW() - INTERVAL 36 HOUR);
+SET @comment_55 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_carol_elden, @carolina_boss, @comment_55, '@rafa_souls lá estás tu.', NOW() - INTERVAL 35 HOUR, NOW() - INTERVAL 35 HOUR);
+SET @comment_56 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_sofia_zelda, @leonor_save, NULL, 'Cozinhar é a história principal.', NOW() - INTERVAL 44 HOUR, NOW() - INTERVAL 44 HOUR);
+SET @comment_57 = LAST_INSERT_ID();
+INSERT INTO comments (review_id, user_id, parent_id, body, created_at, updated_at)
+VALUES (@review_miguel_celeste, @ines_pixel, NULL, 'Quando chegares ao topo, avisa.', NOW() - INTERVAL 80 HOUR, NOW() - INTERVAL 80 HOUR);
+SET @comment_58 = LAST_INSERT_ID();
 
 INSERT INTO review_likes (user_id, review_id) VALUES
     (@rafa_souls, @review_marta_baldur),
@@ -322,7 +403,20 @@ INSERT INTO comment_likes (user_id, comment_id) VALUES
     (@gui_speedrun, @comment_23),
     (@ines_pixel, @comment_25),
     (@duarte_fps, @comment_28),
-    (@ines_pixel, @comment_30);
+    (@ines_pixel, @comment_30),
+    (@vasco_lento, @comment_33),
+    (@rafa_souls, @comment_33),
+    (@sofia_lua, @comment_36),
+    (@duarte_fps, @comment_39),
+    (@leonor_save, @comment_39),
+    (@beatriz_indie, @comment_44),
+    (@ines_pixel, @comment_44),
+    (@leonor_save, @comment_46),
+    (@marta_rpg, @comment_46),
+    (@leonor_save, @comment_53),
+    (@marta_rpg, @comment_53),
+    (@marta_rpg, @comment_55),
+    (@miguel_retro, @comment_58);
 
 INSERT INTO review_mentions (review_id, user_id, username) VALUES
     (@review_ines_celeste, @beatriz_indie, 'beatriz_indie'),
@@ -343,7 +437,17 @@ INSERT INTO comment_mentions (comment_id, user_id, username) VALUES
     (@comment_28, @duarte_fps, 'duarte_fps'),
     (@comment_22, @carolina_boss, 'carolina_boss'),
     (@comment_17, @leonor_save, 'leonor_save'),
-    (@comment_30, @ines_pixel, 'ines_pixel');
+    (@comment_30, @ines_pixel, 'ines_pixel'),
+    (@comment_33, @vasco_lento, 'vasco_lento'),
+    (@comment_36, @sofia_lua, 'sofia_lua'),
+    (@comment_38, @miguel_retro, 'miguel_retro'),
+    (@comment_40, @vasco_lento, 'vasco_lento'),
+    (@comment_42, @miguel_retro, 'miguel_retro'),
+    (@comment_45, @sofia_lua, 'sofia_lua'),
+    (@comment_47, @vasco_lento, 'vasco_lento'),
+    (@comment_49, @tiago88, 'tiago88'),
+    (@comment_54, @sofia_lua, 'sofia_lua'),
+    (@comment_56, @rafa_souls, 'rafa_souls');
 
 INSERT INTO follows (follower_id, followed_id, status, created_at) VALUES
     (@marta_rpg, @rafa_souls, 'accepted', NOW() - INTERVAL 1434 HOUR),
@@ -534,7 +638,34 @@ INSERT INTO notifications (user_id, actor_id, type, review_id, comment_id, read_
     (@ines_pixel, @gui_speedrun, 'comment_reply', @review_gui_celeste, @comment_30, NULL, NOW() - INTERVAL 15 HOUR),
     (@sofia_lua, @tiago88, 'follow_request', NULL, NULL, NULL, NOW() - INTERVAL 14 HOUR),
     (@gui_speedrun, @beatriz_indie, 'review_like', @review_gui_celeste, NULL, NULL, NOW() - INTERVAL 13 HOUR),
-    (@miguel_retro, @duarte_fps, 'follow_request', NULL, NULL, NULL, NOW() - INTERVAL 7 HOUR);
+    (@miguel_retro, @duarte_fps, 'follow_request', NULL, NULL, NULL, NOW() - INTERVAL 7 HOUR),
+    (@marta_rpg, @vasco_lento, 'review_comment', @review_marta_elden, @comment_32, NULL, NOW() - INTERVAL 26 HOUR),
+    (@vasco_lento, @marta_rpg, 'comment_reply', @review_marta_elden, @comment_33, NULL, NOW() - INTERVAL 25 HOUR),
+    (@marta_rpg, @rafa_souls, 'review_comment', @review_marta_elden, @comment_34, NULL, NOW() - INTERVAL 24 HOUR),
+    (@ines_pixel, @sofia_lua, 'review_comment', @review_ines_stardew, @comment_35, NOW() - INTERVAL 203 HOUR, NOW() - INTERVAL 205 HOUR),
+    (@sofia_lua, @ines_pixel, 'comment_reply', @review_ines_stardew, @comment_36, NOW() - INTERVAL 202 HOUR, NOW() - INTERVAL 204 HOUR),
+    (@tiago88, @miguel_retro, 'review_comment', @review_tiago_portal, @comment_37, NOW() - INTERVAL 428 HOUR, NOW() - INTERVAL 430 HOUR),
+    (@miguel_retro, @tiago88, 'comment_reply', @review_tiago_portal, @comment_38, NOW() - INTERVAL 427 HOUR, NOW() - INTERVAL 429 HOUR),
+    (@duarte_fps, @vasco_lento, 'review_comment', @review_duarte_rdr, @comment_39, NOW() - INTERVAL 64 HOUR, NOW() - INTERVAL 66 HOUR),
+    (@vasco_lento, @duarte_fps, 'comment_reply', @review_duarte_rdr, @comment_40, NOW() - INTERVAL 63 HOUR, NOW() - INTERVAL 65 HOUR),
+    (@ines_pixel, @miguel_retro, 'review_comment', @review_ines_hollow, @comment_41, NOW() - INTERVAL 53 HOUR, NOW() - INTERVAL 55 HOUR),
+    (@miguel_retro, @ines_pixel, 'comment_reply', @review_ines_hollow, @comment_42, NOW() - INTERVAL 52 HOUR, NOW() - INTERVAL 54 HOUR),
+    (@ines_pixel, @carolina_boss, 'review_comment', @review_ines_hollow, @comment_43, NOW() - INTERVAL 48 HOUR, NOW() - INTERVAL 50 HOUR),
+    (@beatriz_indie, @sofia_lua, 'review_comment', @review_bea_hades, @comment_44, NOW() - INTERVAL 103 HOUR, NOW() - INTERVAL 105 HOUR),
+    (@sofia_lua, @beatriz_indie, 'comment_reply', @review_bea_hades, @comment_45, NOW() - INTERVAL 102 HOUR, NOW() - INTERVAL 104 HOUR),
+    (@leonor_save, @vasco_lento, 'review_comment', @review_leonor_rdr, @comment_46, NOW() - INTERVAL 128 HOUR, NOW() - INTERVAL 130 HOUR),
+    (@vasco_lento, @leonor_save, 'comment_reply', @review_leonor_rdr, @comment_47, NOW() - INTERVAL 127 HOUR, NOW() - INTERVAL 129 HOUR),
+    (@gui_speedrun, @tiago88, 'review_comment', @review_gui_portal, @comment_48, NOW() - INTERVAL 213 HOUR, NOW() - INTERVAL 215 HOUR),
+    (@tiago88, @gui_speedrun, 'comment_reply', @review_gui_portal, @comment_49, NOW() - INTERVAL 212 HOUR, NOW() - INTERVAL 214 HOUR),
+    (@gui_speedrun, @miguel_retro, 'review_comment', @review_gui_celeste, @comment_50, NULL, NOW() - INTERVAL 14 HOUR),
+    (@marta_rpg, @leonor_save, 'review_comment', @review_marta_disco, @comment_51, NOW() - INTERVAL 88 HOUR, NOW() - INTERVAL 90 HOUR),
+    (@duarte_fps, @miguel_retro, 'review_comment', @review_duarte_portal, @comment_52, NOW() - INTERVAL 268 HOUR, NOW() - INTERVAL 270 HOUR),
+    (@leonor_save, @sofia_lua, 'review_comment', @review_leonor_zelda, @comment_53, NOW() - INTERVAL 343 HOUR, NOW() - INTERVAL 345 HOUR),
+    (@sofia_lua, @leonor_save, 'comment_reply', @review_leonor_zelda, @comment_54, NOW() - INTERVAL 342 HOUR, NOW() - INTERVAL 344 HOUR),
+    (@carolina_boss, @rafa_souls, 'review_comment', @review_carol_elden, @comment_55, NULL, NOW() - INTERVAL 36 HOUR),
+    (@rafa_souls, @carolina_boss, 'comment_reply', @review_carol_elden, @comment_56, NULL, NOW() - INTERVAL 35 HOUR),
+    (@sofia_lua, @leonor_save, 'review_comment', @review_sofia_zelda, @comment_57, NULL, NOW() - INTERVAL 44 HOUR),
+    (@miguel_retro, @ines_pixel, 'review_comment', @review_miguel_celeste, @comment_58, NOW() - INTERVAL 78 HOUR, NOW() - INTERVAL 80 HOUR);
 
 UPDATE games
 JOIN (
