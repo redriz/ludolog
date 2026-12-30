@@ -51,7 +51,7 @@ class ProfileController
             $errors[] = 'O nome de utilizador deve ter de 3 a 30 letras sem acentos, números ou _.';
         }
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        if (!User::isValidEmail($email)) {
             $errors[] = 'Introduza um e-mail válido.';
         }
 
@@ -108,6 +108,25 @@ class ProfileController
 
         $_SESSION['success'] = 'Palavra-passe alterada.';
         header('Location: /settings');
+        exit;
+    }
+
+    public function deleteAccount(): void
+    {
+        $user = $this->currentUser();
+
+        if (!password_verify($_POST['password'] ?? '', $user['password_hash'])) {
+            $deleteError = 'A palavra-passe está incorreta.';
+            $form = $user;
+            require dirname(__DIR__) . '/Views/users/settings.php';
+            return;
+        }
+
+        User::deactivate((int) $user['id']);
+
+        $_SESSION = ['success' => 'A sua conta foi eliminada.'];
+        session_regenerate_id(true);
+        header('Location: /login');
         exit;
     }
 

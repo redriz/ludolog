@@ -87,4 +87,41 @@ require dirname(__DIR__) . '/partials/header.php';
     </div>
 </div>
 
+<div class="card bg-base-100 border border-base-300 max-w-md mx-auto mt-6">
+    <div class="card-body">
+        <h2 class="text-xl font-bold">Eliminar conta</h2>
+        <p class="text-base-content/70 mb-2">O seu perfil e as suas resenhas deixam de aparecer no site.</p>
+        <button type="button" class="btn btn-error btn-outline w-full"
+                onclick="document.getElementById('delete-account').showModal()">Eliminar conta</button>
+    </div>
+</div>
+
+<dialog id="delete-account" class="modal" aria-labelledby="delete-account-title">
+    <div class="modal-box border border-base-300 max-w-md">
+        <h2 id="delete-account-title" class="text-xl font-bold mb-2">Eliminar a sua conta?</h2>
+        <p class="mb-4">Não poderá voltar a entrar nem recuperar a conta. Os comentários que escreveu continuam visíveis, sem o seu nome.</p>
+
+        <?php if (!empty($deleteError)): ?>
+            <div role="alert" class="alert alert-error alert-soft mb-4"><?= htmlspecialchars($deleteError) ?></div>
+        <?php endif; ?>
+
+        <form action="/settings/delete" method="post">
+            <?= \App\Core\Csrf::field() ?>
+            <label for="delete_password" class="block mb-1">Escreva a sua palavra-passe para confirmar</label>
+            <input id="delete_password" name="password" type="password" class="input w-full" required
+                   autocomplete="current-password">
+            <div class="modal-action">
+                <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
+                <button type="submit" class="btn btn-error">Eliminar conta</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+<?php if (!empty($deleteError)): ?>
+    <script>
+        document.getElementById('delete-account').showModal();
+    </script>
+<?php endif; ?>
+
 <?php require dirname(__DIR__) . '/partials/footer.php'; ?>

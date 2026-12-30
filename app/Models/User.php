@@ -24,6 +24,20 @@ class User
         $stmt->execute([$username, $email, password_hash($password, PASSWORD_DEFAULT)]);
     }
 
+    public static function isValidEmail(string $email): bool
+    {
+        return filter_var($email, FILTER_VALIDATE_EMAIL) !== false
+            && !str_ends_with(strtolower($email), '@ludo.log');
+    }
+
+    public static function deactivate(int $id): void
+    {
+        $stmt = Database::connection()->prepare(
+            "UPDATE users SET email = CONCAT('deleted-', id, '@ludo.log'), deleted_at = NOW() WHERE id = ?"
+        );
+        $stmt->execute([$id]);
+    }
+
     public static function isValidPassword(string $password): bool
     {
         return preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).{8,16}$/u', $password) === 1;
@@ -48,7 +62,7 @@ class User
         $term = addcslashes($term, '%_\\');
         $stmt = Database::connection()->prepare(
             'SELECT username, is_private FROM users
-            WHERE username LIKE ?
+            WHERE username LIKE ? AND deleted_at IS NULL
             ORDER BY username LIKE ? DESC, username
             LIMIT 12'
         );
@@ -59,7 +73,7 @@ class User
 
     public static function findById(int $id): ?array
     {
-        $stmt = Database::connection()->prepare('SELECT * FROM users WHERE id = ?');
+        $stmt = Database::connection()->prepare('SELECT * FROM users WHERE id = ? AND deleted_at IS NULL');
         $stmt->execute([$id]);
 
         return $stmt->fetch() ?: null;
@@ -67,7 +81,7 @@ class User
 
     public static function findByUsername(string $username): ?array
     {
-        $stmt = Database::connection()->prepare('SELECT * FROM users WHERE username = ?');
+        $stmt = Database::connection()->prepare('SELECT * FROM users WHERE username = ? AND deleted_at IS NULL');
         $stmt->execute([$username]);
 
         return $stmt->fetch() ?: null;
@@ -75,7 +89,7 @@ class User
 
     public static function findByEmail(string $email): ?array
     {
-        $stmt = Database::connection()->prepare('SELECT * FROM users WHERE email = ?');
+        $stmt = Database::connection()->prepare('SELECT * FROM users WHERE email = ? AND deleted_at IS NULL');
         $stmt->execute([$email]);
 
         return $stmt->fetch() ?: null;

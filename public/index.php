@@ -11,6 +11,7 @@ use App\Controllers\SearchController;
 use App\Core\Csrf;
 use App\Core\ErrorPage;
 use App\Core\Router;
+use App\Models\User;
 use Dotenv\Dotenv;
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -34,6 +35,16 @@ $_POST = array_filter($_POST, $isValidText);
 
 // $db = App\Core\Database::connection();
 // echo 'Conectado ao MySQL ' . $db->query('SELECT VERSION()')->fetchColumn();
+
+if (isset($_SESSION['user_id'])) {
+    $currentUser = User::findById((int) $_SESSION['user_id']);
+
+    if ($currentUser) {
+        $_SESSION['username'] = $currentUser['username'];
+    } else {
+        $_SESSION = [];
+    }
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Csrf::isValid()) {
     http_response_code(403);
@@ -68,5 +79,6 @@ $router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
 $router->add('GET', '/settings', [ProfileController::class, 'showSettings']);
 $router->add('POST', '/settings', [ProfileController::class, 'updateSettings']);
 $router->add('POST', '/settings/password', [ProfileController::class, 'updatePassword']);
+$router->add('POST', '/settings/delete', [ProfileController::class, 'deleteAccount']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

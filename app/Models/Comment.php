@@ -17,7 +17,7 @@ class Comment
     public static function findByReview(int $reviewId): array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT comments.*, users.username,
+            'SELECT comments.*, users.username, users.deleted_at,
                 (SELECT COUNT(*) FROM comment_likes WHERE comment_likes.comment_id = comments.id) AS like_count
             FROM comments
             JOIN users ON users.id = comments.user_id

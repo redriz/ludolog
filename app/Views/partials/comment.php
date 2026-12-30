@@ -1,16 +1,21 @@
 <?php
 $commentId = (int) $comment['id'];
 $hasError = $form && $form['id'] === $commentId;
+$isDeleted = $comment['deleted_at'] !== null;
 ?>
 <article id="comment-<?= $commentId ?>" class="border-t border-base-300 pt-4">
     <div class="flex items-center gap-3 mb-2">
         <div class="avatar avatar-placeholder" aria-hidden="true">
             <div class="bg-base-300 w-8 rounded-full">
-                <span class="text-sm"><?= htmlspecialchars(mb_strtoupper(mb_substr($comment['username'], 0, 1))) ?></span>
+                <span class="text-sm"><?= $isDeleted ? '?' : htmlspecialchars(mb_strtoupper(mb_substr($comment['username'], 0, 1))) ?></span>
             </div>
         </div>
         <div class="flex-1 min-w-0">
-            <a href="/users/<?= rawurlencode($comment['username']) ?>" class="block font-semibold truncate hover:underline"><?= htmlspecialchars($comment['username']) ?></a>
+            <?php if ($isDeleted): ?>
+                <p class="font-semibold text-base-content/70">Conta eliminada</p>
+            <?php else: ?>
+                <a href="/users/<?= rawurlencode($comment['username']) ?>" class="block font-semibold truncate hover:underline"><?= htmlspecialchars($comment['username']) ?></a>
+            <?php endif; ?>
             <p class="text-sm text-base-content/70"><?= date('d/m/Y H:i', strtotime($comment['created_at'])) ?></p>
         </div>
 

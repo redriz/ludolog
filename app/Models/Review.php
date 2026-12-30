@@ -25,7 +25,7 @@ class Review
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
-            WHERE reviews.id = ?'
+            WHERE reviews.id = ? AND users.deleted_at IS NULL'
         );
         $stmt->execute([$id]);
 
@@ -59,6 +59,7 @@ class Review
                 AND reviews.user_id <> ?
                 AND reviews.body IS NOT NULL
                 AND users.is_private = 0
+                AND users.deleted_at IS NULL
             ORDER BY reviews.created_at DESC, reviews.id DESC'
         );
         $stmt->execute([$gameId, $exceptUserId]);
@@ -75,7 +76,7 @@ class Review
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
-            WHERE reviews.body IS NOT NULL AND users.is_private = 0
+            WHERE reviews.body IS NOT NULL AND users.is_private = 0 AND users.deleted_at IS NULL
             ORDER BY reviews.created_at DESC, reviews.id DESC
             LIMIT 20'
         );

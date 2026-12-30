@@ -28,7 +28,7 @@ class AuthController
             $errors[] = 'O nome de utilizador deve ter de 3 a 30 letras sem acentos, números ou _.';
         }
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        if (!User::isValidEmail($email)) {
             $errors[] = 'Introduza um e-mail válido.';
         }
 
