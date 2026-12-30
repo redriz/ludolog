@@ -62,7 +62,8 @@ flowchart LR
 | Seguir | Imediato em perfil público. Em perfil privado cria um pedido, que o dono aceita ou recusa |
 | Tornar o perfil público | Aceita todos os pedidos pendentes, depois de um aviso |
 | Respostas | Um nível só: responder a uma resposta fica na mesma conversa. Apagar o comentário original mantém as respostas |
-| Menções | `@usuário` vira link e notifica, se a pessoa puder ver a resenha |
+| Menções em comentários | `@usuário` vira link e notifica, se a pessoa puder ver a resenha |
+| Menções em resenhas | Só entre pessoas que se seguem. A menção continua se deixarem de se seguir e vira texto comum se a conta for eliminada |
 | Notificações | Novo seguidor, pedido, pedido aceito, curtida e comentário na resenha, resposta e menção. As próprias ações não notificam |
 | Comentários de perfil privado | Continuam visíveis nas resenhas de outros |
 | Comentários | O autor pode editar e apagar o próprio comentário |
@@ -83,6 +84,8 @@ erDiagram
     comments ||--o{ comments : responde
     comments ||--o{ comment_likes : recebe
     users ||--o{ comment_likes : da
+    reviews ||--o{ review_mentions : menciona
+    users ||--o{ review_mentions : recebe
     users ||--o{ follows : segue
     users ||--o{ notifications : recebe
     reviews ||--o{ notifications : origina
@@ -137,6 +140,10 @@ erDiagram
     comment_likes {
         int user_id PK, FK
         int comment_id PK, FK
+    }
+    review_mentions {
+        int review_id PK, FK
+        int user_id PK, FK
     }
     follows {
         int follower_id PK, FK

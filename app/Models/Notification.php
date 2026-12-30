@@ -15,6 +15,7 @@ class Notification
         'review_comment' => 'comentou a sua resenha de',
         'comment_reply' => 'respondeu ao seu comentário na resenha de',
         'comment_mention' => 'mencionou o seu perfil num comentário na resenha de',
+        'review_mention' => 'mencionou o seu perfil numa resenha de',
     ];
 
     public static function create(int $userId, int $actorId, string $type, ?int $reviewId = null, ?int $commentId = null): void

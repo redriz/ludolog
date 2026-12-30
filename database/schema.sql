@@ -67,6 +67,14 @@ CREATE TABLE comment_likes (
     FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
 );
 
+CREATE TABLE review_mentions (
+    review_id INT UNSIGNED NOT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (review_id, user_id),
+    FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
 CREATE TABLE follows (
     follower_id INT UNSIGNED NOT NULL,
     followed_id INT UNSIGNED NOT NULL,
@@ -81,7 +89,7 @@ CREATE TABLE notifications (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id INT UNSIGNED NOT NULL,
     actor_id INT UNSIGNED NOT NULL,
-    type ENUM('follow', 'follow_request', 'follow_accepted', 'review_like', 'review_comment', 'comment_reply', 'comment_mention') NOT NULL,
+    type ENUM('follow', 'follow_request', 'follow_accepted', 'review_like', 'review_comment', 'comment_reply', 'comment_mention', 'review_mention') NOT NULL,
     review_id INT UNSIGNED NULL,
     comment_id INT UNSIGNED NULL,
     read_at DATETIME NULL,

@@ -22,7 +22,7 @@ class Mentions
                 return $match[0];
             }
 
-            return '<a href="/users/' . rawurlencode($user['username']) . '" class="font-semibold link link-hover text-accent">@'
+            return '<a href="/users/' . rawurlencode($user['username']) . '" class="relative pointer-events-auto font-semibold link link-hover text-accent">@'
                 . htmlspecialchars($user['username']) . '</a>';
         }, htmlspecialchars($body));
     }

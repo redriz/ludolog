@@ -80,7 +80,7 @@ class User
         return $stmt->fetchAll();
     }
 
-    public static function mentionSuggestions(int $userId, int $authorId, string $term): array
+    public static function mentionSuggestions(int $userId, int $authorId, string $term, int $maxPriority = 5): array
     {
         $stmt = Database::connection()->prepare(
             "SELECT users.username,
@@ -98,7 +98,7 @@ class User
             LEFT JOIN follows AS follower
                 ON follower.follower_id = users.id AND follower.followed_id = :same_user_id AND follower.status = 'accepted'
             WHERE users.username LIKE :term AND users.id <> :own_id AND users.deleted_at IS NULL
-            HAVING priority < 6 OR username = :exact_term
+            HAVING priority <= :max_priority OR (:allow_exact = 1 AND username = :exact_term)
             ORDER BY priority, username
             LIMIT 6"
         );
@@ -109,6 +109,8 @@ class User
             'own_id' => $userId,
             'term' => addcslashes($term, '%_\\') . '%',
             'exact_term' => $term,
+            'max_priority' => $maxPriority,
+            'allow_exact' => $maxPriority === 5 ? 1 : 0,
         ]);
 
         return $stmt->fetchAll();
