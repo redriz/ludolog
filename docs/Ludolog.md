@@ -14,12 +14,14 @@ Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd.
 - Perfis públicos e privados
 - Comentários (criar, editar e apagar)
 - Curtidas em resenhas e em comentários
+- Seguir usuários, com pedido nos perfis privados
+- Notificações de seguidores, curtidas e comentários
 
 **Se sobrar tempo**
 - Upload de avatar com recorte, redução e conversão para WebP
 
 **Fora do projeto**
-- Seguir usuários, notificações e recuperação de senha
+- Recuperação de senha, notificações por e-mail e em tempo real
 
 **Tecnologias:** PHP 8.4 (MVC), MySQL 8.4, PDO, Composer (autoload e phpdotenv), Tailwind CSS e DaisyUI (via CDN), Herd.
 
@@ -42,6 +44,8 @@ flowchart LR
     U --> F([Ver e escrever comentários])
     U --> G([Curtir resenhas e comentários])
     U --> H([Editar perfil])
+    U --> I([Seguir usuários e responder a pedidos])
+    U --> J([Ver notificações])
 ```
 
 ## 3. Regras
@@ -53,8 +57,11 @@ flowchart LR
 | Resenha | Uma por usuário e jogo, pode editar e apagar |
 | Nota | Guardada de 1 a 10 (1 = meia estrela, 10 = 5 estrelas), obrigatória |
 | Status | Quero jogar, jogando ou zerado |
-| Perfil privado | Outros veem só username, foto e aviso |
-| Resenhas de perfil privado | Não aparecem no feed nem na página do jogo |
+| Perfil privado | Só os seguidores aceitos veem. Os outros veem só username, foto e aviso |
+| Resenhas de perfil privado | No feed e na página do jogo, só aparecem para os seguidores aceitos |
+| Seguir | Imediato em perfil público. Em perfil privado cria um pedido, que o dono aceita ou recusa |
+| Tornar o perfil público | Aceita todos os pedidos pendentes, depois de um aviso |
+| Notificações | Novo seguidor, pedido, pedido aceito, curtida e comentário na resenha. As próprias ações não notificam |
 | Comentários de perfil privado | Continuam visíveis nas resenhas de outros |
 | Comentários | O autor pode editar e apagar o próprio comentário |
 | Termos | Só cria conta quem aceitar os termos, e a data da aceitação fica guardada |
@@ -73,6 +80,10 @@ erDiagram
     users ||--o{ review_likes : da
     comments ||--o{ comment_likes : recebe
     users ||--o{ comment_likes : da
+    users ||--o{ follows : segue
+    users ||--o{ notifications : recebe
+    reviews ||--o{ notifications : origina
+    comments ||--o{ notifications : origina
 
     users {
         int id PK
@@ -123,13 +134,29 @@ erDiagram
         int user_id PK, FK
         int comment_id PK, FK
     }
+    follows {
+        int follower_id PK, FK
+        int followed_id PK, FK
+        enum status
+        datetime created_at
+    }
+    notifications {
+        int id PK
+        int user_id FK
+        int actor_id FK
+        enum type
+        int review_id FK "opcional"
+        int comment_id FK "opcional"
+        datetime read_at "opcional"
+        datetime created_at
+    }
 ```
 
 - `reviews` guarda a estante e a resenha: sem texto, é só um item na estante.
 - `UNIQUE (user_id, game_id)` em `reviews` garante uma resenha por jogo.
 - As chaves compostas de `review_likes` e `comment_likes` impedem curtida repetida.
 - Chaves estrangeiras com `ON DELETE CASCADE`: apagar uma resenha apaga seus comentários e curtidas, e apagar um comentário apaga as curtidas dele.
-- O feed e a página do jogo mostram só registros com texto e de perfis públicos.
+- O feed e a página do jogo mostram só registros com texto, de perfis públicos ou de perfis privados que o usuário segue.
 
 ## 5. Telas
 
@@ -167,6 +194,12 @@ flowchart TD
 | POST | `/reviews/{id}/like` | LikeController@toggleReview | Sim |
 | GET | `/users/{username}` | ProfileController@show | Não |
 | GET, POST | `/settings` | ProfileController@edit | Sim |
+| POST | `/users/{username}/follow` | FollowController@toggle | Sim |
+| POST | `/users/{username}/accept` | FollowController@accept | Sim |
+| POST | `/users/{username}/remove` | FollowController@remove | Sim |
+| GET | `/followers` | FollowController@index | Sim |
+| GET | `/notifications` | NotificationController@index | Sim |
+| POST | `/notifications/read` | NotificationController@markRead | Sim |
 
 ## 7. Estrutura de pastas
 
