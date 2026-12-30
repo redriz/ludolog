@@ -35,7 +35,7 @@ require dirname(__DIR__) . '/partials/header.php';
                 <?php $isPending = $person['status'] === 'pending'; ?>
                 <li class="flex items-center justify-between gap-4 px-4 py-3 not-last:border-b border-base-300" data-filter-text="<?= htmlspecialchars(strtolower($person['username'])) ?>">
                     <a href="/users/<?= rawurlencode($person['username']) ?>" class="group flex items-center gap-3 min-w-0">
-                        <span class="bg-base-300 size-10 shrink-0 rounded-full grid place-items-center" aria-hidden="true"><?= htmlspecialchars(mb_strtoupper(mb_substr($person['username'], 0, 1))) ?></span>
+                        <span class="avatar-letter bg-base-300 size-10 shrink-0 rounded-full grid place-items-center" aria-hidden="true"><?= htmlspecialchars(mb_strtoupper(mb_substr($person['username'], 0, 1))) ?></span>
                         <span class="min-w-0">
                             <span class="block font-semibold truncate group-hover:underline"><?= htmlspecialchars($person['username']) ?></span>
                             <?php if ($isPending): ?>
