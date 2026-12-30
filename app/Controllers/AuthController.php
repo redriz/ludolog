@@ -8,11 +8,15 @@ class AuthController
 {
     public function showRegister(): void
     {
+        $this->requireGuest();
+
         require dirname(__DIR__) . '/Views/auth/register.php';
     }
 
     public function register(): void
     {
+        $this->requireGuest();
+
         $username = trim($_POST['username'] ?? '');
         $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
@@ -54,6 +58,8 @@ class AuthController
 
     public function showLogin(): void
     {
+        $this->requireGuest();
+
         $success = $_SESSION['success'] ?? null;
         unset($_SESSION['success']);
 
@@ -62,6 +68,8 @@ class AuthController
 
     public function login(): void
     {
+        $this->requireGuest();
+
         $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
 
@@ -93,5 +101,13 @@ class AuthController
 
         header('Location: /');
         exit;
+    }
+
+    private function requireGuest(): void
+    {
+        if (isset($_SESSION['user_id'])) {
+            header('Location: /');
+            exit;
+        }
     }
 }
