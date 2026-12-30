@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Models;
+
+use App\Core\Database;
+
+class Follow
+{
+    public static function status(int $followerId, int $followedId): ?string
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT status FROM follows WHERE follower_id = ? AND followed_id = ?'
+        );
+        $stmt->execute([$followerId, $followedId]);
+
+        return $stmt->fetchColumn() ?: null;
+    }
+
+    public static function create(int $followerId, int $followedId, string $status): void
+    {
+        $stmt = Database::connection()->prepare(
+            'INSERT IGNORE INTO follows (follower_id, followed_id, status) VALUES (?, ?, ?)'
+        );
+        $stmt->execute([$followerId, $followedId, $status]);
+    }
+
+    public static function delete(int $followerId, int $followedId): void
+    {
+        $stmt = Database::connection()->prepare(
+            'DELETE FROM follows WHERE follower_id = ? AND followed_id = ?'
+        );
+        $stmt->execute([$followerId, $followedId]);
+    }
+
+    public static function accept(int $followerId, int $followedId): bool
+    {
+        $stmt = Database::connection()->prepare(
+            "UPDATE follows SET status = 'accepted' WHERE follower_id = ? AND followed_id = ? AND status = 'pending'"
+        );
+        $stmt->execute([$followerId, $followedId]);
+
+        return $stmt->rowCount() === 1;
+    }
+
+    public static function followers(int $userId, string $status): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT users.id, users.username
+            FROM follows
+            JOIN users ON users.id = follows.follower_id
+            WHERE follows.followed_id = ? AND follows.status = ? AND users.deleted_at IS NULL
+            ORDER BY follows.created_at DESC, users.username'
+        );
+        $stmt->execute([$userId, $status]);
+
+        return $stmt->fetchAll();
+    }
+
+    public static function countFollowing(int $userId): int
+    {
+        $stmt = Database::connection()->prepare(
+            "SELECT COUNT(*)
+            FROM follows
+            JOIN users ON users.id = follows.followed_id
+            WHERE follows.follower_id = ? AND follows.status = 'accepted' AND users.deleted_at IS NULL"
+        );
+        $stmt->execute([$userId]);
+
+        return (int) $stmt->fetchColumn();
+    }
+}

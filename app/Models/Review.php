@@ -15,7 +15,11 @@ class Review
 
     public static function isVisibleTo(array $review, int $userId): bool
     {
-        return !$review['is_private'] || (int) $review['user_id'] === $userId;
+        $ownerId = (int) $review['user_id'];
+
+        return !$review['is_private']
+            || $ownerId === $userId
+            || Follow::status($userId, $ownerId) === 'accepted';
     }
 
     public static function find(int $id): ?array
@@ -48,7 +52,7 @@ class Review
         return $stmt->fetch() ?: null;
     }
 
-    public static function findByGame(int $gameId, int $exceptUserId): array
+    public static function findByGame(int $gameId, int $viewerId): array
     {
         $stmt = Database::connection()->prepare(
             'SELECT reviews.*, users.username,
@@ -59,16 +63,19 @@ class Review
             WHERE reviews.game_id = ?
                 AND reviews.user_id <> ?
                 AND reviews.body IS NOT NULL
-                AND users.is_private = 0
+                AND (users.is_private = 0 OR EXISTS (
+                    SELECT 1 FROM follows
+                    WHERE follows.follower_id = ? AND follows.followed_id = users.id AND follows.status = \'accepted\'
+                ))
                 AND users.deleted_at IS NULL
             ORDER BY reviews.created_at DESC, reviews.id DESC'
         );
-        $stmt->execute([$gameId, $exceptUserId]);
+        $stmt->execute([$gameId, $viewerId, $viewerId]);
 
         return $stmt->fetchAll();
     }
 
-    public static function recent(int $limit): array
+    public static function recent(int $viewerId, int $limit): array
     {
         $stmt = Database::connection()->prepare(
             'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id,
@@ -77,11 +84,17 @@ class Review
             FROM reviews
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
-            WHERE reviews.body IS NOT NULL AND users.is_private = 0 AND users.deleted_at IS NULL
+            WHERE reviews.body IS NOT NULL
+                AND (users.is_private = 0 OR EXISTS (
+                    SELECT 1 FROM follows
+                    WHERE follows.follower_id = ? AND follows.followed_id = users.id AND follows.status = \'accepted\'
+                ))
+                AND users.deleted_at IS NULL
             ORDER BY reviews.created_at DESC, reviews.id DESC
             LIMIT ?'
         );
-        $stmt->bindValue(1, $limit, PDO::PARAM_INT);
+        $stmt->bindValue(1, $viewerId, PDO::PARAM_INT);
+        $stmt->bindValue(2, $limit, PDO::PARAM_INT);
         $stmt->execute();
 
         return $stmt->fetchAll();

@@ -29,12 +29,15 @@ class Comment
         return $stmt->fetchAll();
     }
 
-    public static function create(int $reviewId, int $userId, string $body): void
+    public static function create(int $reviewId, int $userId, string $body): int
     {
-        $stmt = Database::connection()->prepare(
+        $db = Database::connection();
+        $stmt = $db->prepare(
             'INSERT INTO comments (review_id, user_id, body) VALUES (?, ?, ?)'
         );
         $stmt->execute([$reviewId, $userId, $body]);
+
+        return (int) $db->lastInsertId();
     }
 
     public static function update(int $id, string $body): void
