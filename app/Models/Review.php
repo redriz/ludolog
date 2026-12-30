@@ -101,6 +101,58 @@ class Review
         return Mention::attachToReviews($stmt->fetchAll());
     }
 
+    public static function fromFollowing(int $viewerId, int $limit): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT reviews.*, users.username, users.avatar, games.igdb_id, games.title, games.cover_image_id,
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count,
+                (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS like_count
+            FROM reviews
+            JOIN users ON users.id = reviews.user_id
+            JOIN games ON games.id = reviews.game_id
+            JOIN follows ON follows.followed_id = users.id AND follows.follower_id = ? AND follows.status = \'accepted\'
+            WHERE reviews.body IS NOT NULL AND users.deleted_at IS NULL
+            ORDER BY reviews.created_at DESC, reviews.id DESC
+            LIMIT ?'
+        );
+        $stmt->bindValue(1, $viewerId, PDO::PARAM_INT);
+        $stmt->bindValue(2, $limit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return Mention::attachToReviews($stmt->fetchAll());
+    }
+
+    public static function mostLiked(int $limit): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT reviews.*, users.username, users.avatar, games.igdb_id, games.title, games.cover_image_id,
+                (SELECT COUNT(*) FROM comments WHERE comments.review_id = reviews.id) AS comment_count,
+                (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS like_count
+            FROM reviews
+            JOIN users ON users.id = reviews.user_id
+            JOIN games ON games.id = reviews.game_id
+            WHERE users.is_private = 0 AND users.deleted_at IS NULL
+                AND reviews.id IN (
+                    SELECT ranked.id FROM (
+                        SELECT candidates.id, ROW_NUMBER() OVER (
+                            PARTITION BY candidates.user_id
+                            ORDER BY (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = candidates.id) DESC,
+                                candidates.rank_position IS NULL, candidates.rank_position, candidates.id
+                        ) AS place
+                        FROM reviews AS candidates
+                    ) AS ranked
+                    WHERE ranked.place = 1
+                )
+            HAVING like_count > 0
+            ORDER BY like_count DESC, reviews.rank_position IS NULL, reviews.rank_position, reviews.id
+            LIMIT ?'
+        );
+        $stmt->bindValue(1, $limit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return Mention::attachToReviews($stmt->fetchAll());
+    }
+
     public static function findByUser(int $userId, int $limit): array
     {
         $stmt = Database::connection()->prepare(
@@ -135,11 +187,13 @@ class Review
             'rating' => $rating,
             'body' => $body,
         ]);
+        Ranking::refresh();
     }
 
     public static function delete(int $id): void
     {
         $stmt = Database::connection()->prepare('DELETE FROM reviews WHERE id = ?');
         $stmt->execute([$id]);
+        Ranking::refresh();
     }
 }

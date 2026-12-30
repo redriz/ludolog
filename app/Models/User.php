@@ -45,6 +45,7 @@ class User
             "UPDATE users SET email = CONCAT('deleted-', id, '@ludo.log'), avatar = NULL, deleted_at = NOW() WHERE id = ?"
         );
         $stmt->execute([$id]);
+        Ranking::refreshGames();
     }
 
     public static function isValidPassword(string $password): bool
@@ -64,6 +65,7 @@ class User
             'UPDATE users SET username = ?, email = ?, is_private = ? WHERE id = ?'
         );
         $stmt->execute([$username, $email, (int) $isPrivate, $id]);
+        Ranking::refreshGames();
     }
 
     public static function updateAvatar(int $id, ?string $filename): void

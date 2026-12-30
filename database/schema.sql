@@ -22,7 +22,8 @@ CREATE TABLE games (
     platforms VARCHAR(500) NULL,
     cover_image_id VARCHAR(50) NULL,
     background_image_id VARCHAR(50) NULL,
-    release_date DATE NULL
+    release_date DATE NULL,
+    rank_position INT UNSIGNED NULL
 );
 
 ALTER TABLE users
@@ -35,6 +36,7 @@ CREATE TABLE reviews (
     status enum ('want', 'playing', 'finished') NOT NULL,
     rating TINYINT UNSIGNED NOT NULL,
     body TEXT NULL,
+    rank_position INT UNSIGNED NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     UNIQUE (user_id, game_id),

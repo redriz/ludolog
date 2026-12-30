@@ -9,7 +9,10 @@ class Like
 {
     public static function toggleReview(int $userId, int $reviewId): bool
     {
-        return self::toggle('review_likes', 'review_id', $userId, $reviewId);
+        $isLiked = self::toggle('review_likes', 'review_id', $userId, $reviewId);
+        Ranking::refreshReviews();
+
+        return $isLiked;
     }
 
     public static function toggleComment(int $userId, int $commentId): void

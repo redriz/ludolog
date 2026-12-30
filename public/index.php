@@ -12,6 +12,7 @@ use App\Controllers\MentionController;
 use App\Controllers\NotificationController;
 use App\Controllers\PageController;
 use App\Controllers\ProfileController;
+use App\Controllers\RankingController;
 use App\Controllers\ReviewController;
 use App\Controllers\SearchController;
 use App\Core\Csrf;
@@ -64,6 +65,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Csrf::isValid()) {
 
 $router = new Router();
 $router->add('GET', '/', [FeedController::class, 'index']);
+$router->add('GET', '/feed/following', [FeedController::class, 'following']);
+$router->add('GET', '/rankings', [RankingController::class, 'games']);
+$router->add('GET', '/rankings/reviews', [RankingController::class, 'reviews']);
 
 $router->add('GET', '/about', [PageController::class, 'about']);
 $router->add('GET', '/terms', [PageController::class, 'terms']);

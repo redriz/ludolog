@@ -70,6 +70,7 @@ flowchart LR
 | Comentários | O autor pode editar e apagar o próprio comentário. O autor da resenha pode apagar qualquer comentário nela |
 | Termos | Só cria conta quem aceitar os termos, e a data da aceitação fica guardada |
 | Conta eliminada | Fica inativa no banco, com o e-mail trocado por `deleted-<id>@ludo.log`. As resenhas deixam de aparecer e os comentários ficam sem o nome |
+| Rankings | Só contam perfis públicos. Nas resenhas entra uma por usuário, a mais curtida. No empate fica à frente quem já estava. Quem ultrapassa e volta ao empate continua à frente (`rank_position`) |
 | Permissões | Cada um só edita ou apaga o que é seu, exceto os comentários na própria resenha, que também pode apagar |
 
 ## 4. Banco de dados
@@ -119,6 +120,7 @@ erDiagram
         varchar cover_image_id "opcional"
         varchar background_image_id "opcional"
         date release_date "opcional"
+        int rank_position "opcional"
     }
     reviews {
         int id PK
@@ -127,6 +129,7 @@ erDiagram
         enum status
         tinyint rating
         text body "opcional"
+        int rank_position "opcional"
         datetime created_at
         datetime updated_at
     }
@@ -202,6 +205,9 @@ flowchart TD
 | Método | URL | Controller@ação | Login |
 |---|---|---|---|
 | GET | `/` | FeedController@index | Não |
+| GET | `/feed/following` | FeedController@following | Sim |
+| GET | `/rankings` | RankingController@games | Não |
+| GET | `/rankings/reviews` | RankingController@reviews | Não |
 | GET, POST | `/register` | AuthController@register | Não |
 | GET, POST | `/login` | AuthController@login | Não |
 | POST | `/logout` | AuthController@logout | Sim |
