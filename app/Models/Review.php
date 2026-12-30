@@ -12,6 +12,19 @@ class Review
         'finished' => 'Terminado',
     ];
 
+    public static function find(int $id): ?array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT reviews.*, games.igdb_id
+            FROM reviews
+            JOIN games ON games.id = reviews.game_id
+            WHERE reviews.id = ?'
+        );
+        $stmt->execute([$id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
     public static function findByUserAndGame(int $userId, int $gameId): ?array
     {
         $stmt = Database::connection()->prepare(
@@ -56,5 +69,11 @@ class Review
             'rating' => $rating,
             'body' => $body,
         ]);
+    }
+
+    public static function delete(int $id): void
+    {
+        $stmt = Database::connection()->prepare('DELETE FROM reviews WHERE id = ?');
+        $stmt->execute([$id]);
     }
 }

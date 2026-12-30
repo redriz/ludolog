@@ -62,4 +62,25 @@ class ReviewController
         header('Location: /games/' . $game['igdb_id']);
         exit;
     }
+
+    public function delete(string $id): void
+    {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: /login');
+            exit;
+        }
+
+        $review = Review::find((int) $id);
+
+        if (!$review || (int) $review['user_id'] !== (int) $_SESSION['user_id']) {
+            http_response_code(404);
+            echo 'Resenha não encontrada';
+            return;
+        }
+
+        Review::delete((int) $review['id']);
+
+        header('Location: /games/' . $review['igdb_id']);
+        exit;
+    }
 }

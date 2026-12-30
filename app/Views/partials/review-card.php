@@ -14,7 +14,25 @@
                 </p>
             </div>
             <?php if ($isOwner): ?>
-                <button type="button" class="btn btn-ghost btn-sm" data-open-review>Editar</button>
+                <div class="flex">
+                    <button type="button" class="btn btn-ghost btn-sm" data-open-review>Editar</button>
+                    <button type="button" class="btn btn-ghost btn-sm text-error"
+                            onclick="this.nextElementSibling.showModal()">Apagar</button>
+                    <dialog class="modal" aria-label="Apagar resenha">
+                        <div class="modal-box border border-base-300 max-w-md">
+                            <h3 class="text-xl font-bold mb-2">Apagar a resenha?</h3>
+                            <p>A resenha, os comentários e os gostos serão apagados. Não é possível recuperar.</p>
+                            <div class="modal-action">
+                                <form method="dialog">
+                                    <button type="submit" class="btn btn-ghost">Cancelar</button>
+                                </form>
+                                <form action="/reviews/<?= (int) $item['id'] ?>/delete" method="post">
+                                    <button type="submit" class="btn btn-error">Apagar</button>
+                                </form>
+                            </div>
+                        </div>
+                    </dialog>
+                </div>
             <?php endif; ?>
         </div>
 
