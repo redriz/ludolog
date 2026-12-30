@@ -44,7 +44,7 @@ $isAuthor = (int) $comment['user_id'] === (int) $_SESSION['user_id'];
         <?php endif; ?>
     </div>
 
-    <p class="whitespace-pre-line break-words leading-relaxed"><?= \App\Core\Mentions::toHtml($comment['body'], $mentionedUsers) ?></p>
+    <p class="whitespace-pre-line break-words leading-relaxed"><?= \App\Core\Mentions::toHtml($comment['body'], $comment['mentions']) ?></p>
 
     <div class="flex flex-wrap items-start gap-x-2 mt-2 pl-3 max-sm:pl-2">
         <?php

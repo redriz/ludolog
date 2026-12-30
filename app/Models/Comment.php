@@ -26,7 +26,7 @@ class Comment
         );
         $stmt->execute([$reviewId]);
 
-        return $stmt->fetchAll();
+        return Mention::attachToComments($stmt->fetchAll());
     }
 
     public static function create(int $reviewId, int $userId, string $body, ?int $parentId = null): int

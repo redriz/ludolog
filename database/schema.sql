@@ -70,8 +70,18 @@ CREATE TABLE comment_likes (
 CREATE TABLE review_mentions (
     review_id INT UNSIGNED NOT NULL,
     user_id INT UNSIGNED NOT NULL,
-    PRIMARY KEY (review_id, user_id),
+    username VARCHAR(30) NOT NULL,
+    PRIMARY KEY (review_id, username),
     FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE comment_mentions (
+    comment_id INT UNSIGNED NOT NULL,
+    user_id INT UNSIGNED NOT NULL,
+    username VARCHAR(30) NOT NULL,
+    PRIMARY KEY (comment_id, username),
+    FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 

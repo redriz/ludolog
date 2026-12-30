@@ -64,6 +64,7 @@ flowchart LR
 | Respostas | Um nível só: responder a uma resposta fica na mesma conversa. Apagar o comentário original mantém as respostas |
 | Menções em comentários | `@usuário` vira link e notifica, se a pessoa puder ver a resenha |
 | Menções em resenhas | Só entre pessoas que se seguem. A menção continua se deixarem de se seguir e vira texto comum se a conta for eliminada |
+| Troca de nome | As menções guardam a pessoa e o nome escrito: o texto fica igual e o link vai para o perfil atual |
 | Notificações | Novo seguidor, pedido, pedido aceito, curtida e comentário na resenha, resposta e menção. As próprias ações não notificam |
 | Comentários de perfil privado | Continuam visíveis nas resenhas de outros |
 | Comentários | O autor pode editar e apagar o próprio comentário |
@@ -86,6 +87,8 @@ erDiagram
     users ||--o{ comment_likes : da
     reviews ||--o{ review_mentions : menciona
     users ||--o{ review_mentions : recebe
+    comments ||--o{ comment_mentions : menciona
+    users ||--o{ comment_mentions : recebe
     users ||--o{ follows : segue
     users ||--o{ notifications : recebe
     reviews ||--o{ notifications : origina
@@ -143,7 +146,13 @@ erDiagram
     }
     review_mentions {
         int review_id PK, FK
-        int user_id PK, FK
+        int user_id FK
+        varchar username PK
+    }
+    comment_mentions {
+        int comment_id PK, FK
+        int user_id FK
+        varchar username PK
     }
     follows {
         int follower_id PK, FK

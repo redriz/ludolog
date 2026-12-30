@@ -3,11 +3,10 @@
 namespace App\Controllers;
 
 use App\Core\ErrorPage;
-use App\Core\Mentions;
 use App\Models\Comment;
+use App\Models\Mention;
 use App\Models\Notification;
 use App\Models\Review;
-use App\Models\User;
 
 class CommentController
 {
@@ -39,7 +38,8 @@ class CommentController
             $this->notify($review, (int) $target['user_id'], $userId, 'comment_reply', $commentId);
         }
 
-        $notifiedIds = $this->notifyMentions($review, $userId, $commentId, Mentions::usernames($body), $notifiedIds);
+        $mentionedIds = Mention::syncComment($commentId, $body)['added'];
+        $notifiedIds = $this->notifyMentions($review, $userId, $commentId, $mentionedIds, $notifiedIds);
 
         if (!in_array((int) $review['user_id'], $notifiedIds, true)) {
             $this->notify($review, (int) $review['user_id'], $userId, 'review_comment', $commentId);
@@ -55,10 +55,10 @@ class CommentController
         Comment::update((int) $comment['id'], $body);
 
         $review = Review::find((int) $comment['review_id']);
-        $newMentions = array_diff(Mentions::usernames($body), Mentions::usernames($comment['body']));
+        $mentionedIds = Mention::syncComment((int) $comment['id'], $body)['added'];
 
         if ($review) {
-            $this->notifyMentions($review, (int) $comment['user_id'], (int) $comment['id'], $newMentions, []);
+            $this->notifyMentions($review, (int) $comment['user_id'], (int) $comment['id'], $mentionedIds, []);
         }
 
         $this->redirectToReview((int) $comment['review_id'], (int) $comment['id']);
@@ -71,11 +71,9 @@ class CommentController
         $this->redirectToReview((int) $comment['review_id']);
     }
 
-    private function notifyMentions(array $review, int $userId, int $commentId, array $usernames, array $notifiedIds): array
+    private function notifyMentions(array $review, int $userId, int $commentId, array $mentionedIds, array $notifiedIds): array
     {
-        foreach (User::findByUsernames(array_slice($usernames, 0, 10)) as $user) {
-            $mentionedId = (int) $user['id'];
-
+        foreach ($mentionedIds as $mentionedId) {
             if (!in_array($mentionedId, $notifiedIds, true)) {
                 $notifiedIds[] = $mentionedId;
                 $this->notify($review, $mentionedId, $userId, 'comment_mention', $commentId);

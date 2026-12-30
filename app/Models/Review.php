@@ -34,7 +34,7 @@ class Review
         );
         $stmt->execute([$id]);
 
-        return ReviewMention::attach($stmt->fetchAll())[0] ?? null;
+        return Mention::attachToReviews($stmt->fetchAll())[0] ?? null;
     }
 
     public static function findByUserAndGame(int $userId, int $gameId): ?array
@@ -49,7 +49,7 @@ class Review
         );
         $stmt->execute([$userId, $gameId]);
 
-        return ReviewMention::attach($stmt->fetchAll())[0] ?? null;
+        return Mention::attachToReviews($stmt->fetchAll())[0] ?? null;
     }
 
     public static function findByGame(int $gameId, int $viewerId): array
@@ -72,7 +72,7 @@ class Review
         );
         $stmt->execute([$gameId, $viewerId, $viewerId]);
 
-        return ReviewMention::attach($stmt->fetchAll());
+        return Mention::attachToReviews($stmt->fetchAll());
     }
 
     public static function recent(int $viewerId, int $limit): array
@@ -98,7 +98,7 @@ class Review
         $stmt->bindValue(3, $limit, PDO::PARAM_INT);
         $stmt->execute();
 
-        return ReviewMention::attach($stmt->fetchAll());
+        return Mention::attachToReviews($stmt->fetchAll());
     }
 
     public static function findByUser(int $userId, int $limit): array
@@ -118,7 +118,7 @@ class Review
         $stmt->bindValue(2, $limit, PDO::PARAM_INT);
         $stmt->execute();
 
-        return ReviewMention::attach($stmt->fetchAll());
+        return Mention::attachToReviews($stmt->fetchAll());
     }
 
     public static function save(int $userId, int $gameId, string $status, int $rating, ?string $body): void

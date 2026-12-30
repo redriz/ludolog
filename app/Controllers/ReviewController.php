@@ -3,15 +3,13 @@
 namespace App\Controllers;
 
 use App\Core\ErrorPage;
-use App\Core\Mentions;
 use App\Core\PreviousPage;
 use App\Models\Comment;
 use App\Models\Game;
 use App\Models\Like;
+use App\Models\Mention;
 use App\Models\Notification;
 use App\Models\Review;
-use App\Models\ReviewMention;
-use App\Models\User;
 
 class ReviewController
 {
@@ -76,7 +74,7 @@ class ReviewController
 
     private function updateMentions(int $reviewId, int $authorId, string $body): void
     {
-        $mentions = ReviewMention::sync($reviewId, $authorId, $body);
+        $mentions = Mention::syncReview($reviewId, $authorId, $body);
         $review = Review::find($reviewId);
 
         foreach ($mentions['added'] as $mentionedId) {
@@ -106,7 +104,6 @@ class ReviewController
         }
 
         $comments = Comment::findByReview((int) $review['id']);
-        $mentionedUsers = User::findByUsernames(Mentions::usernames(implode("\n", array_column($comments, 'body'))));
         $threads = [];
         $replies = [];
 
