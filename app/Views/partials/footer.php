@@ -6,5 +6,6 @@
     </footer>
 
     <?php require __DIR__ . '/search-modal.php'; ?>
+    <script src="/js/menu.js"></script>
 </body>
 </html>

@@ -28,12 +28,42 @@ $loggedIn = isset($_SESSION['user_id']);
             </a>
             <div class="flex items-center justify-end gap-2">
                 <?php if ($loggedIn): ?>
-                    <?php if (isset($_SESSION['username'])): ?>
-                        <a href="/users/<?= rawurlencode($_SESSION['username']) ?>" class="btn btn-ghost btn-sm">Perfil</a>
-                    <?php endif; ?>
-                    <form action="/logout" method="post">
+                    <?php $menuName = $_SESSION['username'] ?? 'Conta'; ?>
+                    <details id="user-menu" class="dropdown dropdown-end">
+                        <summary class="btn btn-ghost btn-sm h-10 px-2 gap-2" aria-label="Menu de <?= htmlspecialchars($menuName) ?>">
+                            <span class="avatar avatar-placeholder" aria-hidden="true">
+                                <span class="bg-base-300 size-8 rounded-full grid place-items-center">
+                                    <span class="text-sm"><?= htmlspecialchars(mb_strtoupper(mb_substr($menuName, 0, 1))) ?></span>
+                                </span>
+                            </span>
+                            <span class="max-sm:hidden max-w-32 truncate"><?= htmlspecialchars($menuName) ?></span>
+                        </summary>
+                        <ul class="menu dropdown-content z-20 mt-2 w-48 p-2 rounded-box bg-base-100 border border-base-300">
+                            <?php if (isset($_SESSION['username'])): ?>
+                                <li>
+                                    <a href="/users/<?= rawurlencode($_SESSION['username']) ?>">
+                                        <?php require dirname(__DIR__) . '/icons/user.svg'; ?>
+                                        Ver perfil
+                                    </a>
+                                </li>
+                            <?php endif; ?>
+                            <li>
+                                <a href="/settings">
+                                    <?php require dirname(__DIR__) . '/icons/settings.svg'; ?>
+                                    Definições
+                                </a>
+                            </li>
+                            <li>
+                                <button type="submit" form="logout-form"
+                                        class="hover:bg-[var(--color-error)]/15! hover:text-[var(--color-error)]! focus-visible:bg-[var(--color-error)]/15! focus-visible:text-[var(--color-error)]!">
+                                    <?php require dirname(__DIR__) . '/icons/log-out.svg'; ?>
+                                    Sair
+                                </button>
+                            </li>
+                        </ul>
+                    </details>
+                    <form id="logout-form" action="/logout" method="post" hidden>
                         <?= \App\Core\Csrf::field() ?>
-                        <button type="submit" class="btn btn-ghost btn-sm">Sair</button>
                     </form>
                 <?php else: ?>
                     <a href="/login" class="btn btn-ghost btn-sm">Entrar</a>
