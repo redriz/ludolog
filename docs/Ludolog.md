@@ -226,6 +226,8 @@ flowchart TD
 | POST | `/reviews/{id}/like` | LikeController@toggleReview | Sim |
 | GET | `/users/{username}` | ProfileController@show | Não |
 | GET, POST | `/settings` | ProfileController@edit | Sim |
+| GET | `/users/{username}/followers` | FollowController@userFollowers | Não |
+| GET | `/users/{username}/following` | FollowController@userFollowing | Não |
 | POST | `/users/{username}/follow` | FollowController@toggle | Sim |
 | POST | `/users/{username}/accept` | FollowController@accept | Sim |
 | POST | `/users/{username}/remove` | FollowController@remove | Sim |

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use PDO;
 
 class Follow
 {
@@ -45,7 +46,7 @@ class Follow
     public static function followers(int $userId, string $status): array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT users.id, users.username, users.avatar, follows.status
+            'SELECT users.id, users.username, users.avatar, users.is_private, follows.status
             FROM follows
             JOIN users ON users.id = follows.follower_id
             WHERE follows.followed_id = ? AND follows.status = ? AND users.deleted_at IS NULL
@@ -59,7 +60,7 @@ class Follow
     public static function following(int $userId): array
     {
         $stmt = Database::connection()->prepare(
-            "SELECT users.id, users.username, users.avatar, follows.status
+            "SELECT users.id, users.username, users.avatar, users.is_private, follows.status
             FROM follows
             JOIN users ON users.id = follows.followed_id
             WHERE follows.follower_id = ? AND users.deleted_at IS NULL
@@ -68,6 +69,14 @@ class Follow
         $stmt->execute([$userId]);
 
         return $stmt->fetchAll();
+    }
+
+    public static function statusesBy(int $followerId): array
+    {
+        $stmt = Database::connection()->prepare('SELECT followed_id, status FROM follows WHERE follower_id = ?');
+        $stmt->execute([$followerId]);
+
+        return $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
     }
 
     public static function countFollowing(int $userId): int

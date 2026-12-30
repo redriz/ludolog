@@ -96,6 +96,8 @@ $router->add('GET', '/reviews/{id}/likes', [LikeController::class, 'reviewUsers'
 $router->add('GET', '/comments/{id}/likes', [LikeController::class, 'commentUsers']);
 
 $router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
+$router->add('GET', '/users/{username}/followers', [FollowController::class, 'userFollowers']);
+$router->add('GET', '/users/{username}/following', [FollowController::class, 'userFollowing']);
 $router->add('POST', '/users/{username}/follow', [FollowController::class, 'toggle']);
 $router->add('POST', '/users/{username}/accept', [FollowController::class, 'accept']);
 $router->add('POST', '/users/{username}/remove', [FollowController::class, 'remove']);

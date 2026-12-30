@@ -15,6 +15,7 @@ class FollowController
     public function followers(): void
     {
         $userId = Auth::requireLogin('/followers');
+        $profile = null;
         $activeTab = 'followers';
         $people = Follow::followers($userId, 'accepted');
         $followerCount = count($people);
@@ -26,10 +27,47 @@ class FollowController
     public function following(): void
     {
         $userId = Auth::requireLogin('/following');
+        $profile = null;
         $activeTab = 'following';
         $people = Follow::following($userId);
         $followerCount = count(Follow::followers($userId, 'accepted'));
         $followingCount = Follow::countFollowing($userId);
+
+        require dirname(__DIR__) . '/Views/users/follows.php';
+    }
+
+    public function userFollowers(string $username): void
+    {
+        $this->showProfileList($username, 'followers');
+    }
+
+    public function userFollowing(string $username): void
+    {
+        $this->showProfileList($username, 'following');
+    }
+
+    private function showProfileList(string $username, string $activeTab): void
+    {
+        $profile = $this->findUser($username);
+        $profileId = (int) $profile['id'];
+        $viewerId = (int) ($_SESSION['user_id'] ?? 0);
+
+        if ($profileId === $viewerId) {
+            header('Location: /' . $activeTab);
+            exit;
+        }
+
+        if ($profile['is_private'] && Follow::status($viewerId, $profileId) !== 'accepted') {
+            header('Location: /users/' . rawurlencode($profile['username']));
+            exit;
+        }
+
+        $followers = Follow::followers($profileId, 'accepted');
+        $following = array_filter(Follow::following($profileId), fn(array $person): bool => $person['status'] === 'accepted');
+        $followerCount = count($followers);
+        $followingCount = count($following);
+        $people = $activeTab === 'followers' ? $followers : $following;
+        $viewerStatuses = Follow::statusesBy($viewerId);
 
         require dirname(__DIR__) . '/Views/users/follows.php';
     }

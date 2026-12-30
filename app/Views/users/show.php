@@ -29,21 +29,14 @@ if ($canView && $user['background_image_id'] !== null) {
                 <p class="text-sm text-base-content/70"><?= $user['is_private'] ? 'Perfil privado' : 'Perfil público' ?></p>
             <?php endif; ?>
             <?php if ($canView): ?>
+                <?php $listsPath = $isOwner ? '/' : '/users/' . rawurlencode($user['username']) . '/'; ?>
                 <p class="text-sm mt-1 max-sm:flex max-sm:flex-wrap max-sm:gap-x-3 max-sm:*:whitespace-nowrap">
-                    <?php if ($isOwner): ?>
-                        <a href="/followers" class="link link-hover"><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?></a>
-                        <?php if ($requestCount): ?>
-                            <span class="max-sm:hidden">·</span> <a href="/follow-requests" class="link link-hover"><?= $requestCount ?> <?= $requestCount === 1 ? 'pedido' : 'pedidos' ?></a>
-                        <?php endif; ?>
-                    <?php else: ?>
-                        <span><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?></span>
+                    <a href="<?= $listsPath ?>followers" class="link link-hover"><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?></a>
+                    <?php if ($requestCount): ?>
+                        <span class="max-sm:hidden">·</span> <a href="/follow-requests" class="link link-hover"><?= $requestCount ?> <?= $requestCount === 1 ? 'pedido' : 'pedidos' ?></a>
                     <?php endif; ?>
                     <span class="max-sm:hidden">·</span>
-                    <?php if ($isOwner): ?>
-                        <a href="/following" class="link link-hover">A seguir <?= $followingCount ?></a>
-                    <?php else: ?>
-                        <span>A seguir <?= $followingCount ?></span>
-                    <?php endif; ?>
+                    <a href="<?= $listsPath ?>following" class="link link-hover">A seguir <?= $followingCount ?></a>
                 </p>
             <?php endif; ?>
         </div>
