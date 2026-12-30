@@ -6,6 +6,7 @@ if ($canView && $user['background_image_id'] !== null) {
     $backgroundId = $user['background_image_id'];
     $backgroundClass = 'opacity-40';
     require dirname(__DIR__) . '/partials/page-background.php';
+    echo '<div class="fixed inset-y-0 left-1/2 -z-10 w-192 -translate-x-1/2 border-x border-white/15 bg-black/40 backdrop-blur-sm pointer-events-none max-md:hidden" aria-hidden="true"></div>';
 }
 ?>
 
