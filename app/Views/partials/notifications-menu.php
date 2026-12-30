@@ -1,6 +1,6 @@
 <?php $unreadCount = \App\Core\HeaderData::$unreadCount; ?>
 <details id="notifications-menu" class="dropdown dropdown-end">
-    <summary data-tip="Notificações" class="btn btn-ghost btn-sm btn-square size-10 tooltip tooltip-bottom inline-flex! relative"
+    <summary data-tip="Notificações" class="btn btn-ghost btn-sm btn-square size-10 tooltip tooltip-left inline-flex! relative"
              aria-label="Notificações<?= $unreadCount ? ' (' . $unreadCount . ' por ler)' : '' ?>">
         <?php require dirname(__DIR__) . '/icons/bell.svg'; ?>
         <?php if ($unreadCount): ?>

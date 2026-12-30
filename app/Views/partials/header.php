@@ -36,10 +36,9 @@ $loggedIn = isset($_SESSION['user_id']);
             <div class="flex items-center justify-end gap-2 sm:col-start-3 max-sm:hidden">
                 <?php if ($loggedIn): ?>
                     <?php $menuName = $_SESSION['username'] ?? 'Conta'; ?>
-                    <?php require __DIR__ . '/notifications-menu.php'; ?>
                     <details id="user-menu" class="dropdown dropdown-end">
                         <summary class="btn btn-ghost btn-sm h-10 px-2 gap-2" aria-label="Menu de <?= htmlspecialchars($menuName) ?>">
-                            <?= \App\Core\Avatar::html($menuName, \App\Core\HeaderData::$avatar, 'size-8 text-sm') ?>
+                            <?= \App\Core\Avatar::html($menuName, \App\Core\HeaderData::$avatar, 'size-7 text-sm') ?>
                             <span class="max-w-32 truncate"><?= htmlspecialchars($menuName) ?></span>
                         </summary>
                         <ul class="menu dropdown-content z-20 mt-2 w-48 p-2 rounded-box bg-base-100 border border-base-300">
@@ -66,6 +65,7 @@ $loggedIn = isset($_SESSION['user_id']);
                             </li>
                         </ul>
                     </details>
+                    <?php require __DIR__ . '/notifications-menu.php'; ?>
                     <form id="logout-form" action="/logout" method="post" hidden>
                         <?= \App\Core\Csrf::field() ?>
                     </form>
