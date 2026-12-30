@@ -61,7 +61,9 @@ flowchart LR
 | Resenhas de perfil privado | No feed e na página do jogo, só aparecem para os seguidores aceitos |
 | Seguir | Imediato em perfil público. Em perfil privado cria um pedido, que o dono aceita ou recusa |
 | Tornar o perfil público | Aceita todos os pedidos pendentes, depois de um aviso |
-| Notificações | Novo seguidor, pedido, pedido aceito, curtida e comentário na resenha. As próprias ações não notificam |
+| Respostas | Um nível só: responder a uma resposta fica na mesma conversa. Apagar o comentário original mantém as respostas |
+| Menções | `@usuário` vira link e notifica, se a pessoa puder ver a resenha |
+| Notificações | Novo seguidor, pedido, pedido aceito, curtida e comentário na resenha, resposta e menção. As próprias ações não notificam |
 | Comentários de perfil privado | Continuam visíveis nas resenhas de outros |
 | Comentários | O autor pode editar e apagar o próprio comentário |
 | Termos | Só cria conta quem aceitar os termos, e a data da aceitação fica guardada |
@@ -78,6 +80,7 @@ erDiagram
     users ||--o{ comments : faz
     reviews ||--o{ review_likes : recebe
     users ||--o{ review_likes : da
+    comments ||--o{ comments : responde
     comments ||--o{ comment_likes : recebe
     users ||--o{ comment_likes : da
     users ||--o{ follows : segue
@@ -122,6 +125,7 @@ erDiagram
         int id PK
         int review_id FK
         int user_id FK
+        int parent_id FK "opcional"
         text body
         datetime created_at
         datetime updated_at
@@ -198,6 +202,7 @@ flowchart TD
 | POST | `/users/{username}/accept` | FollowController@accept | Sim |
 | POST | `/users/{username}/remove` | FollowController@remove | Sim |
 | GET | `/followers` | FollowController@index | Sim |
+| GET | `/mentions` | MentionController@suggestions | Sim |
 | GET | `/notifications` | NotificationController@index | Sim |
 | POST | `/notifications/read` | NotificationController@markRead | Sim |
 

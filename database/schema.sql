@@ -42,11 +42,13 @@ CREATE TABLE comments (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     review_id INT UNSIGNED NOT NULL,
     user_id INT UNSIGNED NOT NULL,
+    parent_id INT UNSIGNED NULL,
     body TEXT NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (parent_id) REFERENCES comments(id) ON DELETE SET NULL
 );
 
 CREATE TABLE review_likes (
@@ -79,7 +81,7 @@ CREATE TABLE notifications (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     user_id INT UNSIGNED NOT NULL,
     actor_id INT UNSIGNED NOT NULL,
-    type ENUM('follow', 'follow_request', 'follow_accepted', 'review_like', 'review_comment') NOT NULL,
+    type ENUM('follow', 'follow_request', 'follow_accepted', 'review_like', 'review_comment', 'comment_reply', 'comment_mention') NOT NULL,
     review_id INT UNSIGNED NULL,
     comment_id INT UNSIGNED NULL,
     read_at DATETIME NULL,
