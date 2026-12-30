@@ -3,14 +3,17 @@
 use App\Controllers\AuthController;
 use App\Controllers\CommentController;
 use App\Controllers\FeedController;
+use App\Controllers\FollowController;
 use App\Controllers\GameController;
 use App\Controllers\LikeController;
+use App\Controllers\NotificationController;
 use App\Controllers\PageController;
 use App\Controllers\ProfileController;
 use App\Controllers\ReviewController;
 use App\Controllers\SearchController;
 use App\Core\Csrf;
 use App\Core\ErrorPage;
+use App\Core\HeaderData;
 use App\Core\Router;
 use App\Models\User;
 use Dotenv\Dotenv;
@@ -42,6 +45,7 @@ if (isset($_SESSION['user_id'])) {
 
     if ($currentUser) {
         $_SESSION['username'] = $currentUser['username'];
+        HeaderData::load((int) $currentUser['id']);
     } else {
         $_SESSION = [];
     }
@@ -79,6 +83,14 @@ $router->add('POST', '/reviews/{id}/like', [LikeController::class, 'toggleReview
 $router->add('POST', '/comments/{id}/like', [LikeController::class, 'toggleComment']);
 
 $router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
+$router->add('POST', '/users/{username}/follow', [FollowController::class, 'toggle']);
+$router->add('POST', '/users/{username}/accept', [FollowController::class, 'accept']);
+$router->add('POST', '/users/{username}/remove', [FollowController::class, 'remove']);
+$router->add('GET', '/followers', [FollowController::class, 'index']);
+
+$router->add('GET', '/notifications', [NotificationController::class, 'index']);
+$router->add('POST', '/notifications/read', [NotificationController::class, 'markRead']);
+
 $router->add('GET', '/settings', [ProfileController::class, 'showSettings']);
 $router->add('POST', '/settings', [ProfileController::class, 'updateSettings']);
 $router->add('POST', '/settings/password', [ProfileController::class, 'updatePassword']);
