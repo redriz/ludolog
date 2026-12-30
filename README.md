@@ -13,7 +13,7 @@ Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd. Projeto 
 - [x] Perfis públicos e privados
 - [x] Comentários
 - [x] Curtidas em resenhas e comentários
-- [ ] Upload de avatar (opcional)
+- [x] Upload de avatar (opcional)
 
 ## Tecnologias
 
