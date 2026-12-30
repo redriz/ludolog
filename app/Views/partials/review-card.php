@@ -12,7 +12,7 @@ $isLong = $showGame && (mb_strlen($item['body'] ?? '') > 500 || substr_count($it
                 </div>
             </div>
             <div class="flex-1 min-w-0">
-                <p class="font-semibold truncate"><?= htmlspecialchars($item['username']) ?></p>
+                <a href="/users/<?= rawurlencode($item['username']) ?>" class="block font-semibold truncate hover:underline"><?= htmlspecialchars($item['username']) ?></a>
                 <p class="text-sm text-base-content/70">
                     <?= htmlspecialchars($statusLabel) ?> · <?= date('d/m/Y', strtotime($item['created_at'])) ?>
                 </p>

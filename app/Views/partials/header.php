@@ -22,6 +22,9 @@ $loggedIn = isset($_SESSION['user_id']);
                 <span class="max-sm:sr-only">Pesquisar</span>
             </a>
             <?php if ($loggedIn): ?>
+                <?php if (isset($_SESSION['username'])): ?>
+                    <a href="/users/<?= rawurlencode($_SESSION['username']) ?>" class="btn btn-ghost btn-sm">Perfil</a>
+                <?php endif; ?>
                 <form action="/logout" method="post">
                     <?= \App\Core\Csrf::field() ?>
                     <button type="submit" class="btn btn-ghost btn-sm">Sair</button>

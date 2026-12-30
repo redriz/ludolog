@@ -70,6 +70,21 @@ class Review
         return $stmt->fetchAll();
     }
 
+    public static function findByUser(int $userId): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT reviews.*, users.username, games.igdb_id, games.title, games.cover_image_id
+            FROM reviews
+            JOIN users ON users.id = reviews.user_id
+            JOIN games ON games.id = reviews.game_id
+            WHERE reviews.user_id = ?
+            ORDER BY reviews.created_at DESC, reviews.id DESC'
+        );
+        $stmt->execute([$userId]);
+
+        return $stmt->fetchAll();
+    }
+
     public static function save(int $userId, int $gameId, string $status, int $rating, ?string $body): void
     {
         $stmt = Database::connection()->prepare(

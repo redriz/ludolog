@@ -77,6 +77,7 @@ class AuthController
         session_regenerate_id(true);
         unset($_SESSION['csrf_token']);
         $_SESSION['user_id'] = $user['id'];
+        $_SESSION['username'] = $user['username'];
         
         $destination = $_SESSION['return_to'] ?? '/';
         unset($_SESSION['return_to']);

@@ -3,6 +3,7 @@
 use App\Controllers\AuthController;
 use App\Controllers\FeedController;
 use App\Controllers\GameController;
+use App\Controllers\ProfileController;
 use App\Controllers\ReviewController;
 use App\Core\Csrf;
 use App\Core\Router;
@@ -35,5 +36,9 @@ $router->add('GET', '/games/search', [GameController::class, 'search']);
 $router->add('GET', '/games/{id}', [GameController::class, 'show']);
 $router->add('POST', '/games/{id}/review', [ReviewController::class, 'save']);
 $router->add('POST', '/reviews/{id}/delete', [ReviewController::class, 'delete']);
+
+$router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
+$router->add('GET', '/settings', [ProfileController::class, 'showSettings']);
+$router->add('POST', '/settings', [ProfileController::class, 'updateSettings']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

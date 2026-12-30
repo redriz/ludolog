@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Controllers;
+
+use App\Models\Review;
+use App\Models\User;
+
+class ProfileController
+{
+    public function show(string $username): void
+    {
+        unset($_SESSION['return_to']);
+
+        $user = User::findByUsername($username);
+
+        if (!$user) {
+            http_response_code(404);
+            echo 'Utilizador não encontrado';
+            return;
+        }
+
+        $isOwner = (int) $user['id'] === (int) ($_SESSION['user_id'] ?? 0);
+        $canView = $isOwner || !$user['is_private'];
+        $reviews = $canView ? Review::findByUser((int) $user['id']) : [];
+
+        require dirname(__DIR__) . '/Views/users/show.php';
+    }
+
+    public function showSettings(): void
+    {
+        $user = $this->currentUser();
+        $form = $user;
+        $success = $_SESSION['success'] ?? null;
+        unset($_SESSION['success']);
+
+        require dirname(__DIR__) . '/Views/users/settings.php';
+    }
+
+    public function updateSettings(): void
+    {
+        $user = $this->currentUser();
+        $userId = (int) $user['id'];
+        $username = trim($_POST['username'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $isPrivate = isset($_POST['is_private']);
+        $errors = [];
+
+        if (!preg_match('/^[a-zA-Z0-9_]{3,30}$/', $username)) {
+            $errors[] = 'O nome de utilizador deve ter de 3 a 30 letras sem acentos, números ou _.';
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = 'Introduza um e-mail válido.';
+        }
+
+        if (!$errors && User::exists($username, $email, $userId)) {
+            $errors[] = 'O nome de utilizador ou o e-mail já está registado.';
+        }
+
+        if ($errors) {
+            $form = ['username' => $username, 'email' => $email, 'is_private' => $isPrivate];
+            require dirname(__DIR__) . '/Views/users/settings.php';
+            return;
+        }
+
+        User::update($userId, $username, $email, $isPrivate);
+
+        $_SESSION['username'] = $username;
+        $_SESSION['success'] = 'Definições guardadas.';
+        header('Location: /settings');
+        exit;
+    }
+
+    private function currentUser(): array
+    {
+        $user = User::findById((int) ($_SESSION['user_id'] ?? 0));
+
+        if (!$user) {
+            $_SESSION = ['return_to' => '/settings'];
+            header('Location: /login');
+            exit;
+        }
+
+        return $user;
+    }
+}
