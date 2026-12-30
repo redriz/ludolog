@@ -15,9 +15,15 @@
             </div>
             <?php if ($isOwner): ?>
                 <div class="flex">
-                    <button type="button" class="btn btn-ghost btn-sm" data-open-review>Editar</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-open-review>
+                        <?php require dirname(__DIR__) . '/icons/pencil.svg'; ?>
+                        <span class="max-sm:sr-only">Editar</span>
+                    </button>
                     <button type="button" class="btn btn-ghost btn-sm text-error"
-                            onclick="this.nextElementSibling.showModal()">Apagar</button>
+                            onclick="this.nextElementSibling.showModal()">
+                        <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
+                        <span class="max-sm:sr-only">Apagar</span>
+                    </button>
                     <dialog class="modal" aria-label="Apagar resenha">
                         <div class="modal-box border border-base-300 max-w-md">
                             <h3 class="text-xl font-bold mb-2">Apagar a resenha?</h3>

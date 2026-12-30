@@ -100,3 +100,5 @@ O planejamento, os casos de uso, o diagrama do banco e as telas estão em [docs/
 ## Créditos
 
 Dados e capas dos jogos fornecidos por [IGDB](https://www.igdb.com).
+
+Ícones: [Lucide](https://lucide.dev) (licença em `app/Views/icons/LICENSE`).

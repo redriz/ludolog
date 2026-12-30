@@ -17,7 +17,10 @@ $loggedIn = isset($_SESSION['user_id']);
             <div class="flex-1">
                 <a href="/games/search" class="text-xl font-bold">Ludolog</a>
             </div>
-            <a href="/games/search" class="btn btn-ghost btn-sm">Pesquisar</a>
+            <a href="/games/search" class="btn btn-ghost btn-sm">
+                <?php require dirname(__DIR__) . '/icons/search.svg'; ?>
+                <span class="max-sm:sr-only">Pesquisar</span>
+            </a>
             <?php if ($loggedIn): ?>
                 <form action="/logout" method="post">
                     <?= \App\Core\Csrf::field() ?>

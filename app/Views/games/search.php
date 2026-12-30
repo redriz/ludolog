@@ -8,7 +8,10 @@ require dirname(__DIR__) . '/partials/header.php';
 <form action="/games/search" method="get" class="join w-full max-w-xl mb-8">
     <input name="q" type="search" class="input join-item flex-1" placeholder="Nome do jogo"
            aria-label="Nome do jogo" value="<?= htmlspecialchars($term) ?>">
-    <button type="submit" class="btn btn-accent join-item">Pesquisar</button>
+    <button type="submit" class="btn btn-accent join-item">
+        <?php require dirname(__DIR__) . '/icons/search.svg'; ?>
+        Pesquisar
+    </button>
 </form>
 
 <?php if ($term !== '' && !$games): ?>
