@@ -2,6 +2,7 @@ const searchModal = document.getElementById('search-modal');
 const searchInput = document.getElementById('search-input');
 const searchStatus = document.getElementById('search-status');
 const searchResults = document.getElementById('search-results');
+const pageSearch = document.querySelector('[data-page-search]');
 
 const groups = {
     games: { title: 'Jogos', button: 'Exibir apenas jogos' },
@@ -15,6 +16,12 @@ let searchData = null;
 let activeIndex = -1;
 
 function openSearch() {
+    if (pageSearch) {
+        pageSearch.focus();
+        pageSearch.select();
+        return;
+    }
+
     if (!searchModal.open) {
         searchModal.showModal();
     }

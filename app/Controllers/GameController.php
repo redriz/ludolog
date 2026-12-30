@@ -6,6 +6,7 @@ use App\Core\ErrorPage;
 use App\Models\Game;
 use App\Models\Like;
 use App\Models\Review;
+use App\Models\User;
 use App\Services\IgdbService;
 use RuntimeException;
 
@@ -16,17 +17,19 @@ class GameController
         // var_dump(IgdbService::search($_GET['q'] ?? 'zelda'));
         unset($_SESSION['return_to']);
 
-        $term = trim($_GET['q'] ?? '');
+        $term = mb_substr(trim($_GET['q'] ?? ''), 0, 100);
+        $filter = in_array($_GET['tipo'] ?? '', ['jogos', 'utilizadores'], true) ? $_GET['tipo'] : '';
+        $users = $term !== '' && $filter !== 'jogos' ? User::search($term) : [];
         $games = [];
         $apiError = false;
 
         try {
-            if ($term !== '') {
+            if ($term !== '' && $filter !== 'utilizadores') {
                 $games = IgdbService::search($term);
             }
         } catch (RuntimeException $e) {
             error_log($e->getMessage());
-            http_response_code(503);
+            http_response_code($users ? 200 : 503);
             $apiError = true;
         }
 

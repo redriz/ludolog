@@ -22,16 +22,18 @@ $loggedIn = isset($_SESSION['user_id']);
                     Ludolog
                 </a>
             </div>
-            <a href="/games/search" data-open-search aria-keyshortcuts="Control+K"
-               class="flex items-center gap-2 h-9 px-3 min-w-0 max-sm:flex-1 sm:w-full rounded-field bg-base-200 border border-base-300 text-sm hover:brightness-125">
-                <?php require dirname(__DIR__) . '/icons/search.svg'; ?>
-                <span class="flex-1 truncate text-base-content/70">Pesquisar jogos e utilizadores</span>
-                <span class="hidden md:pointer-fine:flex gap-1" aria-hidden="true">
-                    <kbd class="kbd kbd-xs">Ctrl</kbd>
-                    <kbd class="kbd kbd-xs">K</kbd>
-                </span>
-            </a>
-            <div class="flex items-center justify-end gap-2 max-sm:hidden">
+            <?php if (empty($hideSearchBar)): ?>
+                <a href="/games/search" data-open-search aria-keyshortcuts="Control+K"
+                   class="flex items-center gap-2 h-9 px-3 min-w-0 max-sm:flex-1 sm:w-full rounded-field bg-base-200 border border-base-300 text-sm hover:brightness-125">
+                    <?php require dirname(__DIR__) . '/icons/search.svg'; ?>
+                    <span class="flex-1 truncate text-base-content/70">Pesquisar jogos e utilizadores</span>
+                    <span class="hidden md:pointer-fine:flex gap-1" aria-hidden="true">
+                        <kbd class="kbd kbd-xs">Ctrl</kbd>
+                        <kbd class="kbd kbd-xs">K</kbd>
+                    </span>
+                </a>
+            <?php endif; ?>
+            <div class="flex items-center justify-end gap-2 sm:col-start-3 max-sm:hidden">
                 <?php if ($loggedIn): ?>
                     <?php $menuName = $_SESSION['username'] ?? 'Conta'; ?>
                     <?php require __DIR__ . '/notifications-menu.php'; ?>
