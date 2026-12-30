@@ -12,12 +12,26 @@ use App\Models\User;
 
 class FollowController
 {
-    public function index(): void
+    public function followers(): void
     {
         $userId = Auth::requireLogin('/followers');
-        $followers = Follow::followers($userId, 'accepted');
+        $activeTab = 'followers';
+        $people = Follow::followers($userId, 'accepted');
+        $followerCount = count($people);
+        $followingCount = Follow::countFollowing($userId);
 
-        require dirname(__DIR__) . '/Views/users/followers.php';
+        require dirname(__DIR__) . '/Views/users/follows.php';
+    }
+
+    public function following(): void
+    {
+        $userId = Auth::requireLogin('/following');
+        $activeTab = 'following';
+        $people = Follow::following($userId);
+        $followerCount = count(Follow::followers($userId, 'accepted'));
+        $followingCount = Follow::countFollowing($userId);
+
+        require dirname(__DIR__) . '/Views/users/follows.php';
     }
 
     public function requests(): void

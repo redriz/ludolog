@@ -45,13 +45,27 @@ class Follow
     public static function followers(int $userId, string $status): array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT users.id, users.username
+            'SELECT users.id, users.username, follows.status
             FROM follows
             JOIN users ON users.id = follows.follower_id
             WHERE follows.followed_id = ? AND follows.status = ? AND users.deleted_at IS NULL
             ORDER BY follows.created_at DESC, users.username'
         );
         $stmt->execute([$userId, $status]);
+
+        return $stmt->fetchAll();
+    }
+
+    public static function following(int $userId): array
+    {
+        $stmt = Database::connection()->prepare(
+            "SELECT users.id, users.username, follows.status
+            FROM follows
+            JOIN users ON users.id = follows.followed_id
+            WHERE follows.follower_id = ? AND users.deleted_at IS NULL
+            ORDER BY follows.status = 'pending', follows.created_at DESC, users.username"
+        );
+        $stmt->execute([$userId]);
 
         return $stmt->fetchAll();
     }

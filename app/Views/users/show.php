@@ -25,7 +25,12 @@ require dirname(__DIR__) . '/partials/header.php';
                     <?php else: ?>
                         <?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?>
                     <?php endif; ?>
-                    · A seguir <?= $followingCount ?>
+                    ·
+                    <?php if ($isOwner): ?>
+                        <a href="/following" class="link link-hover">A seguir <?= $followingCount ?></a>
+                    <?php else: ?>
+                        A seguir <?= $followingCount ?>
+                    <?php endif; ?>
                 </p>
             <?php endif; ?>
         </div>

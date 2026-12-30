@@ -89,7 +89,8 @@ $router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
 $router->add('POST', '/users/{username}/follow', [FollowController::class, 'toggle']);
 $router->add('POST', '/users/{username}/accept', [FollowController::class, 'accept']);
 $router->add('POST', '/users/{username}/remove', [FollowController::class, 'remove']);
-$router->add('GET', '/followers', [FollowController::class, 'index']);
+$router->add('GET', '/followers', [FollowController::class, 'followers']);
+$router->add('GET', '/following', [FollowController::class, 'following']);
 $router->add('GET', '/follow-requests', [FollowController::class, 'requests']);
 
 $router->add('GET', '/mentions', [MentionController::class, 'suggestions']);

@@ -201,7 +201,8 @@ flowchart TD
 | POST | `/users/{username}/follow` | FollowController@toggle | Sim |
 | POST | `/users/{username}/accept` | FollowController@accept | Sim |
 | POST | `/users/{username}/remove` | FollowController@remove | Sim |
-| GET | `/followers` | FollowController@index | Sim |
+| GET | `/followers` | FollowController@followers | Sim |
+| GET | `/following` | FollowController@following | Sim |
 | GET | `/follow-requests` | FollowController@requests | Sim |
 | GET | `/mentions` | MentionController@suggestions | Sim |
 | GET | `/notifications` | NotificationController@index | Sim |
