@@ -85,7 +85,7 @@ class Review
             JOIN users ON users.id = reviews.user_id
             JOIN games ON games.id = reviews.game_id
             WHERE reviews.body IS NOT NULL
-                AND (users.is_private = 0 OR EXISTS (
+                AND (users.is_private = 0 OR users.id = ? OR EXISTS (
                     SELECT 1 FROM follows
                     WHERE follows.follower_id = ? AND follows.followed_id = users.id AND follows.status = \'accepted\'
                 ))
@@ -94,7 +94,8 @@ class Review
             LIMIT ?'
         );
         $stmt->bindValue(1, $viewerId, PDO::PARAM_INT);
-        $stmt->bindValue(2, $limit, PDO::PARAM_INT);
+        $stmt->bindValue(2, $viewerId, PDO::PARAM_INT);
+        $stmt->bindValue(3, $limit, PDO::PARAM_INT);
         $stmt->execute();
 
         return $stmt->fetchAll();

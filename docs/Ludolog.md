@@ -58,7 +58,7 @@ flowchart LR
 | Nota | Guardada de 1 a 10 (1 = meia estrela, 10 = 5 estrelas), obrigatória |
 | Status | Quero jogar, jogando ou zerado |
 | Perfil privado | Só os seguidores aceitos veem. Os outros veem só username, foto e aviso |
-| Resenhas de perfil privado | No feed e na página do jogo, só aparecem para os seguidores aceitos |
+| Resenhas de perfil privado | No feed e na página do jogo, só aparecem para o próprio e para os seguidores aceitos |
 | Seguir | Imediato em perfil público. Em perfil privado cria um pedido, que o dono aceita ou recusa |
 | Tornar o perfil público | Aceita todos os pedidos pendentes, depois de um aviso |
 | Respostas | Um nível só: responder a uma resposta fica na mesma conversa. Apagar o comentário original mantém as respostas |
