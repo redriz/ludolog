@@ -20,6 +20,7 @@ $loggedIn = isset($_SESSION['user_id']);
             <a href="/games/search" class="btn btn-ghost btn-sm">Pesquisar</a>
             <?php if ($loggedIn): ?>
                 <form action="/logout" method="post">
+                    <?= \App\Core\Csrf::field() ?>
                     <button type="submit" class="btn btn-ghost btn-sm">Sair</button>
                 </form>
             <?php else: ?>

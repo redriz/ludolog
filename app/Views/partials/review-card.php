@@ -27,6 +27,7 @@
                                     <button type="submit" class="btn btn-ghost">Cancelar</button>
                                 </form>
                                 <form action="/reviews/<?= (int) $item['id'] ?>/delete" method="post">
+                                    <?= \App\Core\Csrf::field() ?>
                                     <button type="submit" class="btn btn-error">Apagar</button>
                                 </form>
                             </div>

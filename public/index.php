@@ -3,6 +3,7 @@
 use App\Controllers\AuthController;
 use App\Controllers\GameController;
 use App\Controllers\ReviewController;
+use App\Core\Csrf;
 use App\Core\Router;
 use Dotenv\Dotenv;
 
@@ -13,6 +14,12 @@ session_start();
 
 // $db = App\Core\Database::connection();
 // echo 'Conectado ao MySQL ' . $db->query('SELECT VERSION()')->fetchColumn();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Csrf::isValid()) {
+    http_response_code(403);
+    require dirname(__DIR__) . '/app/Views/errors/expired.php';
+    exit;
+}
 
 $router = new Router();
 $router->add('GET', '/register', [AuthController::class, 'showRegister']);

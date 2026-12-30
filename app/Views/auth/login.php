@@ -16,6 +16,7 @@ require dirname(__DIR__) . '/partials/header.php';
         <?php endif; ?>
 
         <form action="/login" method="post" class="flex flex-col gap-4">
+            <?= \App\Core\Csrf::field() ?>
             <div>
                 <label for="email" class="block mb-1">E-mail</label>
                 <input id="email" name="email" type="email" class="input w-full" required autocomplete="email"

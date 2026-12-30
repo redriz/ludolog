@@ -18,6 +18,7 @@ require dirname(__DIR__) . '/partials/header.php';
         <?php endif; ?>
 
         <form action="/register" method="post" class="flex flex-col gap-4">
+            <?= \App\Core\Csrf::field() ?>
             <div>
                 <label for="username" class="block mb-1">Nome de utilizador</label>
                 <input id="username" name="username" type="text" class="input w-full" required

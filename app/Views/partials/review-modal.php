@@ -17,6 +17,7 @@ $selectedRating = max(1, min(10, (int) $form['rating']));
         <?php endif; ?>
 
         <form action="/games/<?= (int) $game['igdb_id'] ?>/review" method="post" class="flex flex-col gap-4">
+            <?= \App\Core\Csrf::field() ?>
             <div>
                 <label for="status" class="block mb-1">Estado</label>
                 <select id="status" name="status" class="select w-full" required>

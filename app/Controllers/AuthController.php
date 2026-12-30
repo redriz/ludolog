@@ -75,6 +75,7 @@ class AuthController
 
 
         session_regenerate_id(true);
+        unset($_SESSION['csrf_token']);
         $_SESSION['user_id'] = $user['id'];
         
         $destination = $_SESSION['return_to'] ?? '/games/search';
