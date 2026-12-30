@@ -7,6 +7,7 @@ $loggedIn = isset($_SESSION['user_id']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title) ?> · Ludolog</title>
+    <link href="/img/favicon.svg" rel="icon" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
     <link href="/css/theme.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -16,7 +17,10 @@ $loggedIn = isset($_SESSION['user_id']);
             class="sticky top-0 z-30 bg-base-100 border-b border-base-300 transition-transform duration-150 max-sm:data-hidden:-translate-y-full max-sm:data-hidden:duration-300 motion-reduce:transition-none">
         <nav class="navbar max-w-6xl mx-auto px-4 gap-4 sm:gap-2 sm:grid sm:grid-cols-[1fr_minmax(0,24rem)_1fr]" aria-label="Menu principal">
             <div>
-                <a href="/" class="text-xl font-bold transition-colors hover:text-[var(--color-accent)]">Ludolog</a>
+                <a href="/" class="inline-flex items-center gap-2 text-xl font-bold transition-colors hover:text-[var(--color-accent)]">
+                    <?php require dirname(__DIR__) . '/icons/logo.svg'; ?>
+                    Ludolog
+                </a>
             </div>
             <a href="/games/search" data-open-search aria-keyshortcuts="Control+K"
                class="flex items-center gap-2 h-9 px-3 min-w-0 max-sm:flex-1 sm:w-full rounded-field bg-base-200 border border-base-300 text-sm hover:brightness-125">
