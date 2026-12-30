@@ -48,7 +48,7 @@ class FollowController
         $followerId = (int) $follower['id'];
 
         if (Follow::accept($followerId, $userId)) {
-            Notification::delete($userId, $followerId, 'follow_request');
+            Notification::acceptRequest($userId, $followerId);
             Notification::create($followerId, $userId, 'follow_accepted');
         }
 

@@ -37,6 +37,16 @@ class Notification
         $stmt->execute([$userId, $actorId, $type, $reviewId]);
     }
 
+    public static function acceptRequest(int $userId, int $actorId): void
+    {
+        $stmt = Database::connection()->prepare(
+            "UPDATE notifications
+            SET type = 'follow', read_at = COALESCE(read_at, NOW())
+            WHERE user_id = ? AND actor_id = ? AND type = 'follow_request'"
+        );
+        $stmt->execute([$userId, $actorId]);
+    }
+
     public static function latest(int $userId, int $limit): array
     {
         $stmt = Database::connection()->prepare(
