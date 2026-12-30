@@ -4,7 +4,7 @@
         <p id="avatar-error" role="alert" class="alert alert-error alert-soft mb-4" hidden></p>
 
         <div data-avatar-step="choose" class="flex flex-col items-center gap-4">
-            <?= \App\Core\Avatar::html($user['username'], $user['avatar'], 'size-32 text-5xl') ?>
+            <?= \App\Core\Avatar::html($user['username'], $user['avatar'], 'size-32 text-5xl outline-3! outline-offset-2!') ?>
             <p class="text-sm text-center text-base-content/70">JPG, PNG ou WebP, até 8 MB.</p>
             <div class="flex flex-col gap-2 w-full">
                 <button type="button" class="btn btn-accent" data-avatar-choose><?= $user['avatar'] === null ? 'Escolher foto' : 'Escolher outra foto' ?></button>
