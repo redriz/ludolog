@@ -99,7 +99,7 @@ require dirname(__DIR__) . '/partials/header.php';
 <dialog id="delete-account" class="modal" aria-labelledby="delete-account-title">
     <div class="modal-box border border-base-300 max-w-md">
         <h2 id="delete-account-title" class="text-xl font-bold mb-2">Eliminar a sua conta?</h2>
-        <p class="mb-4">Não poderá voltar a entrar nem recuperar a conta. Os comentários que escreveu continuam visíveis, sem o seu nome.</p>
+        <p class="mb-4">Não poderá voltar a entrar nem recuperar a conta. Os comentários que escreveu continuam visíveis, sem o seu nome. Os registos ficam guardados, inativos; para os apagar de vez, veja os <a href="/terms" class="link" target="_blank">termos</a>.</p>
 
         <?php if (!empty($deleteError)): ?>
             <div role="alert" class="alert alert-error alert-soft mb-4"><?= htmlspecialchars($deleteError) ?></div>

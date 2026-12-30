@@ -5,6 +5,7 @@ use App\Controllers\CommentController;
 use App\Controllers\FeedController;
 use App\Controllers\GameController;
 use App\Controllers\LikeController;
+use App\Controllers\PageController;
 use App\Controllers\ProfileController;
 use App\Controllers\ReviewController;
 use App\Controllers\SearchController;
@@ -54,6 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Csrf::isValid()) {
 
 $router = new Router();
 $router->add('GET', '/', [FeedController::class, 'index']);
+
+$router->add('GET', '/terms', [PageController::class, 'terms']);
 
 $router->add('GET', '/register', [AuthController::class, 'showRegister']);
 $router->add('POST', '/register', [AuthController::class, 'register']);

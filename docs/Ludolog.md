@@ -57,6 +57,7 @@ flowchart LR
 | Resenhas de perfil privado | Não aparecem no feed nem na página do jogo |
 | Comentários de perfil privado | Continuam visíveis nas resenhas de outros |
 | Comentários | O autor pode editar e apagar o próprio comentário |
+| Termos | Só cria conta quem aceitar os termos, e a data da aceitação fica guardada |
 | Conta eliminada | Fica inativa no banco, com o e-mail trocado por `deleted-<id>@ludo.log`. As resenhas deixam de aparecer e os comentários ficam sem o nome |
 | Permissões | Cada um só edita ou apaga o que é seu |
 
@@ -80,6 +81,7 @@ erDiagram
         varchar password_hash
         varchar avatar "opcional"
         boolean is_private
+        datetime terms_accepted_at "data da aceitação"
         datetime created_at
         datetime deleted_at "opcional"
     }

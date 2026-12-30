@@ -5,6 +5,7 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     avatar VARCHAR(255) NULL,
     is_private BOOLEAN NOT NULL DEFAULT FALSE,
+    terms_accepted_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     deleted_at DATETIME NULL
 );

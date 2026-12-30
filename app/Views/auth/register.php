@@ -42,6 +42,14 @@ require dirname(__DIR__) . '/partials/header.php';
                 <input id="password_confirm" name="password_confirm" type="password" class="input w-full" required
                        minlength="8" maxlength="16" autocomplete="new-password">
             </div>
+            <div class="flex items-start gap-3">
+                <input id="accept_terms" name="accept_terms" type="checkbox" value="1" class="checkbox checkbox-accent checkbox-sm mt-0.5"
+                       required <?= !empty($acceptedTerms) ? 'checked' : '' ?>>
+                <p>
+                    <label for="accept_terms" class="cursor-pointer">Li e aceito os Termos e Condições e tomei conhecimento da Política de Privacidade.</label>
+                    <a href="/terms" class="link" data-open-terms>Ler os termos</a>
+                </p>
+            </div>
             <button type="submit" class="btn btn-accent w-full">Criar conta</button>
         </form>
 
@@ -49,4 +57,7 @@ require dirname(__DIR__) . '/partials/header.php';
     </div>
 </div>
 
-<?php require dirname(__DIR__) . '/partials/footer.php'; ?>
+<?php
+require dirname(__DIR__) . '/partials/terms-modal.php';
+require dirname(__DIR__) . '/partials/footer.php';
+?>

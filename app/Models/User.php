@@ -19,7 +19,7 @@ class User
     public static function create(string $username, string $email, string $password): void
     {
         $stmt = Database::connection()->prepare(
-            'INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)'
+            'INSERT INTO users (username, email, password_hash, terms_accepted_at) VALUES (?, ?, ?, NOW())'
         );
         $stmt->execute([$username, $email, password_hash($password, PASSWORD_DEFAULT)]);
     }

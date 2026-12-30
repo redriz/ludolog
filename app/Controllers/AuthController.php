@@ -21,6 +21,7 @@ class AuthController
         $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
         $confirm = $_POST['password_confirm'] ?? '';
+        $acceptedTerms = ($_POST['accept_terms'] ?? '') === '1';
 
         $errors = [];
 
@@ -38,6 +39,10 @@ class AuthController
 
         if ($password !== $confirm) {
             $errors[] = 'As palavras-passe devem coincidir.';
+        }
+
+        if (!$acceptedTerms) {
+            $errors[] = 'Para criar conta tem de aceitar os termos e condições.';
         }
 
         if (!$errors && User::exists($username, $email)) {
