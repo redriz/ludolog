@@ -63,11 +63,11 @@ require dirname(__DIR__) . '/partials/header.php';
             </ol>
         <?php endif; ?>
     </div>
+
+    <?php require dirname(__DIR__) . '/partials/back-to-top.php'; ?>
 </div>
 
 <?php
-require dirname(__DIR__) . '/partials/back-to-top.php';
-
 if ($loggedIn) {
     require dirname(__DIR__) . '/partials/review-modal.php';
 }
