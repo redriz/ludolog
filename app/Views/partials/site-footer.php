@@ -22,7 +22,7 @@ $footerLinks = [
 ];
 ?>
 <footer class="bg-base-100 border-t border-base-300 text-sm">
-    <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-2 gap-8 sm:grid-cols-[1fr_auto_auto_auto] sm:gap-12 lg:gap-20">
+    <div class="max-w-6xl mx-auto px-4 max-sm:px-8 py-10 grid grid-cols-2 gap-8 sm:grid-cols-[1fr_auto_auto_auto] sm:gap-12 lg:gap-20">
         <div class="max-sm:col-span-2">
             <a href="/" class="inline-flex items-center gap-3 text-3xl font-bold transition-colors hover:text-[var(--color-accent)] [&>svg]:h-14">
                 <?php require dirname(__DIR__) . '/icons/logo.svg'; ?>
@@ -35,14 +35,14 @@ $footerLinks = [
                 <h2 class="font-bold mb-3"><?= $heading ?></h2>
                 <ul class="flex flex-col gap-2">
                     <?php foreach ($links as $path => $label): ?>
-                        <li><a href="<?= $path ?>" class="text-base-content/70 transition-colors hover:text-[var(--color-accent)]"><?= $label ?></a></li>
+                        <li><a href="<?= $path ?>" class="whitespace-nowrap text-base-content/70 transition-colors hover:text-[var(--color-accent)]"><?= $label ?></a></li>
                     <?php endforeach; ?>
                 </ul>
             </nav>
         <?php endforeach; ?>
     </div>
     <div class="border-t border-base-300">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-base-content/70">
+        <div class="max-w-6xl mx-auto px-4 max-sm:px-8 py-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-base-content/70">
             <p>Dados e capas dos jogos fornecidos por <a href="https://www.igdb.com" class="link" target="_blank" rel="noopener">IGDB</a>.</p>
             <p class="flex items-center gap-1.5">
                 Criado por
