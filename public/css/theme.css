@@ -33,3 +33,7 @@
     --depth: 0;
     --noise: 1;
 }
+
+html {
+    font-family: "Oxanium Variable", system-ui, sans-serif;
+}
