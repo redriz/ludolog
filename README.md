@@ -2,17 +2,17 @@
 
 Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd. Projeto final de curso.
 
-> Em desenvolvimento. Marque cada funcionalidade quando estiver pronta e testada.
+> Em desenvolvimento.
 
 ## Funcionalidades
 
-- [ ] Cadastro, login e logout
-- [ ] Busca e páginas de jogos (API IGDB)
-- [ ] Estante com status, nota e resenha
-- [ ] Feed de resenhas recentes
-- [ ] Perfis públicos e privados
-- [ ] Comentários
-- [ ] Curtidas em resenhas e comentários
+- [x] Cadastro, login e logout
+- [x] Busca e páginas de jogos (API IGDB)
+- [x] Estante com status, nota e resenha
+- [x] Feed de resenhas recentes
+- [x] Perfis públicos e privados
+- [x] Comentários
+- [x] Curtidas em resenhas e comentários
 - [ ] Upload de avatar (opcional)
 
 ## Tecnologias
