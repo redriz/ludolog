@@ -50,4 +50,41 @@ require dirname(__DIR__) . '/partials/header.php';
     </div>
 </div>
 
+<div id="password" class="card bg-base-100 border border-base-300 max-w-md mx-auto mt-6">
+    <div class="card-body">
+        <h2 class="text-xl font-bold mb-2">Mudar palavra-passe</h2>
+
+        <?php if (!empty($passwordErrors)): ?>
+            <div role="alert" class="alert alert-error alert-soft">
+                <ul class="flex flex-col gap-1">
+                    <?php foreach ($passwordErrors as $error): ?>
+                        <li><?= htmlspecialchars($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+
+        <form action="/settings/password#password" method="post" class="flex flex-col gap-4">
+            <?= \App\Core\Csrf::field() ?>
+            <div>
+                <label for="current_password" class="block mb-1">Palavra-passe atual</label>
+                <input id="current_password" name="current_password" type="password" class="input w-full" required
+                       autocomplete="current-password">
+            </div>
+            <div>
+                <label for="new_password" class="block mb-1">Nova palavra-passe</label>
+                <input id="new_password" name="password" type="password" class="input w-full" required
+                       minlength="8" maxlength="16" autocomplete="new-password" aria-describedby="new-password-help">
+                <p id="new-password-help" class="text-sm text-base-content/70 mt-1">8 a 16 caracteres, com maiúsculas, minúsculas e um caráter especial.</p>
+            </div>
+            <div>
+                <label for="password_confirm" class="block mb-1">Confirmar nova palavra-passe</label>
+                <input id="password_confirm" name="password_confirm" type="password" class="input w-full" required
+                       minlength="8" maxlength="16" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn btn-accent w-full">Mudar palavra-passe</button>
+        </form>
+    </div>
+</div>
+
 <?php require dirname(__DIR__) . '/partials/footer.php'; ?>

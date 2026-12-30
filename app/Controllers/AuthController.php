@@ -32,7 +32,7 @@ class AuthController
             $errors[] = 'Introduza um e-mail válido.';
         }
 
-        if (preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).{8,16}$/u', $password) !== 1) {
+        if (!User::isValidPassword($password)) {
             $errors[] = 'A palavra-passe precisa ter entre 8 e 16 caracteres, letras maiúsculas, minúsculas e um caráter especial.';
         }
 

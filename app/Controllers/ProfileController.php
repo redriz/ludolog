@@ -73,6 +73,44 @@ class ProfileController
         exit;
     }
 
+    public function updatePassword(): void
+    {
+        $user = $this->currentUser();
+        $current = $_POST['current_password'] ?? '';
+        $password = $_POST['password'] ?? '';
+        $confirm = $_POST['password_confirm'] ?? '';
+        $passwordErrors = [];
+
+        if (!password_verify($current, $user['password_hash'])) {
+            $passwordErrors[] = 'A palavra-passe atual está incorreta.';
+        }
+
+        if (!User::isValidPassword($password)) {
+            $passwordErrors[] = 'A nova palavra-passe precisa de ter entre 8 e 16 caracteres, com maiúsculas, minúsculas e um caráter especial.';
+        }
+
+        if ($password !== $confirm) {
+            $passwordErrors[] = 'As palavras-passe novas devem coincidir.';
+        }
+
+        if (!$passwordErrors && $password === $current) {
+            $passwordErrors[] = 'A nova palavra-passe deve ser diferente da atual.';
+        }
+
+        if ($passwordErrors) {
+            $form = $user;
+            require dirname(__DIR__) . '/Views/users/settings.php';
+            return;
+        }
+
+        User::updatePassword((int) $user['id'], $password);
+        session_regenerate_id(true);
+
+        $_SESSION['success'] = 'Palavra-passe alterada.';
+        header('Location: /settings');
+        exit;
+    }
+
     private function currentUser(): array
     {
         $user = User::findById((int) ($_SESSION['user_id'] ?? 0));

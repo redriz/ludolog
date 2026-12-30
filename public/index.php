@@ -66,5 +66,6 @@ $router->add('POST', '/comments/{id}/like', [LikeController::class, 'toggleComme
 $router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
 $router->add('GET', '/settings', [ProfileController::class, 'showSettings']);
 $router->add('POST', '/settings', [ProfileController::class, 'updateSettings']);
+$router->add('POST', '/settings/password', [ProfileController::class, 'updatePassword']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);

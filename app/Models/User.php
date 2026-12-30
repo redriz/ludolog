@@ -24,6 +24,17 @@ class User
         $stmt->execute([$username, $email, password_hash($password, PASSWORD_DEFAULT)]);
     }
 
+    public static function isValidPassword(string $password): bool
+    {
+        return preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9\s]).{8,16}$/u', $password) === 1;
+    }
+
+    public static function updatePassword(int $id, string $password): void
+    {
+        $stmt = Database::connection()->prepare('UPDATE users SET password_hash = ? WHERE id = ?');
+        $stmt->execute([password_hash($password, PASSWORD_DEFAULT), $id]);
+    }
+
     public static function update(int $id, string $username, string $email, bool $isPrivate): void
     {
         $stmt = Database::connection()->prepare(
