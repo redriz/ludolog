@@ -1,5 +1,5 @@
 <dialog id="search-modal" class="modal bg-black/70" aria-label="Pesquisar jogos">
-    <div class="modal-box border border-base-300 p-0 w-11/12 max-w-xl self-start mt-20 flex flex-col max-h-[80vh] overflow-hidden">
+    <div class="modal-box border border-base-300 p-0 w-11/12 max-w-xl self-start mt-20 flex flex-col max-h-[80vh] overflow-hidden max-sm:w-full max-sm:max-w-none max-sm:h-dvh max-sm:max-h-none max-sm:mt-0 max-sm:rounded-none max-sm:border-0">
         <div class="flex items-center gap-3 px-4 border-b border-base-300">
             <?php require dirname(__DIR__) . '/icons/search.svg'; ?>
             <input id="search-input" type="text" maxlength="100" autocomplete="off" spellcheck="false"
