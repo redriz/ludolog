@@ -32,7 +32,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
                     </summary>
                     <ul class="menu dropdown-content z-20 mt-2 w-40 p-2 rounded-box bg-base-100 border border-base-300">
                         <li>
-                            <button type="button" data-open-review
+                            <button type="button" class="cursor-pointer" data-open-review
                                     data-action="/games/<?= (int) ($item['igdb_id'] ?? $game['igdb_id']) ?>/review" data-title="Editar resenha"
                                     data-game="<?= htmlspecialchars($item['title'] ?? $game['title']) ?>" data-status="<?= $item['status'] ?>"
                                     data-rating="<?= (int) $item['rating'] ?>" data-body="<?= htmlspecialchars($item['body'] ?? '') ?>">
@@ -42,7 +42,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
                         </li>
                         <li>
                             <button type="button" onclick="document.getElementById('delete-review-<?= (int) $item['id'] ?>').showModal()"
-                                    class="hover:bg-[var(--color-error)]/15! hover:text-[var(--color-error)]! focus-visible:bg-[var(--color-error)]/15! focus-visible:text-[var(--color-error)]!">
+                                    class="cursor-pointer hover:bg-[var(--color-error)]/15! hover:text-[var(--color-error)]! focus-visible:bg-[var(--color-error)]/15! focus-visible:text-[var(--color-error)]!">
                                 <?php require dirname(__DIR__) . '/icons/trash-2.svg'; ?>
                                 Apagar
                             </button>
@@ -53,15 +53,18 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
         </div>
     </header>
 
-    <div class="flex items-start gap-4 sm:gap-5 px-4 sm:px-6 py-4">
-        <?php if ($showGame): ?>
-            <a href="/games/<?= (int) $item['igdb_id'] ?>" class="shrink-0 hover:opacity-80" tabindex="-1" aria-hidden="true">
-                <img class="w-20 sm:w-28 aspect-[3/4] object-cover rounded-box" alt=""
-                     src="<?= htmlspecialchars(\App\Models\Game::coverUrl($item['cover_image_id'])) ?>">
-            </a>
+    <div class="relative flex items-start gap-4 sm:gap-5 px-4 sm:px-6 py-4 <?= $isFullPage ? '' : 'transition-colors hover:bg-[var(--color-base-200)]' ?>">
+        <?php if (!$isFullPage): ?>
+            <a href="/reviews/<?= (int) $item['id'] ?>" class="absolute inset-0"
+               aria-label="Abrir a resenha de <?= htmlspecialchars($item['username']) ?>"></a>
         <?php endif; ?>
 
-        <div class="flex-1 min-w-0">
+        <?php if ($showGame): ?>
+            <img class="w-20 sm:w-28 shrink-0 aspect-[3/4] object-cover rounded-box pointer-events-none" alt=""
+                 src="<?= htmlspecialchars(\App\Models\Game::coverUrl($item['cover_image_id'])) ?>">
+        <?php endif; ?>
+
+        <div class="flex-1 min-w-0 <?= $isFullPage ? '' : 'pointer-events-none' ?>">
             <div class="rating rating-half" role="img"
                  aria-label="Nota: <?= str_replace('.', ',', (string) ($item['rating'] / 2)) ?> de 5 estrelas">
                 <?php for ($i = 1; $i <= 10; $i++): ?>
@@ -75,7 +78,8 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
             <?php endif; ?>
 
             <?php if ($isLong): ?>
-                <a href="/games/<?= (int) $item['igdb_id'] ?>#review-<?= (int) $item['id'] ?>" class="link inline-block mt-2">Ler tudo</a>
+                <a href="<?= $loggedIn ? '/reviews/' . (int) $item['id'] : '/games/' . (int) $item['igdb_id'] . '#review-' . (int) $item['id'] ?>"
+                   class="link relative pointer-events-auto inline-block mt-2">Ler tudo</a>
             <?php endif; ?>
         </div>
     </div>
