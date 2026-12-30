@@ -8,5 +8,6 @@
 
     <?php require __DIR__ . '/search-modal.php'; ?>
     <script src="/js/menu.js"></script>
+    <script src="/js/header.js"></script>
 </body>
 </html>
