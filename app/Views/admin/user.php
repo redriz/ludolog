@@ -139,7 +139,7 @@ require dirname(__DIR__) . '/partials/header.php';
                                 <a href="/games/<?= (int) $review['igdb_id'] ?>" class="hover:underline"><?= htmlspecialchars($review['title']) ?></a>
                                 <span class="font-normal text-sm text-base-content/70">· <?= str_replace('.', ',', (string) ($review['rating'] / 2)) ?> em 5 · <?= date('d/m/Y', strtotime($review['created_at'])) ?></span>
                             </p>
-                            <p class="whitespace-pre-line break-words"><?= htmlspecialchars($review['body'] ?? 'Sem texto.') ?></p>
+                            <p class="whitespace-pre-line break-words <?= $review['body'] === null ? 'text-base-content/70' : '' ?>"><?= htmlspecialchars($review['body'] ?? 'Sem texto.') ?></p>
                         </div>
                         <button type="button" class="btn btn-ghost btn-sm text-error" onclick="document.getElementById('<?= $dialogId ?>').showModal()"
                                 aria-label="Apagar a resenha de <?= htmlspecialchars($review['title']) ?>">Apagar</button>
