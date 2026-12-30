@@ -15,17 +15,53 @@ require dirname(__DIR__) . '/partials/header.php';
             <?php if ($isOwner): ?>
                 <p class="text-sm text-base-content/70"><?= $user['is_private'] ? 'Perfil privado' : 'Perfil público' ?></p>
             <?php endif; ?>
+            <?php if ($canView): ?>
+                <p class="text-sm mt-1">
+                    <?php if ($isOwner): ?>
+                        <a href="/followers" class="link link-hover"><?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?><?= $requestCount ? ' (' . $requestCount . ' por aceitar)' : '' ?></a>
+                    <?php else: ?>
+                        <?= $followerCount ?> <?= $followerCount === 1 ? 'seguidor' : 'seguidores' ?>
+                    <?php endif; ?>
+                    · A seguir <?= $followingCount ?>
+                </p>
+            <?php endif; ?>
         </div>
         <?php if ($isOwner): ?>
             <a href="/settings" class="btn btn-sm">Definições</a>
+        <?php else: ?>
+            <form action="/users/<?= rawurlencode($user['username']) ?>/follow" method="post">
+                <?= \App\Core\Csrf::field() ?>
+                <?php if ($followStatus === 'accepted'): ?>
+                    <button type="submit" class="btn btn-sm">Deixar de seguir</button>
+                <?php elseif ($followStatus === 'pending'): ?>
+                    <button type="submit" class="btn btn-sm">Cancelar pedido</button>
+                <?php else: ?>
+                    <button type="submit" class="btn btn-accent btn-sm"><?= $user['is_private'] ? 'Pedir para seguir' : 'Seguir' ?></button>
+                <?php endif; ?>
+            </form>
         <?php endif; ?>
     </div>
+
+    <?php if ($hasRequested): ?>
+        <div class="card bg-base-100 border border-base-300 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
+                <p><?= htmlspecialchars($user['username']) ?> pediu para seguir o seu perfil.</p>
+                <?php
+                $requester = $user['username'];
+                require dirname(__DIR__) . '/partials/follow-request-actions.php';
+                ?>
+            </div>
+        </div>
+    <?php endif; ?>
 
     <?php if (!$canView): ?>
         <div class="card bg-base-100 border border-base-300">
             <div class="card-body">
                 <h2 class="text-lg font-bold">Este perfil é privado</h2>
-                <p>As resenhas de <?= htmlspecialchars($user['username']) ?> não estão visíveis para outras pessoas.</p>
+                <p>As resenhas de <?= htmlspecialchars($user['username']) ?> só estão visíveis para quem <?= htmlspecialchars($user['username']) ?> aceitar como seguidor.</p>
+                <?php if ($followStatus === 'pending'): ?>
+                    <p class="text-base-content/70">O seu pedido foi enviado e aguarda resposta.</p>
+                <?php endif; ?>
             </div>
         </div>
     <?php else: ?>
@@ -45,7 +81,10 @@ require dirname(__DIR__) . '/partials/header.php';
             ?>
         </div>
 
-        <?php require dirname(__DIR__) . '/partials/show-more.php'; ?>
+        <?php
+        $lastId = $reviews ? 'review-' . (int) end($reviews)['id'] : '';
+        require dirname(__DIR__) . '/partials/show-more.php';
+        ?>
     <?php endif; ?>
 </div>
 

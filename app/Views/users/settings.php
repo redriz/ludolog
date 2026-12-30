@@ -21,7 +21,7 @@ require dirname(__DIR__) . '/partials/header.php';
             </div>
         <?php endif; ?>
 
-        <form action="/settings" method="post" class="flex flex-col gap-4">
+        <form id="settings-form" action="/settings" method="post" class="flex flex-col gap-4">
             <?= \App\Core\Csrf::field() ?>
             <div>
                 <label for="username" class="block mb-1">Nome de utilizador</label>
@@ -41,7 +41,7 @@ require dirname(__DIR__) . '/partials/header.php';
                            aria-describedby="private-help" <?= $form['is_private'] ? 'checked' : '' ?>>
                     Perfil privado
                 </label>
-                <p id="private-help" class="text-sm text-base-content/70 mt-1">Os outros veem só o seu nome e a sua foto. As suas resenhas deixam de aparecer no início e nas páginas dos jogos.</p>
+                <p id="private-help" class="text-sm text-base-content/70 mt-1">Só quem aceitar como seguidor vê as suas resenhas. Os outros veem só o seu nome e a sua foto.</p>
             </div>
             <button type="submit" class="btn btn-accent w-full">Guardar</button>
         </form>
@@ -117,6 +117,29 @@ require dirname(__DIR__) . '/partials/header.php';
         </form>
     </div>
 </dialog>
+
+<?php if (!empty($requestCount)): ?>
+    <dialog id="accept-requests" class="modal" aria-labelledby="accept-requests-title">
+        <div class="modal-box border border-base-300 max-w-md">
+            <h2 id="accept-requests-title" class="text-xl font-bold mb-2">Tornar o perfil público?</h2>
+            <p>
+                <?php if ($requestCount === 1): ?>
+                    Tem 1 pedido para seguir por responder, que será aceite automaticamente.
+                <?php else: ?>
+                    Tem <?= $requestCount ?> pedidos para seguir por responder, que serão todos aceites automaticamente.
+                <?php endif; ?>
+                As suas resenhas passam a ser visíveis para toda a gente.
+            </p>
+            <div class="modal-action">
+                <button type="button" class="btn btn-ghost" onclick="this.closest('dialog').close()">Cancelar</button>
+                <button type="submit" form="settings-form" name="accept_requests" value="1" class="btn btn-accent">Aceitar e tornar público</button>
+            </div>
+        </div>
+    </dialog>
+    <script>
+        document.getElementById('accept-requests').showModal();
+    </script>
+<?php endif; ?>
 
 <?php if (!empty($deleteError)): ?>
     <script>
