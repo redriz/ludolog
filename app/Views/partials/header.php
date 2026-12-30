@@ -7,7 +7,7 @@ $loggedIn = isset($_SESSION['user_id']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title) ?> · Ludolog</title>
-    <link href="/img/favicon.svg?v=2" rel="icon" type="image/svg+xml">
+    <link href="/img/favicon.svg?v=3" rel="icon" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
     <link href="/css/theme.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
