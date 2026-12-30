@@ -6,17 +6,43 @@ use App\Core\Database;
 
 class Review
 {
+    public const STATUSES = [
+        'want' => 'Quero jogar',
+        'playing' => 'A jogar',
+        'finished' => 'Terminado',
+    ];
+
     public static function findByUserAndGame(int $userId, int $gameId): ?array
     {
         $stmt = Database::connection()->prepare(
-            'SELECT * FROM reviews WHERE user_id = ? AND game_id = ?'
+            'SELECT reviews.*, users.username
+            FROM reviews
+            JOIN users ON users.id = reviews.user_id
+            WHERE reviews.user_id = ? AND reviews.game_id = ?'
         );
         $stmt->execute([$userId, $gameId]);
 
         return $stmt->fetch() ?: null;
     }
 
-    public static function save(int $userId, int $gameId, string $status, ?int $rating, ?string $body): void
+    public static function findByGame(int $gameId, int $exceptUserId): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT reviews.*, users.username
+            FROM reviews
+            JOIN users ON users.id = reviews.user_id
+            WHERE reviews.game_id = ?
+                AND reviews.user_id <> ?
+                AND reviews.body IS NOT NULL
+                AND users.is_private = 0
+            ORDER BY reviews.created_at DESC, reviews.id DESC'
+        );
+        $stmt->execute([$gameId, $exceptUserId]);
+
+        return $stmt->fetchAll();
+    }
+
+    public static function save(int $userId, int $gameId, string $status, int $rating, ?string $body): void
     {
         $stmt = Database::connection()->prepare(
             'INSERT INTO reviews (user_id, game_id, status, rating, body)

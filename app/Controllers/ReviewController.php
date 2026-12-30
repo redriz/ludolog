@@ -7,8 +7,6 @@ use App\Models\Review;
 
 class ReviewController
 {
-    private const STATUSES = ['want', 'playing', 'finished'];
-
     public function save(string $igdbId): void
     {
         if (!isset($_SESSION['user_id'])) {
@@ -16,6 +14,7 @@ class ReviewController
             exit;
         }
 
+        $userId = (int) $_SESSION['user_id'];
         $game = Game::findByIgdbId((int) $igdbId);
 
         if (!$game) {
@@ -26,16 +25,16 @@ class ReviewController
 
         $status = $_POST['status'] ?? '';
         $rating = $_POST['rating'] ?? '';
-        $body = trim($_POST['body'] ?? '');
+        $body = trim(str_replace("\r\n", "\n", $_POST['body'] ?? ''));
         $errors = [];
 
-        if (!in_array($status, self::STATUSES, true)) {
+        if (!in_array($status, array_keys(Review::STATUSES), true)) {
             $errors[] = 'Escolha um estado válido.';
         }
 
         $range = ['options' => ['min_range' => 1, 'max_range' => 10]];
 
-        if ($rating !== '' && filter_var($rating, FILTER_VALIDATE_INT, $range) === false) {
+        if (filter_var($rating, FILTER_VALIDATE_INT, $range) === false) {
             $errors[] = 'A nota deve ser de 1 a 10.';
         }
 
@@ -44,16 +43,18 @@ class ReviewController
         }
 
         if ($errors) {
-            $review = ['status' => $status, 'rating' => $rating, 'body' => $body];
+            $form = ['status' => $status, 'rating' => $rating, 'body' => $body];
+            $review = Review::findByUserAndGame($userId, (int) $game['id']);
+            $reviews = Review::findByGame((int) $game['id'], $userId);
             require dirname(__DIR__) . '/Views/games/show.php';
             return;
         }
 
         Review::save(
-            (int) $_SESSION['user_id'],
+            $userId,
             (int) $game['id'],
             $status,
-            $rating === '' ? null : (int) $rating,
+            (int) $rating,
             $body === '' ? null : $body
         );
 

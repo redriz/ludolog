@@ -1,0 +1,33 @@
+<?php $statusLabel = \App\Models\Review::STATUSES[$item['status']]; ?>
+<article class="card bg-base-100 border border-base-300">
+    <div class="card-body gap-3">
+        <div class="flex items-center gap-3">
+            <div class="avatar avatar-placeholder" aria-hidden="true">
+                <div class="bg-base-300 w-10 rounded-full">
+                    <span><?= htmlspecialchars(mb_strtoupper(mb_substr($item['username'], 0, 1))) ?></span>
+                </div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="font-semibold truncate"><?= htmlspecialchars($item['username']) ?></p>
+                <p class="text-sm text-base-content/70">
+                    <?= htmlspecialchars($statusLabel) ?> · <?= date('d/m/Y', strtotime($item['created_at'])) ?>
+                </p>
+            </div>
+            <?php if ($isOwner): ?>
+                <button type="button" class="btn btn-ghost btn-sm" data-open-review>Editar</button>
+            <?php endif; ?>
+        </div>
+
+        <div class="rating rating-sm rating-half" role="img"
+             aria-label="Nota: <?= str_replace('.', ',', (string) ($item['rating'] / 2)) ?> de 5 estrelas">
+            <?php for ($i = 1; $i <= 10; $i++): ?>
+                <div class="mask mask-star-2 <?= $i % 2 ? 'mask-half-1' : 'mask-half-2' ?> bg-warning"
+                     <?= $i === (int) $item['rating'] ? 'aria-current="true"' : '' ?>></div>
+            <?php endfor; ?>
+        </div>
+
+        <?php if ($item['body'] !== null): ?>
+            <p class="whitespace-pre-line break-words leading-relaxed"><?= htmlspecialchars($item['body']) ?></p>
+        <?php endif; ?>
+    </div>
+</article>

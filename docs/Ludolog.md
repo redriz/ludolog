@@ -51,7 +51,7 @@ flowchart LR
 | Visitante | Vê feed, jogos e perfis públicos |
 | Interação | Curtir, comentar, resenhar ou ver comentários exige login |
 | Resenha | Uma por usuário e jogo, pode editar e apagar |
-| Nota | Guardada de 1 a 10 (1 = meia estrela, 10 = 5 estrelas), opcional |
+| Nota | Guardada de 1 a 10 (1 = meia estrela, 10 = 5 estrelas), obrigatória |
 | Status | Quero jogar, jogando ou zerado |
 | Perfil privado | Outros veem só username, foto e aviso |
 | Resenhas de perfil privado | Não aparecem no feed nem na página do jogo |
@@ -97,7 +97,7 @@ erDiagram
         int user_id FK
         int game_id FK
         enum status
-        tinyint rating "opcional"
+        tinyint rating
         text body "opcional"
         datetime created_at
         datetime updated_at

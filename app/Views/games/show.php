@@ -37,4 +37,41 @@ require dirname(__DIR__) . '/partials/header.php';
     </div>
 </div>
 
-<?php require dirname(__DIR__) . '/partials/footer.php'; ?>
+<section class="max-w-2xl mt-12">
+    <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 class="text-xl font-bold">Resenhas</h2>
+
+        <?php if (!$loggedIn): ?>
+            <a href="/login" class="btn btn-sm">Entrar para escrever</a>
+        <?php elseif (!$review): ?>
+            <button type="button" class="btn btn-accent btn-sm" data-open-review>Escrever resenha</button>
+        <?php endif; ?>
+    </div>
+
+    <div class="flex flex-col gap-4">
+        <?php
+        if ($review) {
+            $item = $review;
+            $isOwner = true;
+            require dirname(__DIR__) . '/partials/review-card.php';
+        }
+
+        foreach ($reviews as $item) {
+            $isOwner = false;
+            require dirname(__DIR__) . '/partials/review-card.php';
+        }
+        ?>
+
+        <?php if (!$review && !$reviews): ?>
+            <p class="text-base-content/70">Ainda não há resenhas deste jogo.</p>
+        <?php endif; ?>
+    </div>
+</section>
+
+<?php
+if ($loggedIn) {
+    require dirname(__DIR__) . '/partials/review-modal.php';
+}
+
+require dirname(__DIR__) . '/partials/footer.php';
+?>

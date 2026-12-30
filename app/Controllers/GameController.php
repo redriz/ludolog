@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Game;
+use App\Models\Review;
 use App\Services\IgdbService;
 
 class GameController
@@ -33,6 +34,10 @@ class GameController
             Game::create($data);
             $game = Game::findByIgdbId($id);
         }
+
+        $userId = (int) ($_SESSION['user_id'] ?? 0);
+        $review = Review::findByUserAndGame($userId, (int) $game['id']);
+        $reviews = Review::findByGame((int) $game['id'], $userId);
 
         require dirname(__DIR__) . '/Views/games/show.php';
     }
