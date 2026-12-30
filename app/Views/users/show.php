@@ -12,7 +12,7 @@ if ($canView && $user['background_image_id'] !== null) {
 <div class="max-w-2xl mx-auto">
     <div class="flex items-center gap-4 mb-8">
         <?php if ($isOwner): ?>
-            <button type="button" class="group relative shrink-0 rounded-full cursor-pointer outline-offset-2 outline-[var(--color-accent)] hover:outline-2 focus-visible:outline-2"
+            <button type="button" class="group relative shrink-0 rounded-full cursor-pointer outline-2 outline-offset-2 outline-white/40 transition-colors hover:outline-[var(--color-accent)] focus-visible:outline-[var(--color-accent)]"
                     data-open-avatar aria-haspopup="dialog" aria-label="Alterar foto de perfil">
                 <?= \App\Core\Avatar::html($user['username'], $user['avatar'], 'size-16 text-2xl') ?>
                 <span class="absolute -right-0.5 -bottom-0.5 grid place-items-center size-6 rounded-full bg-accent text-accent-content opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100 [&_svg]:size-3.5">
@@ -20,7 +20,7 @@ if ($canView && $user['background_image_id'] !== null) {
                 </span>
             </button>
         <?php else: ?>
-            <?= \App\Core\Avatar::html($user['username'], $user['avatar'], 'size-16 text-2xl') ?>
+            <?= \App\Core\Avatar::html($user['username'], $user['avatar'], 'size-16 text-2xl outline-2 outline-offset-2 outline-white/40') ?>
         <?php endif; ?>
         <div class="flex-1 min-w-0">
             <h1 class="text-2xl font-bold break-words"><?= htmlspecialchars($user['username']) ?></h1>
