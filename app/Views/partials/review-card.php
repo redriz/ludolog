@@ -18,7 +18,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
                 <?= \App\Core\TimeAgo::html($item['created_at']) ?>
             </div>
         </div>
-        <div class="flex items-center gap-2 max-w-3/5 shrink-0">
+        <div class="flex items-center gap-2 max-w-1/2 sm:max-w-3/5 shrink-0">
             <div class="min-w-0 text-right">
                 <p class="text-sm text-base-content/70"><?= htmlspecialchars($statusLabel) ?></p>
                 <?php if ($showGame): ?>
@@ -96,7 +96,7 @@ $isLong = $showGame && !$isFullPage && (mb_strlen($item['body'] ?? '') > 500 || 
         <?php if (!$isFullPage): ?>
             <a href="/reviews/<?= (int) $item['id'] ?>#comments" class="btn btn-ghost btn-sm max-sm:px-2 whitespace-nowrap">
                 <?php require dirname(__DIR__) . '/icons/message-circle.svg'; ?>
-                Comentários (<?= (int) $item['comment_count'] ?>)
+                Comentários<?= $item['comment_count'] > 0 ? ' (' . (int) $item['comment_count'] . ')' : '' ?>
             </a>
         <?php endif; ?>
     </footer>

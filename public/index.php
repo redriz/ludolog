@@ -84,6 +84,8 @@ $router->add('POST', '/comments/{id}/delete', [CommentController::class, 'delete
 
 $router->add('POST', '/reviews/{id}/like', [LikeController::class, 'toggleReview']);
 $router->add('POST', '/comments/{id}/like', [LikeController::class, 'toggleComment']);
+$router->add('GET', '/reviews/{id}/likes', [LikeController::class, 'reviewUsers']);
+$router->add('GET', '/comments/{id}/likes', [LikeController::class, 'commentUsers']);
 
 $router->add('GET', '/users/{username}', [ProfileController::class, 'show']);
 $router->add('POST', '/users/{username}/follow', [FollowController::class, 'toggle']);

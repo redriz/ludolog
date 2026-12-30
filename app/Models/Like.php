@@ -27,6 +27,30 @@ class Like
         return self::likedIds('comment_likes', 'comment_id', $userId);
     }
 
+    public static function reviewUsers(int $reviewId): array
+    {
+        return self::users('review_likes', 'review_id', $reviewId);
+    }
+
+    public static function commentUsers(int $commentId): array
+    {
+        return self::users('comment_likes', 'comment_id', $commentId);
+    }
+
+    private static function users(string $table, string $column, int $id): array
+    {
+        $stmt = Database::connection()->prepare(
+            "SELECT users.username, users.deleted_at
+            FROM $table
+            JOIN users ON users.id = $table.user_id
+            WHERE $table.$column = ?
+            ORDER BY users.deleted_at IS NOT NULL, users.username"
+        );
+        $stmt->execute([$id]);
+
+        return $stmt->fetchAll();
+    }
+
     private static function toggle(string $table, string $column, int $userId, int $id): bool
     {
         $db = Database::connection();

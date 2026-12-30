@@ -14,7 +14,7 @@ require dirname(__DIR__) . '/partials/header.php';
     ?>
 
     <section id="comments" class="mt-8">
-        <h2 class="text-xl font-bold mb-4">Comentários (<?= count($comments) ?>)</h2>
+        <h2 class="text-xl font-bold mb-4">Comentários<?= $comments ? ' (' . count($comments) . ')' : '' ?></h2>
 
         <form action="/reviews/<?= (int) $review['id'] ?>/comments" method="post" class="flex flex-col gap-3 mb-6">
             <?= \App\Core\Csrf::field() ?>

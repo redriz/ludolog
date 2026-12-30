@@ -34,7 +34,7 @@ class TimeAgo
         $relative = self::text($datetime);
         $exact = date('d/m/Y', $timestamp) . ' às ' . date('H:i', $timestamp);
 
-        return '<button type="button" class="block text-sm text-base-content/70 cursor-pointer" data-other-time="' . $exact . '">'
+        return '<button type="button" class="block text-sm text-left whitespace-nowrap text-base-content/70 cursor-pointer" data-other-time="' . $exact . '">'
             . '<time datetime="' . date('c', $timestamp) . '">' . $relative . '</time></button>';
     }
 }

@@ -41,6 +41,36 @@ class LikeController
         exit;
     }
 
+    public function reviewUsers(string $id): void
+    {
+        $this->requireVisibleReview((int) $id, (int) ($_SESSION['user_id'] ?? 0));
+        $this->sendUsers(Like::reviewUsers((int) $id));
+    }
+
+    public function commentUsers(string $id): void
+    {
+        $comment = Comment::find((int) $id);
+        $reviewId = (int) ($comment['review_id'] ?? 0);
+        $this->requireVisibleReview($reviewId, $this->requireLogin($reviewId));
+        $this->sendUsers(Like::commentUsers((int) $id));
+    }
+
+    private function sendUsers(array $users): void
+    {
+        $results = [];
+
+        foreach ($users as $user) {
+            $isDeleted = $user['deleted_at'] !== null;
+            $results[] = [
+                'username' => $isDeleted ? 'Conta eliminada' : $user['username'],
+                'url' => $isDeleted ? null : '/users/' . rawurlencode($user['username']),
+            ];
+        }
+
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($results);
+    }
+
     private function requireLogin(int $reviewId): int
     {
         if (!isset($_SESSION['user_id'])) {
