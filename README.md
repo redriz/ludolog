@@ -74,7 +74,7 @@ Os comandos abaixo usam o Herd no Windows. Sem o Herd, use `composer` e `php` di
 | `IGDB_CLIENT_ID` | Client ID do aplicativo na Twitch |
 | `IGDB_CLIENT_SECRET` | Client Secret do aplicativo na Twitch |
 
-As credenciais da API são criadas em <https://dev.twitch.tv/console>. Nunca envie o `.env` para o Git.
+As credenciais da API são criadas em <https://dev.twitch.tv/console>.
 
 ## Estrutura
 
