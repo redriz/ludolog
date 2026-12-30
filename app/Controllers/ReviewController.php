@@ -10,6 +10,7 @@ class ReviewController
     public function save(string $igdbId): void
     {
         if (!isset($_SESSION['user_id'])) {
+            $_SESSION['return_to'] = '/games/' . (int) $igdbId;
             header('Location: /login');
             exit;
         }

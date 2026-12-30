@@ -11,6 +11,8 @@ class GameController
     public function search() : void
     {
         // var_dump(IgdbService::search($_GET['q'] ?? 'zelda'));
+        unset($_SESSION['return_to']);
+
         $term = trim($_GET['q'] ?? '');
         $games = $term === '' ? [] : IgdbService::search($term);
 
@@ -36,6 +38,11 @@ class GameController
         }
 
         $userId = (int) ($_SESSION['user_id'] ?? 0);
+
+        if (!$userId) {
+            $_SESSION['return_to'] = '/games/' . $id;
+        }
+
         $review = Review::findByUserAndGame($userId, (int) $game['id']);
         $reviews = Review::findByGame((int) $game['id'], $userId);
 

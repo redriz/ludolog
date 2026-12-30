@@ -77,7 +77,10 @@ class AuthController
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user['id'];
         
-        header('Location: /games/search');
+        $destination = $_SESSION['return_to'] ?? '/games/search';
+        unset($_SESSION['return_to']);
+
+        header('Location: ' . $destination);
         exit;
     }
 }
