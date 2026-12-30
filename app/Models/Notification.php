@@ -13,6 +13,8 @@ class Notification
         'follow_accepted' => 'aceitou o seu pedido para seguir',
         'review_like' => 'gostou da sua resenha de',
         'review_comment' => 'comentou a sua resenha de',
+        'comment_reply' => 'respondeu ao seu comentário na resenha de',
+        'comment_mention' => 'mencionou o seu perfil num comentário na resenha de',
     ];
 
     public static function create(int $userId, int $actorId, string $type, ?int $reviewId = null, ?int $commentId = null): void

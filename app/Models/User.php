@@ -6,6 +6,15 @@ use App\Core\Database;
 
 class User
 {
+    public const RELATIONS = [
+        1 => 'Seguem-se mutuamente',
+        2 => 'Autor da resenha',
+        3 => 'Segue este perfil',
+        4 => 'Segue o seu perfil',
+        5 => 'Perfil público',
+        6 => 'Perfil privado',
+    ];
+
     public static function exists(string $username, string $email, int $exceptId = 0): bool
     {
         $stmt = Database::connection()->prepare(
@@ -69,6 +78,60 @@ class User
         $stmt->execute(["%$term%", "$term%"]);
 
         return $stmt->fetchAll();
+    }
+
+    public static function mentionSuggestions(int $userId, int $authorId, string $term): array
+    {
+        $stmt = Database::connection()->prepare(
+            "SELECT users.username,
+                CASE
+                    WHEN following.status IS NOT NULL AND follower.status IS NOT NULL THEN 1
+                    WHEN users.id = :author_id THEN 2
+                    WHEN following.status IS NOT NULL THEN 3
+                    WHEN follower.status IS NOT NULL THEN 4
+                    WHEN users.is_private = 0 THEN 5
+                    ELSE 6
+                END AS priority
+            FROM users
+            LEFT JOIN follows AS following
+                ON following.follower_id = :user_id AND following.followed_id = users.id AND following.status = 'accepted'
+            LEFT JOIN follows AS follower
+                ON follower.follower_id = users.id AND follower.followed_id = :same_user_id AND follower.status = 'accepted'
+            WHERE users.username LIKE :term AND users.id <> :own_id AND users.deleted_at IS NULL
+            HAVING priority < 6 OR username = :exact_term
+            ORDER BY priority, username
+            LIMIT 6"
+        );
+        $stmt->execute([
+            'author_id' => $authorId,
+            'user_id' => $userId,
+            'same_user_id' => $userId,
+            'own_id' => $userId,
+            'term' => addcslashes($term, '%_\\') . '%',
+            'exact_term' => $term,
+        ]);
+
+        return $stmt->fetchAll();
+    }
+
+    public static function findByUsernames(array $usernames): array
+    {
+        if (!$usernames) {
+            return [];
+        }
+
+        $marks = implode(', ', array_fill(0, count($usernames), '?'));
+        $stmt = Database::connection()->prepare(
+            "SELECT id, username FROM users WHERE username IN ($marks) AND deleted_at IS NULL"
+        );
+        $stmt->execute($usernames);
+        $users = [];
+
+        foreach ($stmt->fetchAll() as $user) {
+            $users[strtolower($user['username'])] = $user;
+        }
+
+        return $users;
     }
 
     public static function findById(int $id): ?array
