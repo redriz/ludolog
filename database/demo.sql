@@ -669,25 +669,32 @@ INSERT INTO notifications (user_id, actor_id, type, review_id, comment_id, read_
 
 UPDATE games
 JOIN (
-    SELECT games.id, ROW_NUMBER() OVER (
-        ORDER BY AVG(CASE WHEN users.is_private = 0 AND users.deleted_at IS NULL THEN reviews.rating END) DESC,
-            games.rank_position IS NULL, games.rank_position, MIN(reviews.created_at), games.id
-    ) AS position
-    FROM games
-    LEFT JOIN reviews ON reviews.game_id = games.id
-    LEFT JOIN users ON users.id = reviews.user_id
-    GROUP BY games.id
+    SELECT scores.id, ROW_NUMBER() OVER (
+        ORDER BY scores.score DESC, scores.rank_position IS NULL, scores.rank_position, scores.first_review, scores.id
+    ) AS new_position
+    FROM (
+        SELECT games.id, games.rank_position,
+            AVG(CASE WHEN users.is_private = 0 AND users.deleted_at IS NULL THEN reviews.rating END) AS score,
+            MIN(reviews.created_at) AS first_review
+        FROM games
+        LEFT JOIN reviews ON reviews.game_id = games.id
+        LEFT JOIN users ON users.id = reviews.user_id
+        GROUP BY games.id, games.rank_position
+    ) AS scores
 ) AS ranked ON ranked.id = games.id
-SET games.rank_position = ranked.position;
+SET games.rank_position = ranked.new_position;
 
 UPDATE reviews
 JOIN (
-    SELECT reviews.id, ROW_NUMBER() OVER (
-        ORDER BY (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) DESC,
-            reviews.rank_position IS NULL, reviews.rank_position, reviews.created_at, reviews.id
-    ) AS position
-    FROM reviews
+    SELECT scores.id, ROW_NUMBER() OVER (
+        ORDER BY scores.score DESC, scores.rank_position IS NULL, scores.rank_position, scores.created_at, scores.id
+    ) AS new_position
+    FROM (
+        SELECT reviews.id, reviews.rank_position, reviews.created_at,
+            (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS score
+        FROM reviews
+    ) AS scores
 ) AS ranked ON ranked.id = reviews.id
-SET reviews.rank_position = ranked.position, reviews.updated_at = reviews.updated_at;
+SET reviews.rank_position = ranked.new_position, reviews.updated_at = reviews.updated_at;
 
 COMMIT;

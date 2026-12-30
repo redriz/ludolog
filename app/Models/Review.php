@@ -149,10 +149,13 @@ class Review
                     SELECT ranked.id FROM (
                         SELECT candidates.id, ROW_NUMBER() OVER (
                             PARTITION BY candidates.user_id
-                            ORDER BY (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = candidates.id) DESC,
-                                candidates.rank_position IS NULL, candidates.rank_position, candidates.id
+                            ORDER BY candidates.likes DESC, candidates.rank_position IS NULL, candidates.rank_position, candidates.id
                         ) AS place
-                        FROM reviews AS candidates
+                        FROM (
+                            SELECT reviews.id, reviews.user_id, reviews.rank_position,
+                                (SELECT COUNT(*) FROM review_likes WHERE review_likes.review_id = reviews.id) AS likes
+                            FROM reviews
+                        ) AS candidates
                     ) AS ranked
                     WHERE ranked.place = 1
                 )
@@ -190,8 +193,8 @@ class Review
     {
         $stmt = Database::connection()->prepare(
             'INSERT INTO reviews (user_id, game_id, status, rating, body)
-            VALUES (:user_id, :game_id, :status, :rating, :body) AS new
-            ON DUPLICATE KEY UPDATE status = new.status, rating = new.rating, body = new.body'
+            VALUES (:user_id, :game_id, :status, :rating, :body)
+            ON DUPLICATE KEY UPDATE status = :new_status, rating = :new_rating, body = :new_body'
         );
         $stmt->execute([
             'user_id' => $userId,
@@ -199,6 +202,9 @@ class Review
             'status' => $status,
             'rating' => $rating,
             'body' => $body,
+            'new_status' => $status,
+            'new_rating' => $rating,
+            'new_body' => $body,
         ]);
         Ranking::refresh();
     }
