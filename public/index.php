@@ -2,6 +2,7 @@
 
 use App\Controllers\AuthController;
 use App\Controllers\AvatarController;
+use App\Controllers\BackgroundController;
 use App\Controllers\CommentController;
 use App\Controllers\FeedController;
 use App\Controllers\FollowController;
@@ -100,6 +101,10 @@ $router->add('GET', '/follow-requests', [FollowController::class, 'requests']);
 $router->add('GET', '/mentions', [MentionController::class, 'suggestions']);
 $router->add('GET', '/notifications', [NotificationController::class, 'index']);
 $router->add('POST', '/notifications/read', [NotificationController::class, 'markRead']);
+
+$router->add('GET', '/games/{id}/backgrounds', [BackgroundController::class, 'options']);
+$router->add('POST', '/background', [BackgroundController::class, 'update']);
+$router->add('POST', '/background/delete', [BackgroundController::class, 'delete']);
 
 $router->add('POST', '/avatar', [AvatarController::class, 'update']);
 $router->add('POST', '/avatar/delete', [AvatarController::class, 'delete']);

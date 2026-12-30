@@ -72,6 +72,22 @@ class User
         $stmt->execute([$filename, $id]);
     }
 
+    public static function updateBackground(int $id, ?int $gameId, ?string $imageId): void
+    {
+        $stmt = Database::connection()->prepare(
+            'UPDATE users SET background_game_id = ?, background_image_id = ? WHERE id = ?'
+        );
+        $stmt->execute([$gameId, $imageId, $id]);
+    }
+
+    public static function removeGameBackground(int $id, int $gameId): void
+    {
+        $stmt = Database::connection()->prepare(
+            'UPDATE users SET background_game_id = NULL, background_image_id = NULL WHERE id = ? AND background_game_id = ?'
+        );
+        $stmt->execute([$id, $gameId]);
+    }
+
     public static function search(string $term): array
     {
         $term = addcslashes($term, '%_\\');

@@ -77,6 +77,7 @@ flowchart LR
 ```mermaid
 erDiagram
     users ||--o{ reviews : escreve
+    games |o--o{ users : "dá fundo a"
     games ||--o{ reviews : recebe
     reviews ||--o{ comments : tem
     users ||--o{ comments : faz
@@ -100,6 +101,8 @@ erDiagram
         varchar email UK
         varchar password_hash
         varchar avatar "opcional"
+        int background_game_id FK "opcional"
+        varchar background_image_id "opcional"
         boolean is_private
         datetime terms_accepted_at "data da aceitação"
         datetime created_at
@@ -220,6 +223,9 @@ flowchart TD
 | GET | `/followers` | FollowController@followers | Sim |
 | GET | `/following` | FollowController@following | Sim |
 | GET | `/follow-requests` | FollowController@requests | Sim |
+| GET | `/games/{igdbId}/backgrounds` | BackgroundController@options | Sim |
+| POST | `/background` | BackgroundController@update | Sim |
+| POST | `/background/delete` | BackgroundController@delete | Sim |
 | POST | `/avatar` | AvatarController@update | Sim |
 | POST | `/avatar/delete` | AvatarController@delete | Sim |
 | GET | `/reviews/{id}/likes` | LikeController@reviewUsers | Não |

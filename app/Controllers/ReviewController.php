@@ -10,6 +10,7 @@ use App\Models\Like;
 use App\Models\Mention;
 use App\Models\Notification;
 use App\Models\Review;
+use App\Models\User;
 
 class ReviewController
 {
@@ -138,6 +139,7 @@ class ReviewController
         }
 
         Review::delete((int) $review['id']);
+        User::removeGameBackground((int) $review['user_id'], (int) $review['game_id']);
 
         $gamePath = '/games/' . $review['igdb_id'];
         $path = PreviousPage::path($gamePath);

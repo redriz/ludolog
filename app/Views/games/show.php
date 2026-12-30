@@ -3,13 +3,13 @@ $title = $game['title'];
 require dirname(__DIR__) . '/partials/header.php';
 ?>
 
-<?php if ($game['background_image_id']): ?>
-    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
-        <img class="w-full h-full object-cover scale-110 blur-md opacity-25" alt=""
-             src="<?= htmlspecialchars(\App\Models\Game::coverUrl($game['background_image_id'], 't_1080p')) ?>">
-        <div class="absolute inset-0 bg-linear-to-b from-transparent to-[var(--color-base-200)] to-90%"></div>
-    </div>
-<?php endif; ?>
+<?php
+if ($game['background_image_id']) {
+    $backgroundId = $game['background_image_id'];
+    $backgroundClass = 'scale-110 blur-md opacity-25';
+    require dirname(__DIR__) . '/partials/page-background.php';
+}
+?>
 
 <div class="grid md:grid-cols-[16rem_1fr] gap-8">
     <div class="w-48 md:w-full mx-auto">

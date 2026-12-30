@@ -23,6 +23,20 @@ class Game
         return $stmt->fetch() ?: null;
     }
 
+    public static function reviewedBy(int $userId): array
+    {
+        $stmt = Database::connection()->prepare(
+            'SELECT games.id, games.igdb_id, games.title, games.cover_image_id
+            FROM reviews
+            JOIN games ON games.id = reviews.game_id
+            WHERE reviews.user_id = ?
+            ORDER BY games.title'
+        );
+        $stmt->execute([$userId]);
+
+        return $stmt->fetchAll();
+    }
+
     public static function create(array $game): void
     {
         $stmt = Database::connection()->prepare(

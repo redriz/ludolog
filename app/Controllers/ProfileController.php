@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Core\ErrorPage;
 use App\Models\Follow;
+use App\Models\Game;
 use App\Models\Like;
 use App\Models\Notification;
 use App\Models\Review;
@@ -40,6 +41,8 @@ class ProfileController
         $hasMore = count($reviews) > $limit;
         $reviews = array_slice($reviews, 0, $limit);
         $likedReviews = Like::reviewIds($viewerId);
+        $reviewedGames = $isOwner ? Game::reviewedBy($profileId) : [];
+        $backgroundGame = array_column($reviewedGames, 'igdb_id', 'id')[$user['background_game_id']] ?? '';
 
         require dirname(__DIR__) . '/Views/users/show.php';
     }

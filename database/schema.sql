@@ -4,6 +4,8 @@ CREATE TABLE users (
     email VARCHAR(255) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     avatar VARCHAR(255) NULL,
+    background_game_id INT UNSIGNED NULL,
+    background_image_id VARCHAR(50) NULL,
     is_private BOOLEAN NOT NULL DEFAULT FALSE,
     terms_accepted_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -22,6 +24,9 @@ CREATE TABLE games (
     background_image_id VARCHAR(50) NULL,
     release_date DATE NULL
 );
+
+ALTER TABLE users
+    ADD FOREIGN KEY (background_game_id) REFERENCES games(id) ON DELETE SET NULL;
 
 CREATE TABLE reviews (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

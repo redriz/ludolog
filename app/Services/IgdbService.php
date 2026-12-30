@@ -54,17 +54,39 @@ class IgdbService
     {
         $best = null;
 
-        foreach ($game['artworks'] ?? [] as $image) {
-            $width = $image['width'] ?? 0;
-            $ratio = $width / max(1, $image['height'] ?? 0);
-            $isSuitable = $width >= 1200 && $ratio >= 1.3 && $ratio <= 2.4 && empty($image['alpha_channel']);
-
-            if ($isSuitable && $width > ($best['width'] ?? 0)) {
+        foreach (self::suitableArtworks($game) as $image) {
+            if ($image['width'] > ($best['width'] ?? 0)) {
                 $best = $image;
             }
         }
 
         return $best['image_id'] ?? $game['screenshots'][0]['image_id'] ?? null;
+    }
+
+    private static function suitableArtworks(array $game): array
+    {
+        return array_filter($game['artworks'] ?? [], function (array $image): bool {
+            $width = $image['width'] ?? 0;
+            $ratio = $width / max(1, $image['height'] ?? 0);
+
+            return $width >= 1200 && $ratio >= 1.3 && $ratio <= 2.4 && empty($image['alpha_channel']);
+        });
+    }
+
+    public static function backgrounds(int $id): array
+    {
+        $result = self::post(
+            'https://api.igdb.com/v4/games',
+            "fields artworks.image_id, artworks.width, artworks.height, artworks.alpha_channel, screenshots.image_id; where id = $id;",
+            [
+                'Client-ID: ' . $_ENV['IGDB_CLIENT_ID'],
+                'Authorization: Bearer ' . self::token(),
+            ]
+        );
+        $game = $result[0] ?? [];
+        $images = [...self::suitableArtworks($game), ...$game['screenshots'] ?? []];
+
+        return array_slice(array_values(array_unique(array_column($images, 'image_id'))), 0, 40);
     }
 
     private static function token(): string
