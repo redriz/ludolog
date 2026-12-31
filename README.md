@@ -242,3 +242,9 @@ O planejamento, os casos de uso, o diagrama do banco e as telas estão em [docs/
 Dados e capas dos jogos fornecidos por [IGDB](https://www.igdb.com).
 
 Ícones: [Lucide](https://lucide.dev) (licença em `app/Views/icons/LICENSE`).
+
+## Licença
+
+O código está disponível sob a [Apache License 2.0](LICENSE): pode usá-lo, copiá-lo e alterá-lo, desde que mantenha os créditos (ver [NOTICE](NOTICE)).
+
+O nome e o logótipo "Ludolog" não estão incluídos na licença. Se publicar a sua própria versão, use outro nome e outro logótipo.
