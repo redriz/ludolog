@@ -2,8 +2,6 @@
 
 Rede para registrar, avaliar e resenhar jogos, no estilo do Letterboxd. Projeto final de curso.
 
-> Em desenvolvimento.
-
 ## Funcionalidades
 
 - [x] Cadastro, login e logout
