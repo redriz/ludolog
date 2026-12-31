@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\RememberLogin;
 use App\Models\User;
 
 class AuthController
@@ -75,6 +76,7 @@ class AuthController
 
         $login = trim($_POST['login'] ?? '');
         $password = $_POST['password'] ?? '';
+        $remember = ($_POST['remember'] ?? '') === '1';
 
         $user = User::findByLogin($login);
 
@@ -87,11 +89,16 @@ class AuthController
             return;
         }
 
+        if ($remember) {
+            RememberLogin::start((int) $user['id']);
+        }
+
         $this->startSession($user);
     }
 
     public function logout(): void
     {
+        RememberLogin::stop();
         $_SESSION = [];
         session_regenerate_id(true);
 

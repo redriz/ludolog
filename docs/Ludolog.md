@@ -95,6 +95,7 @@ erDiagram
     users ||--o{ comment_mentions : recebe
     users ||--o{ follows : segue
     users ||--o{ notifications : recebe
+    users ||--o{ remember_tokens : tem
     reviews ||--o{ notifications : origina
     comments ||--o{ notifications : origina
 
@@ -177,6 +178,13 @@ erDiagram
         int review_id FK "opcional"
         int comment_id FK "opcional"
         datetime read_at "opcional"
+        datetime created_at
+    }
+    remember_tokens {
+        int id PK
+        int user_id FK
+        char token_hash UK
+        datetime expires_at
         datetime created_at
     }
 ```

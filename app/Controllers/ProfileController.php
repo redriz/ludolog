@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Core\ErrorPage;
+use App\Core\RememberLogin;
 use App\Models\Follow;
 use App\Models\Game;
 use App\Models\Like;
@@ -136,6 +137,11 @@ class ProfileController
         }
 
         User::updatePassword((int) $user['id'], $password);
+
+        if (RememberLogin::isActive()) {
+            RememberLogin::start((int) $user['id']);
+        }
+
         session_regenerate_id(true);
 
         $_SESSION['success'] = 'Palavra-passe alterada.';
@@ -157,6 +163,7 @@ class ProfileController
         AvatarService::delete($user['avatar']);
         User::deactivate((int) $user['id']);
 
+        RememberLogin::stop();
         $_SESSION = ['success' => 'A sua conta foi eliminada.'];
         session_regenerate_id(true);
         header('Location: /login');

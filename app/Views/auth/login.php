@@ -27,6 +27,11 @@ require dirname(__DIR__) . '/partials/header.php';
                 <input id="password" name="password" type="password" class="input w-full" required
                        autocomplete="current-password">
             </div>
+            <label class="flex items-center gap-3 w-fit cursor-pointer">
+                <input name="remember" type="checkbox" value="1" class="checkbox checkbox-accent checkbox-sm"
+                       <?= !empty($remember) ? 'checked' : '' ?>>
+                Manter conectado
+            </label>
             <button type="submit" class="btn btn-accent w-full">Entrar</button>
         </form>
 

@@ -46,6 +46,7 @@ class User
             "UPDATE users SET email = CONCAT('deleted-', id, '@ludo.log'), avatar = NULL, deleted_at = NOW() WHERE id = ?"
         );
         $stmt->execute([$id]);
+        RememberToken::deleteByUser($id);
         Ranking::refreshGames();
     }
 
@@ -62,6 +63,7 @@ class User
     {
         $stmt = Database::connection()->prepare('UPDATE users SET deleted_at = NOW() WHERE id = ?');
         $stmt->execute([$id]);
+        RememberToken::deleteByUser($id);
         Ranking::refreshGames();
     }
 
@@ -132,6 +134,7 @@ class User
     {
         $stmt = Database::connection()->prepare('UPDATE users SET password_hash = ? WHERE id = ?');
         $stmt->execute([password_hash($password, PASSWORD_DEFAULT), $id]);
+        RememberToken::deleteByUser($id);
     }
 
     public static function update(int $id, string $username, string $email, bool $isPrivate): void

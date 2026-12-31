@@ -19,6 +19,7 @@ use App\Controllers\SearchController;
 use App\Core\Csrf;
 use App\Core\ErrorPage;
 use App\Core\HeaderData;
+use App\Core\RememberLogin;
 use App\Core\Router;
 use App\Models\User;
 use Dotenv\Dotenv;
@@ -43,6 +44,8 @@ session_start();
 $isValidText = fn($value) => is_string($value) && mb_check_encoding($value, 'UTF-8');
 $_GET = array_filter($_GET, $isValidText);
 $_POST = array_filter($_POST, $isValidText);
+
+RememberLogin::restore();
 
 // $db = App\Core\Database::connection();
 // echo 'Conectado ao MySQL ' . $db->query('SELECT VERSION()')->fetchColumn();

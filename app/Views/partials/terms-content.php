@@ -1,5 +1,5 @@
 <div class="flex flex-col gap-3 leading-relaxed [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-6 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-1">
-    <p class="text-base-content/70">Última atualização: 30 de dezembro de 2026</p>
+    <p class="text-base-content/70">Última atualização: 31 de dezembro de 2026</p>
     <p>O Ludolog é um projeto académico, sem fins comerciais, onde pode registar, avaliar e comentar jogos. Este texto tem duas partes: os Termos e Condições, que explicam as regras do site, e a Política de Privacidade, que explica o que fazemos com os seus dados, de acordo com o Regulamento Geral sobre a Proteção de Dados (RGPD, Regulamento (UE) 2016/679) e a Lei n.º 58/2019.</p>
 
     <h2>Termos e Condições</h2>
@@ -52,7 +52,7 @@
     <p>Estes serviços podem tratar dados fora do Espaço Económico Europeu, de acordo com as suas próprias políticas de privacidade.</p>
 
     <h3>8. Cookies</h3>
-    <p>Usamos um único cookie, o da sessão, necessário para manter o login e proteger os formulários. Não usamos cookies de publicidade nem de análise, por isso não é pedido consentimento.</p>
+    <p>Usamos o cookie da sessão, necessário para manter o login e proteger os formulários. Se escolher «Manter conectado» ao entrar, usamos também um cookie que mantém a sua conta aberta nesse navegador durante 30 dias, ou até terminar a sessão. Não usamos cookies de publicidade nem de análise, por isso não é pedido consentimento.</p>
 
     <h3>9. Durante quanto tempo guardamos os dados</h3>
     <ul>
